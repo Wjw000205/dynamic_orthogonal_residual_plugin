@@ -1,0 +1,393 @@
+{
+  "block_sizes": [
+    96,
+    96,
+    96,
+    96,
+    96,
+    96,
+    49
+  ],
+  "forward_folds": [
+    [
+      0,
+      0,
+      96
+    ],
+    [
+      1,
+      95,
+      96
+    ],
+    [
+      97,
+      95,
+      96
+    ],
+    [
+      193,
+      95,
+      96
+    ],
+    [
+      289,
+      95,
+      96
+    ],
+    [
+      385,
+      95,
+      96
+    ],
+    [
+      481,
+      95,
+      49
+    ]
+  ],
+  "confirmation": {
+    "origin": {
+      "old_conditional_increment": 0.4999999999999982,
+      "old_strategy": -4.305000000000003,
+      "repaired": {
+        "status": "OK",
+        "root": "parent",
+        "choices": {
+          "0": {
+            "use": "parent",
+            "blocks": 8,
+            "windows": 400,
+            "increment": 0.0
+          },
+          "1": {
+            "use": "parent",
+            "blocks": 8,
+            "windows": 400,
+            "increment": -4.405000000000008
+          }
+        },
+        "blocks": 8,
+        "root_gain": 0.10000000000000078,
+        "selected_gain": 0.10000000000000078,
+        "relative_to_root": 0.0,
+        "accepted_increments": 0.0,
+        "relative_to_zero": 0.10000000000000078,
+        "policy_id": "2d51e11e51dacde26c83865fdb78f22f9ef6d695321e815d617ebaf2bd882f91"
+      },
+      "positive": {
+        "status": "OK",
+        "root": "parent",
+        "choices": {
+          "0": {
+            "use": "parent",
+            "blocks": 8,
+            "windows": 400,
+            "increment": 4.999999999999999
+          },
+          "1": {
+            "use": "child",
+            "blocks": 8,
+            "windows": 400,
+            "increment": 0.595
+          }
+        },
+        "blocks": 8,
+        "root_gain": 0.10000000000000064,
+        "selected_gain": 0.6950000000000005,
+        "relative_to_root": 0.5949999999999999,
+        "accepted_increments": 0.595,
+        "relative_to_zero": 0.6950000000000005,
+        "policy_id": "2d51e11e51dacde26c83865fdb78f22f9ef6d695321e815d617ebaf2bd882f91"
+      }
+    },
+    "equal_block": {
+      "old_conditional_increment": 0.4999999999999982,
+      "old_strategy": -4.305000000000003,
+      "repaired": {
+        "status": "OK",
+        "root": "parent",
+        "choices": {
+          "0": {
+            "use": "parent",
+            "blocks": 8,
+            "windows": 400,
+            "increment": 0.0
+          },
+          "1": {
+            "use": "parent",
+            "blocks": 8,
+            "windows": 400,
+            "increment": -4.405000000000008
+          }
+        },
+        "blocks": 8,
+        "root_gain": 0.10000000000000078,
+        "selected_gain": 0.10000000000000078,
+        "relative_to_root": 0.0,
+        "accepted_increments": 0.0,
+        "relative_to_zero": 0.10000000000000078,
+        "policy_id": "7fde0e3cba067c06ee38c51627122e577a436bff53e2fc6187503dc6b62b5a2c"
+      },
+      "positive": {
+        "status": "OK",
+        "root": "parent",
+        "choices": {
+          "0": {
+            "use": "parent",
+            "blocks": 8,
+            "windows": 400,
+            "increment": 4.999999999999999
+          },
+          "1": {
+            "use": "child",
+            "blocks": 8,
+            "windows": 400,
+            "increment": 0.595
+          }
+        },
+        "blocks": 8,
+        "root_gain": 0.10000000000000064,
+        "selected_gain": 0.6950000000000005,
+        "relative_to_root": 0.5949999999999999,
+        "accepted_increments": 0.595,
+        "relative_to_zero": 0.6950000000000005,
+        "policy_id": "7fde0e3cba067c06ee38c51627122e577a436bff53e2fc6187503dc6b62b5a2c"
+      }
+    }
+  },
+  "stage_rollback_and_invalidation": "passed",
+  "identity_mismatch_rejected": true,
+  "v02_file_audit": {
+    "counts": {
+      "OK": 1782,
+      "INSUFFICIENT_BLOCK_SUPPORT": 72,
+      "BLOCKED_INSUFFICIENT_CALIBRATION": 72
+    },
+    "comparisons": [
+      {
+        "mode": "gated",
+        "opponent": "single_cross",
+        "wins": 1,
+        "ties": 0,
+        "groups": 24,
+        "winning_both_below_base": 1
+      },
+      {
+        "mode": "gated",
+        "opponent": "global_orth",
+        "wins": 14,
+        "ties": 8,
+        "groups": 24,
+        "winning_both_below_base": 11
+      },
+      {
+        "mode": "gated",
+        "opponent": "ridge",
+        "wins": 18,
+        "ties": 0,
+        "groups": 24,
+        "winning_both_below_base": 11
+      },
+      {
+        "mode": "gated",
+        "opponent": "contextual_ridge",
+        "wins": 22,
+        "ties": 0,
+        "groups": 24,
+        "winning_both_below_base": 15
+      },
+      {
+        "mode": "raw",
+        "opponent": "single_cross",
+        "wins": 1,
+        "ties": 0,
+        "groups": 24,
+        "winning_both_below_base": 1
+      },
+      {
+        "mode": "raw",
+        "opponent": "global_orth",
+        "wins": 14,
+        "ties": 8,
+        "groups": 24,
+        "winning_both_below_base": 11
+      },
+      {
+        "mode": "raw",
+        "opponent": "ridge",
+        "wins": 24,
+        "ties": 0,
+        "groups": 24,
+        "winning_both_below_base": 17
+      },
+      {
+        "mode": "raw",
+        "opponent": "contextual_ridge",
+        "wins": 24,
+        "ties": 0,
+        "groups": 24,
+        "winning_both_below_base": 17
+      }
+    ],
+    "router_rows": [
+      {
+        "backbone": "DLinear",
+        "candidate_family": "identity_cross",
+        "router": "combined",
+        "variant": "dynamic_orth",
+        "raw_or_gated": "gated",
+        "seeds": 3,
+        "delta_pct": 0.421136131622394,
+        "delta_sd": 0.702515388027889,
+        "mse": 0.382526566952973,
+        "mae": 0.407483192964836,
+        "local_rate": 0.877318970676242,
+        "test_gain": 0.00161777060303
+      },
+      {
+        "backbone": "DLinear",
+        "candidate_family": "legacy",
+        "router": "history96",
+        "variant": "dynamic_orth",
+        "raw_or_gated": "gated",
+        "seeds": 3,
+        "delta_pct": 0.683171286295847,
+        "delta_sd": 0.520322879261307,
+        "mse": 0.381519973743889,
+        "mae": 0.405864142499939,
+        "local_rate": 0.877318970676242,
+        "test_gain": 0.002624363812114
+      },
+      {
+        "backbone": "DLinear",
+        "candidate_family": "legacy",
+        "router": "legacy",
+        "variant": "dynamic_orth",
+        "raw_or_gated": "gated",
+        "seeds": 3,
+        "delta_pct": 0.591911348618605,
+        "delta_sd": 0.649420822150553,
+        "mse": 0.381870543626933,
+        "mae": 0.40394023289312,
+        "local_rate": 0.0,
+        "test_gain": 0.00227379392907
+      },
+      {
+        "backbone": "OLinear",
+        "candidate_family": "identity_cross",
+        "router": "combined",
+        "variant": "dynamic_orth",
+        "raw_or_gated": "gated",
+        "seeds": 3,
+        "delta_pct": -0.917808643423697,
+        "delta_sd": 1.679589442089817,
+        "mse": 0.364574711465548,
+        "mae": 0.3932893374353,
+        "local_rate": 0.799281867145422,
+        "test_gain": -0.003315666737662
+      },
+      {
+        "backbone": "OLinear",
+        "candidate_family": "legacy",
+        "router": "history96",
+        "variant": "dynamic_orth",
+        "raw_or_gated": "gated",
+        "seeds": 3,
+        "delta_pct": -2.136086201635427,
+        "delta_sd": 0.711689966860966,
+        "mse": 0.368975849334478,
+        "mae": 0.399454073436563,
+        "local_rate": 0.799281867145422,
+        "test_gain": -0.007716804606592
+      },
+      {
+        "backbone": "OLinear",
+        "candidate_family": "legacy",
+        "router": "legacy",
+        "variant": "dynamic_orth",
+        "raw_or_gated": "gated",
+        "seeds": 3,
+        "delta_pct": -2.136086201635427,
+        "delta_sd": 0.711689966860966,
+        "mse": 0.368975849334478,
+        "mae": 0.399454073436563,
+        "local_rate": 0.799281867145422,
+        "test_gain": -0.007716804606592
+      },
+      {
+        "backbone": "PatchTST",
+        "candidate_family": "identity_cross",
+        "router": "combined",
+        "variant": "dynamic_orth",
+        "raw_or_gated": "gated",
+        "seeds": 3,
+        "delta_pct": -0.978222419914447,
+        "delta_sd": 0.500223186600157,
+        "mse": 0.378712517712674,
+        "mae": 0.406551924980073,
+        "local_rate": 0.730530753968254,
+        "test_gain": -0.003668762101874
+      },
+      {
+        "backbone": "PatchTST",
+        "candidate_family": "legacy",
+        "router": "history96",
+        "variant": "dynamic_orth",
+        "raw_or_gated": "gated",
+        "seeds": 3,
+        "delta_pct": -1.43665193338813,
+        "delta_sd": 1.694877867716465,
+        "mse": 0.380431828976834,
+        "mae": 0.408788789148492,
+        "local_rate": 0.871527777777778,
+        "test_gain": -0.005388073366034
+      },
+      {
+        "backbone": "PatchTST",
+        "candidate_family": "legacy",
+        "router": "legacy",
+        "variant": "dynamic_orth",
+        "raw_or_gated": "gated",
+        "seeds": 3,
+        "delta_pct": -3.045346187883784,
+        "delta_sd": 2.661271401281025,
+        "mse": 0.38646513632519,
+        "mae": 0.4153244322972,
+        "local_rate": 0.0,
+        "test_gain": -0.01142138071439
+      }
+    ],
+    "core_rank4": [
+      {
+        "candidate": "ideal",
+        "router": "learned",
+        "mse": 0.252641266696418,
+        "purity": 0.551649305555556
+      },
+      {
+        "candidate": "ideal",
+        "router": "true",
+        "mse": 0.02300460538823,
+        "purity": 1.0
+      },
+      {
+        "candidate": "learned",
+        "router": "learned",
+        "mse": 0.204484421158087,
+        "purity": 0.551649305555556
+      },
+      {
+        "candidate": "learned",
+        "router": "true",
+        "mse": 0.202908001038798,
+        "purity": 1.0
+      }
+    ]
+  },
+  "legacy_replay": {
+    "cells": 72,
+    "max_score_error": 3.1730690297493425e-10,
+    "max_reselection_delta": 0.0,
+    "reason_or_rank_mismatch": 0
+  }
+}

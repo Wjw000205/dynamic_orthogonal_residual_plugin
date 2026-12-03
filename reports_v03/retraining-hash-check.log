@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "F:\Python program\dynamic_orthogonal_residual_plugin\mechanism_v03.py", line 348, in <module>
+    with threadpool_limits(limits=1):main()
+  File "F:\Python program\dynamic_orthogonal_residual_plugin\mechanism_v03.py", line 303, in main
+    p,data,axes,A,bank,support,train=materialize(seed)
+  File "F:\Python program\dynamic_orthogonal_residual_plugin\mechanism_v03.py", line 104, in materialize
+    assert tensor_hash(p.experts)==old.candidate_hash.iloc[0], "identity candidate replay mismatch"
+AssertionError: identity candidate replay mismatch

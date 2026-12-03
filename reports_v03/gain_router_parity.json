@@ -1,0 +1,542 @@
+[
+  {
+    "seed": 2027,
+    "policies": [
+      {
+        "method": "KMeans",
+        "raw_gain": 0.06555296953468115,
+        "gain": 0.06555296953468115,
+        "mse": 0.21721110765190332,
+        "raw_regret": 0.0054609280356450835,
+        "regret": 0.0054609280356450835,
+        "actions": [
+          0,
+          10,
+          127,
+          134,
+          171,
+          326
+        ],
+        "raw_actions": [
+          0,
+          10,
+          127,
+          134,
+          171,
+          326
+        ],
+        "r_stop_keep": true,
+        "confirm_on": true,
+        "ood_rate": 0.013020833333333334,
+        "low_support": 0.0,
+        "conditional_prediction_mse": null,
+        "budget": [
+          1536,
+          512,
+          512,
+          768
+        ],
+        "bank_support": [
+          768,
+          138,
+          160,
+          145,
+          318
+        ]
+      },
+      {
+        "method": "constant",
+        "raw_gain": 0.0661376151420503,
+        "gain": 0.0661376151420503,
+        "mse": 0.21662646204453417,
+        "raw_regret": 0.004874663243891829,
+        "regret": 0.004874663243891829,
+        "actions": [
+          0,
+          10,
+          0,
+          0,
+          0,
+          758
+        ],
+        "raw_actions": [
+          0,
+          10,
+          0,
+          0,
+          0,
+          758
+        ],
+        "r_stop_keep": true,
+        "confirm_on": true,
+        "ood_rate": 0.013020833333333334,
+        "low_support": 0.0,
+        "conditional_prediction_mse": 0.007133891702885394,
+        "budget": [
+          1536,
+          512,
+          512,
+          768
+        ],
+        "bank_support": [
+          768,
+          138,
+          160,
+          145,
+          318
+        ]
+      },
+      {
+        "method": "prototype_table",
+        "raw_gain": 0.06530635325446145,
+        "gain": 0.06530635325446145,
+        "mse": 0.21745772393212304,
+        "raw_regret": 0.005731960759183402,
+        "regret": 0.005731960759183402,
+        "actions": [
+          0,
+          10,
+          127,
+          0,
+          171,
+          460
+        ],
+        "raw_actions": [
+          0,
+          10,
+          127,
+          0,
+          171,
+          460
+        ],
+        "r_stop_keep": true,
+        "confirm_on": true,
+        "ood_rate": 0.013020833333333334,
+        "low_support": 0.0,
+        "conditional_prediction_mse": 0.006086583092909352,
+        "budget": [
+          1536,
+          512,
+          512,
+          768
+        ],
+        "bank_support": [
+          768,
+          138,
+          160,
+          145,
+          318
+        ]
+      },
+      {
+        "method": "linear_gain",
+        "raw_gain": 0.06560931061633211,
+        "gain": 0.06560931061633211,
+        "mse": 0.21715476657025234,
+        "raw_regret": 0.00535671210769411,
+        "regret": 0.00535671210769411,
+        "actions": [
+          201,
+          173,
+          68,
+          49,
+          80,
+          197
+        ],
+        "raw_actions": [
+          201,
+          173,
+          68,
+          49,
+          80,
+          197
+        ],
+        "r_stop_keep": true,
+        "confirm_on": true,
+        "ood_rate": 0.013020833333333334,
+        "low_support": 0.0,
+        "conditional_prediction_mse": 0.0022252075297636183,
+        "budget": [
+          1536,
+          512,
+          512,
+          768
+        ],
+        "bank_support": [
+          768,
+          138,
+          160,
+          145,
+          318
+        ],
+        "mean_epsilon": 0.047540001116083676,
+        "max_regret_minus_bound": -0.003222728128742847
+      }
+    ],
+    "original_trained_head_signal_errors": [
+      0.19303804613680534,
+      0.185268445171711,
+      0.18459088670665583
+    ]
+  },
+  {
+    "seed": 2028,
+    "policies": [
+      {
+        "method": "KMeans",
+        "raw_gain": 0.0694379430778896,
+        "gain": 0.0694379430778896,
+        "mse": 0.207809456013831,
+        "raw_regret": 0.006365909655586315,
+        "regret": 0.006365909655586315,
+        "actions": [
+          0,
+          5,
+          162,
+          109,
+          141,
+          351
+        ],
+        "raw_actions": [
+          0,
+          5,
+          162,
+          109,
+          141,
+          351
+        ],
+        "r_stop_keep": true,
+        "confirm_on": true,
+        "ood_rate": 0.006510416666666667,
+        "low_support": 0.0,
+        "conditional_prediction_mse": null,
+        "budget": [
+          1536,
+          512,
+          512,
+          768
+        ],
+        "bank_support": [
+          768,
+          179,
+          120,
+          144,
+          320
+        ]
+      },
+      {
+        "method": "constant",
+        "raw_gain": 0.06990012712799423,
+        "gain": 0.06990012712799423,
+        "mse": 0.20734727196372635,
+        "raw_regret": 0.005723481094364993,
+        "regret": 0.005723481094364993,
+        "actions": [
+          0,
+          5,
+          0,
+          0,
+          0,
+          763
+        ],
+        "raw_actions": [
+          0,
+          5,
+          0,
+          0,
+          0,
+          763
+        ],
+        "r_stop_keep": true,
+        "confirm_on": true,
+        "ood_rate": 0.006510416666666667,
+        "low_support": 0.0,
+        "conditional_prediction_mse": 0.00809265117532456,
+        "budget": [
+          1536,
+          512,
+          512,
+          768
+        ],
+        "bank_support": [
+          768,
+          179,
+          120,
+          144,
+          320
+        ]
+      },
+      {
+        "method": "prototype_table",
+        "raw_gain": 0.07052374366193971,
+        "gain": 0.07052374366193971,
+        "mse": 0.20672365542978088,
+        "raw_regret": 0.005149357505491857,
+        "regret": 0.005149357505491857,
+        "actions": [
+          0,
+          167,
+          0,
+          0,
+          141,
+          460
+        ],
+        "raw_actions": [
+          0,
+          167,
+          0,
+          0,
+          141,
+          460
+        ],
+        "r_stop_keep": true,
+        "confirm_on": true,
+        "ood_rate": 0.006510416666666667,
+        "low_support": 0.0,
+        "conditional_prediction_mse": 0.006783430733492723,
+        "budget": [
+          1536,
+          512,
+          512,
+          768
+        ],
+        "bank_support": [
+          768,
+          179,
+          120,
+          144,
+          320
+        ]
+      },
+      {
+        "method": "linear_gain",
+        "raw_gain": 0.07045835864639939,
+        "gain": 0.07045835864639939,
+        "mse": 0.2067890404453212,
+        "raw_regret": 0.005103623403832203,
+        "regret": 0.005103623403832203,
+        "actions": [
+          211,
+          145,
+          64,
+          12,
+          39,
+          297
+        ],
+        "raw_actions": [
+          211,
+          145,
+          64,
+          12,
+          39,
+          297
+        ],
+        "r_stop_keep": true,
+        "confirm_on": true,
+        "ood_rate": 0.006510416666666667,
+        "low_support": 0.0,
+        "conditional_prediction_mse": 0.0024566977101622384,
+        "budget": [
+          1536,
+          512,
+          512,
+          768
+        ],
+        "bank_support": [
+          768,
+          179,
+          120,
+          144,
+          320
+        ],
+        "mean_epsilon": 0.05031517049272349,
+        "max_regret_minus_bound": -0.002899801140671665
+      }
+    ],
+    "original_trained_head_signal_errors": [
+      0.1929905263428688,
+      0.19009180424294414,
+      0.19151909237191658
+    ]
+  },
+  {
+    "seed": 2029,
+    "policies": [
+      {
+        "method": "KMeans",
+        "raw_gain": 0.06963917465301285,
+        "gain": 0.06963917465301285,
+        "mse": 0.20601725726036302,
+        "raw_regret": 0.006764525159955106,
+        "regret": 0.006764525159955106,
+        "actions": [
+          0,
+          2,
+          323,
+          149,
+          160,
+          134
+        ],
+        "raw_actions": [
+          0,
+          2,
+          323,
+          149,
+          160,
+          134
+        ],
+        "r_stop_keep": true,
+        "confirm_on": true,
+        "ood_rate": 0.0026041666666666665,
+        "low_support": 0.0,
+        "conditional_prediction_mse": null,
+        "budget": [
+          1536,
+          512,
+          512,
+          768
+        ],
+        "bank_support": [
+          768,
+          333,
+          157,
+          159,
+          114
+        ]
+      },
+      {
+        "method": "constant",
+        "raw_gain": 0.06894082203359918,
+        "gain": 0.06894082203359918,
+        "mse": 0.20671560987977666,
+        "raw_regret": 0.007343238750523377,
+        "regret": 0.007343238750523377,
+        "actions": [
+          0,
+          768,
+          0,
+          0,
+          0,
+          0
+        ],
+        "raw_actions": [
+          0,
+          768,
+          0,
+          0,
+          0,
+          0
+        ],
+        "r_stop_keep": false,
+        "confirm_on": true,
+        "ood_rate": 0.0026041666666666665,
+        "low_support": 0.0,
+        "conditional_prediction_mse": 0.007481351114808525,
+        "budget": [
+          1536,
+          512,
+          512,
+          768
+        ],
+        "bank_support": [
+          768,
+          333,
+          157,
+          159,
+          114
+        ]
+      },
+      {
+        "method": "prototype_table",
+        "raw_gain": 0.07030274988645158,
+        "gain": 0.07030274988645158,
+        "mse": 0.20535368202692428,
+        "raw_regret": 0.006168675555422551,
+        "regret": 0.006168675555422551,
+        "actions": [
+          0,
+          2,
+          323,
+          0,
+          160,
+          283
+        ],
+        "raw_actions": [
+          0,
+          2,
+          323,
+          0,
+          160,
+          283
+        ],
+        "r_stop_keep": true,
+        "confirm_on": true,
+        "ood_rate": 0.0026041666666666665,
+        "low_support": 0.0,
+        "conditional_prediction_mse": 0.006467919503448226,
+        "budget": [
+          1536,
+          512,
+          512,
+          768
+        ],
+        "bank_support": [
+          768,
+          333,
+          157,
+          159,
+          114
+        ]
+      },
+      {
+        "method": "linear_gain",
+        "raw_gain": 0.06981732464664527,
+        "gain": 0.06981732464664527,
+        "mse": 0.2058391072667306,
+        "raw_regret": 0.00652098713320014,
+        "regret": 0.00652098713320014,
+        "actions": [
+          177,
+          168,
+          197,
+          16,
+          91,
+          119
+        ],
+        "raw_actions": [
+          177,
+          168,
+          197,
+          16,
+          91,
+          119
+        ],
+        "r_stop_keep": true,
+        "confirm_on": true,
+        "ood_rate": 0.0026041666666666665,
+        "low_support": 0.0,
+        "conditional_prediction_mse": 0.002301055848028961,
+        "budget": [
+          1536,
+          512,
+          512,
+          768
+        ],
+        "bank_support": [
+          768,
+          333,
+          157,
+          159,
+          114
+        ],
+        "mean_epsilon": 0.04731584698677092,
+        "max_regret_minus_bound": -0.0012387017696489683
+      }
+    ],
+    "original_trained_head_signal_errors": [
+      0.19510313654122344,
+      0.19281165404534975,
+      0.1927639622721032
+    ]
+  }
+]
