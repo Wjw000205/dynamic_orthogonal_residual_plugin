@@ -162,8 +162,16 @@ class Plugin(nn.Module):
         return cluster+1,dist,dist>self.cutoff
 
     def forward(self,x,base_pred,x_time=None,future_time=None,known_future_cov=None,target_indices=None,
-                x_mask=None,return_aux=True):
+                x_mask=None,return_aux=True,channel_ids=None):
         b = base_pred
+        if channel_ids is not None:
+            ids=tuple(int(i) for i in channel_ids)
+            if sorted(ids)!=list(range(x.size(-1))):
+                raise ValueError("channel IDs must form a bijection of the fitted entities")
+            if target_indices is not None and tuple(ids[i] for i in target_indices)!=self.indices:
+                raise ValueError("target entity mismatch")
+            x=x[:,:,np.argsort(ids).tolist()]
+            target_indices=self.indices
         if x.ndim!=3 or b.shape!=(len(x),self.h,len(self.indices)) or (
                 target_indices is not None and tuple(target_indices)!=self.indices):
             raise ValueError("shape or target order disagrees with calibration")

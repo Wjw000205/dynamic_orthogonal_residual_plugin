@@ -240,6 +240,22 @@ def trial(model,seed,code):
             write(out/"blocks.json",block)
             write(out/"geometry.json",geom)
             methods_here=methods(banks,ridge)
+            if block["status"]=="OK":
+                _,keep=partition(g["origins"],a["start"],a["stop"],q.h,cfg.block_size(q.h))
+                matched=accumulate(g["r"],g["m"],proto,ood,cfg,np.flatnonzero(keep))
+                empirical=copy.deepcopy(q)
+                local_banks,_,_=install_geometry(empirical,matched,cfg,block["blocks_per_state"],eps)
+                safe=local_banks["dynamic_orth"].clone()
+                for j,bc in enumerate(block["blocks_per_state"]):
+                    if j and (bc<cfg.min_blocks or matched[j].n<cfg.min_support):
+                        safe[j]=safe[0]
+                methods_here["empirical_uncertainty_geometry"]=safe.cpu().numpy()
+            np.save(out/"test_states.npy",routes["test"][2])
+            for record in geom.values():
+                if "empirical_gain" in record:
+                    record["penalized_greedy"]=record["greedy"]-record["threshold"]*record["greedy_rank"]
+                    record["penalized_refined"]=record["refined"]-record["threshold"]*record["refined_rank"]
+            write(out/"geometry.json",geom)
             details={}
             for method,bank in methods_here.items():
                 met={s:measure(bank,routes[s][2],d[s],cfg) for s in ["geom","select","test"]}
@@ -269,7 +285,11 @@ def trial(model,seed,code):
                         test_gain=metric["base_mse"]-metric["plugin_mse"],orth_error=orth,
                         attribution_error=raw["attribution"]*active if orth is not None else None,
                         deletion_error=raw["deletion"]*active if orth is not None else None,
-                        status="OK",failure_reason=None))
+                        status="OK",failure_reason=None,
+                        zero_rank_rate=float((~active_rank).mean()) if ranks is not None else None,
+                        global_fallback=float((state==0).mean()) if method not in ("frozen_base","global_orth","ridge") else None,
+                        reason_counts=routes["test"][3]["reason_counts"] if method=="dynamic_orth" else None,
+                        geometry_hash=fingerprint([cfg.digest,trained_hash,name,method]) if bank is not None else None))
                 if method=="dynamic_orth":
                     gains=raw["gains"]
                     details.update(explain(q,d["test"],state,bank,gains,gate,splits["test"],cfg))
@@ -277,8 +297,6 @@ def trial(model,seed,code):
             if block["status"]!="OK":
                 rows.append(dict(shared,router=name,variant="empirical_uncertainty_geometry",config_hash=cfg.digest,
                      status=block["status"],failure_reason=f'{block["complete_blocks"]} full blocks < {cfg.min_blocks}'))
-            else:
-                raise ValueError("ETTh1 development contract expects insufficient block support")
             rows.append(dict(shared,router=name,variant="confirmed_parent_child",config_hash=cfg.digest,
                    status="BLOCKED_INSUFFICIENT_CALIBRATION",failure_reason="No external G_confirm and final_test"))
             update=split_routes(q,ff,ds)
@@ -332,7 +350,15 @@ def main():
             code=source()
             for model in args.models:
                 for seed in args.seeds:
-                    trial(model,seed,code)
+                    try:
+                        trial(model,seed,code)
+                    except (OSError,ValueError,RuntimeError,FloatingPointError) as exc:
+                        import traceback
+                        status=("BLOCKED_MISSING_CACHE_OR_CHECKPOINT" if isinstance(exc,FileNotFoundError) or "checksum" in str(exc)
+                                else "FAILED_NUMERICAL" if isinstance(exc,(FloatingPointError,np.linalg.LinAlgError)) else "BLOCKED_RUNTIME")
+                        write(DEST/"failures"/f"{model}_{seed}.json",dict(backbone=model,seed=seed,protocol=PROTOCOL,
+                            status=status,failure_reason=str(exc),trace=traceback.format_exc(),**code))
+                        print(model,seed,status,str(exc),flush=True)
 
 if __name__=="__main__":
     main()

@@ -143,6 +143,8 @@ def block_diagnostic(r,m,proto,ood,origins,start,stop,cfg):
                         for name,e in [('old',None),('empirical',epsilon)]})
     holdout=[]
     chronological=[]
+    previous=None
+    stability=[]
     for j,ix in enumerate(groups):
         if n>1:
             weights=np.ones(n)
@@ -151,6 +153,22 @@ def block_diagnostic(r,m,proto,ood,origins,start,stop,cfg):
             frame=local_frame(train,cfg)
             low=np.array([v.n for v in train])[proto[ix]]<cfg.min_support
             state=np.where(ood[ix]|low,0,proto[ix])
+            if previous is not None:
+                reference,previous_counts=previous
+                prev_state=np.where(ood[ix]|(previous_counts[proto[ix]]<cfg.min_support),0,proto[ix])
+                for a,b in set(zip(prev_state.tolist(),state.tolist())):
+                    take=ix[(prev_state==a)&(state==b)]
+                    for k,(u,v) in enumerate(zip(reference[a],frame[b])):
+                        m0=m[take,k]
+                        du=u@(u.T@m0)
+                        dv=v@(v.T@m0)
+                        residual=r[take]
+                        ga=(2*residual*du-du**2).mean((1,2))
+                        gb=(2*residual*dv-dv**2).mean((1,2))
+                        stability.append(dict(previous_fold=j-1,fold=j,head=k,windows=len(take),
+                               anchor="current omitted block; descriptive comparison only",**subspace(u,v),
+                               output_rmse=float(np.mean((du-dv)**2)**.5),gain_sign_agreement=float((np.sign(ga)==np.sign(gb)).mean())))
+            previous=frame,np.array([v.n for v in train])
             holdout.append(dict(origins=origins[ix].tolist(),dynamic=frame_score(frame,r[ix],m[ix],state),
                                 parent=frame_score(frame,r[ix],m[ix],state*0),local_rate=float((state!=0).mean())))
         # Forward-only validation on all legal targets in this block, using all earlier complete targets.
@@ -162,7 +180,7 @@ def block_diagnostic(r,m,proto,ood,origins,start,stop,cfg):
             chronological.append(dict(start=int(origins[ix[0]]),train_windows=len(prev),windows=len(ix),
                        dynamic=frame_score(frame,r[ix],m[ix],state),parent=frame_score(frame,r[ix],m[ix],state*0),
                        local_rate=float((state!=0).mean())))
-    info.update(lobo=holdout,later_blocks=chronological,note="LOBO estimates a refit procedure; complete-target blocks are not independent.")
+    info.update(lobo=holdout,later_blocks=chronological,adjacent_refit_stability=stability,note="LOBO estimates a refit procedure; complete-target blocks are not independent.")
     return info,epsilon
 
 
