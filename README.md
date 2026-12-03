@@ -1,0 +1,83 @@
+# 动态正交残差预测插件
+
+在冻结的官方预测后叠加三个可带符号的修正。候选网络只读合法历史与基模预测。对每个状态，三个时间子空间互相正交，在所有输出通道间共享。总时间秩上限为 8，允许零秩，也允许一个候选占用全部方向。平方误差贡献在完整预测窗口的标准化坐标上核算。
+
+## 安装与官方来源
+
+实际环境为 Windows、Python 3.10、PyTorch 2.5.1+cu121。使用 Git for Windows 的 Bash 展开官方脚本的变量与数组。三个官方仓库保存在 vendor 下，在独立 Python 进程中加载。新环境可按以下命令准备。
+
+~~~powershell
+python -m pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
+python -m pip install -r requirements.txt
+git clone https://github.com/cure-lab/LTSF-Linear vendor/DLinear
+git -C vendor/DLinear checkout 0c113668a3b88c4c4ee586b8c5ec3e539c4de5a6
+git clone https://github.com/yuqinie98/PatchTST vendor/PatchTST
+git -C vendor/PatchTST checkout 204c21efe0b39603ad6e2ca640ef5896646ab1a9
+git clone https://github.com/jackyue1994/OLinear vendor/OLinear
+git -C vendor/OLinear checkout f168e01a3e0e316ad98330b5e77afed1f77b0af5
+~~~
+
+| 基模 | ETTh1 官方脚本（相对于各自仓库）| H=96 时 L | 原生 seed |
+|---|---|---:|---:|
+| DLinear | scripts/EXP-LongForecasting/Linear/etth1.sh | 336 | 2021 |
+| PatchTST | PatchTST_supervised/scripts/PatchTST/etth1.sh | 336 | 2021 |
+| OLinear | scripts/OLinear/ETTh1_orthoLinear.sh | 96 | 2023 |
+
+每个任务的 provenance.json 保存 Git SHA、实际参数、数据与 checkpoint 的 SHA-256、硬件及基模训练时间。resolved_configs/native.json 来自原生实验对象。插件配置另存于 seed_*/resolved_configs/plugin.json。训练保留官方优化器、损失、学习率、L、H、batch、epoch、验证和早停规则。Windows 使用零个子进程加载数据。运行目录、数据根目录、日志路径单独设置，OLinear 关闭复制源码的选项。
+
+三个原训练器均在每轮旁路评估 test。native.py 屏蔽该监控，保留验证过程，并仿照非 shuffle 的 DataLoader 消耗一次 CPU base seed。日志中的 Test Loss: nan 表示此处没有取标签。选定 checkpoint 后退出训练入口，统一导出。OLinear 的 forecast forward 仅使用 x，其训练器传入的 batch_y 解码参数被移除，监督损失仍使用原标签。
+
+ETTh1 原表长于官方实际使用的 14,400 行。直接对整表取 60% 会跨越第 8,640 行的训练边界。OLinear 仓库未附 ETTh1 矩阵，本实现用原 notebook 前两节、相同矩阵计算和特征分解，显式截到官方训练末端，单独记录矩阵哈希。这是训练范围修正，不能据此声称逐位复现作者权重。Weather 的 OLinear 使用仓库提供的文件，并核对训练段重算矩阵。其 OrthoTrans 与插件的收益空间分别拟合。
+
+## 运行
+
+以下命令在项目目录中执行。已有匹配的 checkpoint 可直接从导出步骤开始。数据文件名应与选定的脚本一致。当前启动器覆盖 ETTh1、weather、electricity 中原生脚本实际提供的 H。
+
+~~~powershell
+$py = "$env:USERPROFILE\.conda\envs\my_fram\python.exe"
+$data = 'F:\Python program\MoELoss - 20260401\data\ETTh1.csv'
+& $py test_protocol.py
+& $py synthetic.py
+& $py synthetic_end_to_end.py
+foreach ($model in 'DLinear','PatchTST','OLinear') {
+    & $py native.py $model $data --horizon 96
+    & $py native.py $model $data --horizon 96 --export
+    & $py experiment.py "reports/ETTh1_$($model)_96" --seeds 2027 2028 2029
+    & $py native.py $model $data --horizon 96 --verify
+    & $py direct_control.py "reports/ETTh1_$($model)_96"
+    & $py diagnostics.py "reports/ETTh1_$($model)_96"
+}
+& $py summarize.py
+~~~
+
+本仓库的官方依赖通过 Git submodule 固定版本。检出本 PR 后执行 `git submodule update --init --recursive` 即可，无需再次 clone 三个上游。仓库随附 ETTh1 已选定的基模与插件权重。从这些权重复核时，跳过上述命令中不带 --export 或 --verify 的基模训练步骤。提供的 ETTh1 CSV 的 SHA-256 为 `f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066`。大体积逐窗口预测和候选缓存可在本地重建。验证报告及所有表格从 [ETTh1 验证报告](reports/validation_report.md) 开始阅读。
+
+Weather 和 Electricity 用各自的 CSV 与对应的 reports 目录。Weather 的 OLinear 可直接传 vendor/OLinear/dataset/weather/weather.csv。大通道数 PatchTST 可先运行 native.py 的 --memory-profile，在 meta 设备上记录自动微分保存的不同存储大小。该值不含完整反向传播峰值。GPU 延时与峰值记录依赖硬件、batch 和同时运行的作业。
+
+## 校准、尺度与比较
+
+已核对公开 ETTh1.csv 的 SHA-256 与本次使用的文件一致，可从 [ETDataset 的 ETTh1 数据文件](https://raw.githubusercontent.com/zhouhaoyi/ETDataset/main/ETT-small/ETTh1.csv) 获取。
+
+主协议为 official_backbone_with_labeled_posthoc_calibration。基模已经用官方 val 选 checkpoint，然后将原 val 按时间切为 50%、25%、25%。分别用 P_fit 拟合三个候选及路由，用 G_geom 拟合空间和集成，用 S_select 选择候选 epoch 与各方法的总体部署开关。普通残差 MLP 用 P_fit 和 G_geom 的合法窗口并集训练。所有方法共享相同 checkpoint 与标签预算。测试一次冻结评估，归因在预测后读取标签。
+
+先切原始时间区间，每个未来窗口完整包含在其所属区间，历史允许向前回看。128/64/64 是窗口数下限，并单列非重叠块数。ETTh1 的 H=96 在三段分别有 1,345、625、625 个窗口及 15、7、7 个非重叠块。高度重叠使独立样本置信区间失效。官方 val 同时参与基模选择和插件拟合，比较需要额外的验证标签。官方测试规则仍适用，特别是 PatchTST 的 drop_last。Weather 有一条重复训练时间戳，原生训练保留两行，校准及测试历史/目标区间检查唯一性。
+
+缓存以数据版本、目标顺序、L/H、基模版本与配置、checkpoint、标准化器、split 及 origin 定位。缓存文件保存原生训练尺度上的时间线、时间戳、日历特征和 float32 预测。目标按 origin 从同一时间线恢复。加载拟合任务时验证文件哈希。研究使用标准化 MSE 和 MAE。若需要原单位曲线，预测乘尺度加均值，各分支修正只乘尺度。
+
+## 模型与校验
+
+plugin.py 中 local 读取最近 96 点及差分，long 读取 16 个时间 bin 的均值和标准差，cross 用每通道历史摘要和 DeepSets 均值池化。C=1 时 cross 没有额外跨通道信息。三个独立的小型 decoder 共享跨通道权重。候选不读取空间。本版保留日历接口，候选和路由实际只用历史和基模预测。origin 仅用于数据核对。
+
+收益矩以 float64 分批累计，包含交叉项与负的候选二阶项。局部估计按 n/(n+128) 收缩，τ 为全局基模 MSE 的 0.001 倍。贪心正交补分配之后，用带回溯的 QR retraction 对所有方向联合精炼，再清理低收益方向。多分支结果是近似解。H>192 默认使用原生网格上的 64 维 DCT 字典，同一候选另有全空间比较。稀疏支持或 OOD 使用全局空间。forecast forward 执行薄矩阵投影，不访问真实残差。
+
+~~~python
+from plugin import Plugin, explain_prediction, evaluate_explanation
+p = Plugin.load("reports/ETTh1_OLinear_96/seed_2027/plugin.pt")
+out = p(x, base_pred, target_indices=p.indices)
+online = explain_prediction(out, p)
+matured = evaluate_explanation(out, y_future)
+~~~
+
+p.load 后为 eval 模式。输出中的 components、coefficients、prediction 与部署开关一致，raw_* 另存未关闭路径。fallback_reason 编码为 0 正常、1 距离超限、2 支持不足、3 零秩。state_id=0 表示采用全局几何。explain_prediction 描述已执行的预测，evaluate_explanation 在标签成熟后给出真实残差的投影、补空间与分支平方误差贡献。该归因只适用于固定输出、完整时间窗口的平方度量。
+
+每个 seed 的 results.csv/json 保留所有对照及 raw/gated，geometry_diagnostics.json 含支持、谱、阈值、求解目标与换基不变描述。origin_raw_gains.npy 逐行保存 origin、实际使用的 state_id 及三个分支收益。explanation_diagnostics.json 和 figures 记录测试归因、状态距离、扰动、组内旋转及案例。案例按全通道逐样本原始收益的最小、下中位、最大选定，绘制第一个目标通道，排序规则不依赖展示效果。stability.json 按标准化原型最近的整体匹配比较跨种子的 projector。
