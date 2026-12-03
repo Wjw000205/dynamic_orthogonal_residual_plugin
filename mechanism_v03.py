@@ -256,14 +256,9 @@ def router_study(seed,p,bank,support):
                     g=np.stack(gains,1),star=np.stack(conditional,1),valid=valid,base=(y*y).mean(1))
     fit_,stop,confirm,test=[stage(i*10000,s) for i,s in enumerate(("fit","select","select","test"),1)]
     def fallback(g,valid):return np.where(valid,g,g[:,1:2])
-    tr=fit_; training=fallback(tr["g"],tr["valid"])
-    avg=training.mean(0);table={j:training[tr["j"]==j].mean(0) for j in np.unique(tr["j"])}
-    beta=[]
-    for i in range(training.shape[1]):
-        keep=tr["valid"][:,i]
-        X=np.column_stack([np.ones(keep.sum()),tr["z"][keep]])
-        reg=np.eye(X.shape[1])*.001*len(X);reg[0,0]=0
-        beta.append(np.linalg.solve(X.T@X+reg,X.T@tr["g"][keep,i]) if keep.any() else np.zeros(X.shape[1]))
+    from gain_actions import fit_action_scores
+    tr=fit_
+    beta,avg,table=fit_action_scores(tr["z"],tr["g"],tr["valid"],tr["j"])
     reports=[]
     for method in ("KMeans","constant","prototype_table","linear_gain"):
         def choose(d):
@@ -273,7 +268,7 @@ def router_study(seed,p,bank,support):
             elif method=="constant":
                 pred=np.broadcast_to(avg,d["g"].shape);act=pred.argmax(1)
             elif method=="prototype_table":
-                pred=np.stack([table.get(i,avg) for i in d["j"]]);act=pred.argmax(1)
+                pred=table[d["j"]];act=pred.argmax(1)
             else:
                 pred=np.column_stack([np.ones(n),d["z"]])@np.stack(beta).T
                 act=np.where(d["valid"],pred,-np.inf).argmax(1)
@@ -296,6 +291,39 @@ def router_study(seed,p,bank,support):
                   ood_rate=float(test["bad"].mean()),low_support=float((support[test["j"]]<p.cfg.min_support).mean()),
                   conditional_prediction_mse=float(((pred-test["star"])[test["valid"]]**2).mean()) if pred is not None else None,
                   budget=[len(d["j"]) for d in (fit_,stop,confirm,test)],bank_support=support.tolist()))
+    from gain_actions import FrozenActionRouter
+    frozen=copy.deepcopy(p)
+    frozen.q.zero_();frozen.mask.zero_()
+    for j,frame in enumerate(bank):
+        for k,u in enumerate(frame):
+            frozen.q[j,k,:,:u.shape[1]]=torch.from_numpy(u)
+            frozen.mask[j,k,:u.shape[1]]=True
+    frozen.support.copy_(torch.tensor(support))
+    frozen.mark_ready(fingerprint(["synthetic/core",seed,"G_discover",tensor_hash(p.experts)]))
+    dest=OUT/"synthetic"/str(seed)
+    frozen.save(dest/"risk_bank.pt")
+    ds=generate(4,seed+40000,"core")[0]["test"][0]
+    for row in reports:
+        module=FrozenActionRouter(frozen,beta,avg,table,row["method"],row["r_stop_keep"],row["confirm_on"]).to(DEVICE)
+        actions=[];raw=[];actual=[]
+        with torch.no_grad():
+            for x,b,y,_ in batches(ds,cfg=p.cfg):
+                out=module(x,b)
+                actions.extend(out["action"].tolist());raw.extend(out["raw_action"].tolist())
+                actual.extend((out["prediction"]-y).double().square().mean((1,2)).tolist())
+        assert abs(np.mean(actual)-row["mse"])<5e-6
+        np.testing.assert_array_equal(np.bincount(actions,minlength=len(bank)+1),row["actions"])
+        np.testing.assert_array_equal(np.bincount(raw,minlength=len(bank)+1),row["raw_actions"])
+        if row["method"]=="linear_gain":
+            z=np.column_stack([np.ones(len(test["z"])),test["z"]])
+            scores=z@beta.T
+            err=np.where(test["valid"],abs(scores-test["star"]),0).max(1)
+            gap=np.where(test["valid"],test["star"],-np.inf).max(1)-test["star"][np.arange(len(raw)),raw]
+            assert np.all(gap<=2*err+1e-8)
+            row["mean_epsilon"]=float(err.mean())
+            row["max_regret_minus_bound"]=float((gap-2*err).max())
+    write(dest/"gain_actions.json",dict(beta=beta.tolist(),average=avg.tolist(),lookup=table.tolist(),policies=reports,
+        bank_hash=sha(dest/"risk_bank.pt"),R_fit_seed=seed+10000,R_stop_seed=seed+20000,G_confirm_seed=seed+30000,final_seed=seed+40000))
     return reports
 
 

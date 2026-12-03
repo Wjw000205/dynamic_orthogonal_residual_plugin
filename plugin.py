@@ -212,7 +212,7 @@ class Plugin(nn.Module):
         if split and not np.array_equal(origins,np.arange(split["start"],split["start"]+split["used"])):
             raise ValueError("selection origins disagree with cache")
         on=bool(b.mean()<a.mean())
-        record=dict(policy=policy,origin_hash=fingerprint(origins.tolist()),n=len(a),base=float(a.mean()),raw=float(b.mean()),
+        record=dict(policy=policy,origin_hash=fingerprint(origins.tolist()),loss_hash=hashlib.sha256(a.tobytes()+b.tobytes()).hexdigest(),n=len(a),base=float(a.mean()),raw=float(b.mean()),
                     dependencies=self.dependency_id(),enabled=on)
         self.selection=dict(record,id=fingerprint(record))
         self.stage="SELECTED_ON" if on else "SELECTED_OFF"
