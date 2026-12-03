@@ -81,7 +81,7 @@ class Candidates(nn.Module):
         self.cross = mlp(d+5+e,width,d,drop)
         self.heads = nn.ModuleList(mlp(d+4,d,1,drop) for _ in range(3))
 
-    def proposals(self,x,b,idx,heads,channel_ids=None):
+    def encode_views(self,x,idx,heads,channel_ids=None):
         y=x[:,:,idx].transpose(1,2)
         n,c,_=y.shape
         views={}
@@ -97,12 +97,39 @@ class Candidates(nn.Module):
             summaries=channel_summary(x,self.embedding,channel_ids)
             glob=self.phi(summaries).mean(1,keepdim=True).expand(-1,c,-1)
             views[2]=self.cross(torch.cat([summaries[:,idx],glob],-1))
-        queries=query(x,b,idx)
+        return views
+
+    def reset_heads(self,h,kind,dim,seed):
+        if kind not in ("scalar","dct") or not 1<=dim<=h:
+            raise ValueError("invalid frozen-encoder head")
+        d=self.cfg.hidden_dim
+        # Local CPU stream leaves encoder initialization and outer RNG unchanged.
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(seed)
+            self.heads=nn.ModuleList(mlp(d+4,d,1 if kind=="scalar" else dim,self.cfg.dropout) for _ in range(3))
+        if kind=="dct":
+            t=torch.arange(h,dtype=torch.float64)[:,None]+.5
+            basis=(2/h)**.5*torch.cos(torch.pi*t*torch.arange(dim)/h)
+            basis[:,0]/=2**.5
+            self.register_buffer("time_basis",basis.float())
+        self.decoder_kind=kind
+
+    def decode(self,views,queries,heads):
         curves=[]
         for k in heads:
-            history=views[k][:,None].expand(-1,b.size(1),-1,-1)
-            curves.append(self.heads[k](torch.cat([history,queries],-1)).squeeze(-1))
+            history=views[k][:,None].expand(-1,queries.size(1),-1,-1)
+            inputs=torch.cat([history,queries],-1)
+            if getattr(self,"decoder_kind","scalar")=="dct":
+                # The final affine map commutes with mean pooling; avoid H copies of each coefficient.
+                hidden=self.heads[k][:3](inputs).mean(1)
+                coeff=self.heads[k][3](hidden)
+                curves.append(torch.einsum("hr,bcr->bhc",self.time_basis,coeff))
+            else:
+                curves.append(self.heads[k](inputs).squeeze(-1))
         return torch.stack(curves,1)
+
+    def proposals(self,x,b,idx,heads,channel_ids=None):
+        return self.decode(self.encode_views(x,idx,heads,channel_ids),query(x,b,idx),heads)
 
     def forward(self,x,b,idx,channel_ids=None):
         return self.proposals(x,b,idx,(0,1,2),channel_ids)
@@ -142,6 +169,8 @@ class Plugin(nn.Module):
             raise ValueError("invalid channel schema")
         channels=len(columns) if columns else max(self.indices)+1
         self.experts = Candidates(self.cfg,channels)
+        if 'decoder' in self.meta:
+            self.experts.reset_heads(h,**self.meta['decoder'])
         j=self.cfg.prototypes
         rank=min(self.cfg.rank_cap,h)
         self.calibration=None
