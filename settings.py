@@ -31,6 +31,7 @@ class Config:
     geometry_dtype: str = "float64"
     cross_view: str = "anonymous"
     identity_dim: int = 8
+    random_control_stream: str = "spawned"
     lr: float = .001
     weight_decay: float = .0001
     batch_size: int = 64
@@ -50,7 +51,7 @@ class Config:
             v = getattr(self,key)
             if v is not None and (type(v) is not int or v<1):
                 raise ValueError(key)
-        if self.cross_view not in ("anonymous","matched_anonymous","identity") or self.geometry_dtype!="float64" or self.version!="0.2":
+        if self.random_control_stream not in ("legacy","spawned") or self.cross_view not in ("anonymous","matched_anonymous","identity") or self.geometry_dtype!="float64" or self.version!="0.2":
             raise ValueError("unsupported method, dtype or version")
         if type(self.seed) is not int or not 0<=self.seed<2**32 or type(self.filter_geometry_ood) is not bool:
             raise ValueError("invalid seed or filter")
@@ -70,7 +71,7 @@ class Config:
 
 
 def legacy_exact(seed=2027):
-    return Config(seed=seed)
+    return Config(seed=seed,random_control_stream='legacy')
 
 
 def matrix(seed):

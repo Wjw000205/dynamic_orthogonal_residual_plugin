@@ -95,7 +95,7 @@ def install_geometry(p,moments,cfg,block_counts=None,epsilon=None):
     """Construct every dependent artifact before publishing a new calibration snapshot."""
     if p.cfg!=cfg or len(moments)!=cfg.prototypes+1 or not moments[0].n:
         raise ValueError("incompatible or empty calibration")
-    rng=np.random.default_rng(np.random.SeedSequence([cfg.seed,271]))
+    rng=np.random.default_rng(cfg.seed if cfg.random_control_stream=='legacy' else np.random.SeedSequence([cfg.seed,271]))
     support=torch.zeros_like(p.support)
     mask=torch.zeros_like(p.mask)
     frame=torch.zeros_like(p.q)
