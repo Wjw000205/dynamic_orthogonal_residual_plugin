@@ -15,43 +15,41 @@ from threadpoolctl import threadpool_limits
 from cache import Windows
 from geometry import Moments, solve, descriptors
 from native import write, sha
+from settings import Config, legacy_exact
 from plugin import Plugin, Direct, context, evaluate_explanation
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-CFG = dict(mode="offline",seed=2027,hidden_dim=32,dropout=.1,local_length=96,kernel=3,dilations=[1,2,4],
-           bins=16,aggregation="deepsets_mean",prototypes=4,min_support=64,ood_quantile=.99,rank_cap=8,
-           pseudocount=128,penalty=.001,refine_steps=20,full_horizon=192,dct_dim=64,geometry_dtype="float64",
-           lr=.001,weight_decay=.0001,batch_size=64,epochs=20,patience=5,joint_finetune=False,
-           case_rule="first target at minimum, lower median and maximum raw per-origin gain; stable origin tie break",
-           shuffled_context="fixed cyclic permutation among locally supported states (fallback preserved)",
-           perturbation="history + 0.001*sin(time index); fixed base",state_fallback_codes=["valid","ood","low_support","zero_rank"])
-
-
-def batches(ds,shuffle=False):
-    for x,b,y,o in DataLoader(ds,batch_size=CFG["batch_size"],shuffle=shuffle):
+def batches(ds,shuffle=False,cfg=None):
+    cfg=cfg or legacy_exact()
+    for x,b,y,o in DataLoader(ds,batch_size=cfg.batch_size,shuffle=shuffle):
         yield x.to(DEVICE),b.to(DEVICE),y.to(DEVICE),o
 
 
-def fit(net,ds,sel,idx,seed):
+def fit(net,ds,sel,idx,seed,cfg=None,history=None):
+    cfg=cfg or getattr(net,'cfg',legacy_exact(seed))
     torch.manual_seed(seed)
-    opt = torch.optim.AdamW(net.parameters(),lr=CFG["lr"],weight_decay=CFG["weight_decay"])
+    opt = torch.optim.AdamW(net.parameters(),lr=cfg.lr,weight_decay=cfg.weight_decay)
     best,wait,trace = np.inf,0,[]
-    for epoch in range(CFG["epochs"]):
+    for epoch in range(cfg.epochs):
         net.train()
-        for x,b,y,_ in batches(ds,True):
+        train_sum=0.
+        for x,b,y,_ in batches(ds,True,cfg):
             loss = (net(x,b,idx)-(y-b)[:,None]).square().mean()
             opt.zero_grad()
             loss.backward()
             opt.step()
+            train_sum+=loss.item()*len(x)
         net.eval()
         with torch.no_grad():
-            score = sum((net(x,b,idx)-(y-b)[:,None]).square().mean().item()*len(x) for x,b,y,_ in batches(sel))/len(sel)
+            score = sum((net(x,b,idx)-(y-b)[:,None]).square().mean().item()*len(x) for x,b,y,_ in batches(sel,cfg=cfg))/len(sel)
         trace.append(score)
+        if history is not None:
+            history.append(dict(epoch=epoch+1,train=train_sum/len(ds),validation=score))
         if score<best:
             best,wait,state = score,0,copy.deepcopy(net.state_dict())
         else:
             wait+=1
-            if wait>=CFG["patience"]:
+            if wait>=cfg.patience:
                 break
     net.load_state_dict(state)
     return trace
@@ -67,30 +65,53 @@ def count(net):
 
 
 @torch.no_grad()
-def calibrate(p, ds, rng, full=False):
+def calibrate(p, ds, rng=None, full=False, cfg=None):
+    cfg=cfg or p.cfg
+    if cfg!=p.cfg:
+        raise ValueError("configuration mismatch")
+    if p.experts.training:
+        raise ValueError("freeze candidate in eval mode before calibration")
     h = p.h
-    moments = [Moments(h,full=full) for _ in range(5)]
-    for x,b,y,_ in batches(ds):
+    moments = [Moments(h,full=full,cfg=cfg) for _ in range(cfg.prototypes+1)]
+    for x,b,y,_ in batches(ds,cfg=cfg):
         j,_,ood = p.route(x,b)
-        ids = j.masked_fill(ood,0).cpu().numpy()
+        ids = (j.masked_fill(ood,0) if cfg.filter_geometry_ood else j).cpu().numpy()
         r = (y-b).cpu().numpy()
         m = p.experts(x,b,p.indices).cpu().numpy()
         moments[0].add(r,m)
-        for i in range(1,5):
+        for i in range(1,cfg.prototypes+1):
             moments[i].add(r[ids==i],m[ids==i])
+    return install_geometry(p,moments,cfg)
+
+
+def estimate(local, global_m, cfg):
+    if not local.n or (local is not global_m and local.n<cfg.min_support):
+        return global_m.ops/global_m.n,0.
+    omega=local.n/(local.n+cfg.pseudocount) if local is not global_m else 1.
+    return omega*local.ops/local.n+(1-omega)*global_m.ops/global_m.n,omega
+
+
+def install_geometry(p,moments,cfg,block_counts=None,epsilon=None):
+    """Construct every dependent artifact before publishing a new calibration snapshot."""
+    if p.cfg!=cfg or len(moments)!=cfg.prototypes+1 or not moments[0].n:
+        raise ValueError("incompatible or empty calibration")
+    rng=np.random.default_rng(np.random.SeedSequence([cfg.seed,271]))
+    support=torch.zeros_like(p.support)
+    mask=torch.zeros_like(p.mask)
+    frame=torch.zeros_like(p.q)
     global_m = moments[0]
-    tau = .001*max(global_m.energy/global_m.n,1e-12)
+    base_tau = cfg.penalty*max(global_m.energy/global_m.n,1e-12)
     banks = {key:torch.zeros_like(p.q) for key in ["random_orth","residual_pca","single_local","single_long","single_cross"]}
-    ridge = torch.zeros(5,3,device=DEVICE)
+    ridge = p.q.new_zeros(cfg.prototypes+1,3)
     diagnostics = {}
     for i,m in enumerate(moments):
-        p.support[i] = m.n
-        if i and m.n<64:
+        support[i] = m.n
+        if i and m.n<cfg.min_support:
             diagnostics[i] = dict(support=m.n,fallback="global")
             continue
-        omega = m.n/(m.n+128) if i else 1.
-        ops = omega*m.ops/m.n + (1-omega)*global_m.ops/global_m.n
-        blocks,info = solve(ops,tau)
+        ops,omega=estimate(m,global_m,cfg)
+        tau=base_tau+(epsilon[i] if epsilon is not None else 0.)
+        blocks,info=solve(ops,tau,cfg=cfg)
         widths = [v.shape[1] for v in blocks]
         space = np.column_stack(blocks)
         noise = np.linalg.qr(rng.normal(size=(space.shape[0],space.shape[1])))[0]
@@ -102,13 +123,13 @@ def calibrate(p, ds, rng, full=False):
             pc_groups[np.argmax([u@op@u for op in ops])].append(u)
         offset = 0
         for k,(q,r) in enumerate(zip(blocks,widths)):
-            p.q[i,k,:,:r] = torch.from_numpy(m.D@q)
-            p.mask[i,k,:r] = True
+            frame[i,k,:,:r] = torch.from_numpy(m.D@q)
+            mask[i,k,:r] = True
             banks["random_orth"][i,k,:,:r] = torch.from_numpy(m.D@noise[:,offset:offset+r])
             offset += r
             if pc_groups[k]:
                 banks["residual_pca"][i,k,:,:len(pc_groups[k])] = torch.from_numpy(m.D@np.array(pc_groups[k]).T)
-            single,_ = solve(ops[k:k+1],tau)
+            single,_ = solve(ops[k:k+1],tau,cfg=cfg)
             banks[["single_local","single_long","single_cross"][k]][i,k,:,:single[0].shape[1]] = torch.from_numpy(m.D@single[0])
         w,lam = m.ridge()
         ridge[i] = torch.from_numpy(w)
@@ -118,14 +139,22 @@ def calibrate(p, ds, rng, full=False):
                     orth_error=float(np.linalg.norm(space.T@space-np.eye(space.shape[1]))),
                     unexplained_dictionary_energy=m.outside/m.n,ridge=w.tolist(),ridge_lambda=lam)
         diagnostics[i] = info
-    banks["dynamic_orth"] = p.q
-    active = [i for i in range(1,5) if moments[i].n>=64]
-    perm = list(range(5))
+    banks["dynamic_orth"] = frame
+    active = [i for i in range(1,cfg.prototypes+1) if moments[i].n>=cfg.min_support]
+    perm = list(range(cfg.prototypes+1))
     for a,b in zip(active,active[1:]+active[:1]):
         perm[a]=b
-    banks["shuffled_context"] = p.q[perm]
-    banks["expert_assignment_swap"] = p.q[:,[2,0,1]]
-    banks["global_orth"] = p.q[:1].expand_as(p.q)
+    banks["shuffled_context"] = frame[perm]
+    banks["expert_assignment_swap"] = frame[:,[2,0,1]]
+    banks["global_orth"] = frame[:1].expand_as(frame)
+    if not all(torch.isfinite(a).all() for a in [ridge,*banks.values()]):
+        raise FloatingPointError("nonfinite geometry")
+    buffers=dict(p._buffers,q=frame,mask=mask,support=support,enabled=torch.ones_like(p.enabled),
+                 block_support=torch.as_tensor(block_counts,device=frame.device) if block_counts is not None else torch.zeros_like(support))
+    metadata=dict(p.meta,geometry_version=hashlib.sha256(frame.cpu().numpy().tobytes()).hexdigest(),
+                  geometry_diagnostics=diagnostics)
+    calibration=dict(banks={k:v.detach().cpu() for k,v in banks.items()},ridge=ridge.cpu())
+    p.__dict__.update(_buffers=buffers,meta=metadata,calibration=calibration)
     return banks,ridge,diagnostics
 
 
@@ -175,117 +204,7 @@ def evaluate(p,direct,banks,ridge,ds,gates=None):
     return acc,detail
 
 
-def run(folder,seed):
-    manifest = json.loads((folder/"cache/manifest.json").read_text())
-    for name,digest in manifest["files"].items():
-        if sha(folder/"cache"/name)!=digest:
-            raise ValueError("cache mismatch "+name)
-    dest = folder/f"seed_{seed}"
-    dest.mkdir(exist_ok=True)
-    cfg = dict(CFG,seed=seed)
-    write(dest/"resolved_configs/plugin.json",cfg)
-    common = {k:manifest[k] for k in ["dataset","backbone","backbone_commit","checkpoint_hash","native_config_id","L","H","protocol"]}
-    common.update(plugin_seed=seed,C_out=len(manifest["targets"]))
-    splits = manifest["splits"]
-    common.update({"n_"+k:v["used"] for k,v in splits.items()})
-    if not all(v["passed"] for v in splits.values()):
-        write(dest/"results.json",[dict(common,status="BLOCKED_INSUFFICIENT_CALIBRATION",failure_reason=splits)])
-        return
-    ds = {k:Windows(folder/"cache",k) for k in splits}
-    torch.manual_seed(seed)
-    rng = np.random.default_rng(seed)
-    p = Plugin(common["H"],manifest["target_indices"],dict(manifest,config=cfg),seed).to(DEVICE)
-    direct = Direct().to(DEVICE)
-    if (dest/"results.json").exists():
-        previous=json.loads((dest/"results.json").read_text())[0]
-        if any(previous[k]!=v for k,v in common.items()):
-            raise ValueError("Completed results belong to another cache or protocol")
-        print("Preserved completed run",dest)
-        return
-    if (dest/"controls.pt").exists():
-        p = Plugin.load(dest/"plugin.pt").to(DEVICE)
-        controls = torch.load(dest/"controls.pt",map_location=DEVICE,weights_only=True)
-        direct.load_state_dict(controls["direct"])
-        direct.eval()
-        banks,ridge,gates = (controls[k] for k in ("banks","ridge","gates"))
-        diag = p.meta["geometry_diagnostics"]
-        select,_ = evaluate(p,direct,banks,ridge,ds["select"])
-        trace_path = dest/"fit_receipt.json"
-        receipt = json.loads(trace_path.read_text()) if trace_path.exists() else [None]*4
-        finish(p,direct,banks,ridge,gates,diag,ds,dest,common,select,*receipt)
-        return
-    if DEVICE.type=="cuda":
-        torch.cuda.reset_peak_memory_stats()
-    start = time.perf_counter()
-    trace = fit(p.experts,ds["fit"],ds["select"],p.indices,seed)
-    p.eval()
-    feat = torch.cat([context(x,b,p.indices) for x,b,_,_ in batches(ds["fit"])])
-    p.fit_router(feat)
-    banks,ridge,diag = calibrate(p,ds["geom"],rng)
-    if p.h>192:
-        full_plugin=copy.deepcopy(p)
-        full_plugin.q.zero_()
-        full_plugin.mask.zero_()
-        comparison,_,full_diag=calibrate(full_plugin,ds["geom"],np.random.default_rng(seed),full=True)
-        banks["full_space_orth"]=comparison["dynamic_orth"]
-        write(dest/"full_space_geometry.json",full_diag)
-    candidate_seconds = time.perf_counter()-start
-    start = time.perf_counter()
-    trace_direct = fit(direct,ConcatDataset([ds["fit"],ds["geom"]]),ds["select"],p.indices,seed)
-    direct_seconds = time.perf_counter()-start
-    select,_ = evaluate(p,direct,banks,ridge,ds["select"])
-    gates = {k:bool(val[0]<select["base_only","raw"][0]) for (k,_),val in select.items()}
-    p.enabled.fill_(gates["dynamic_orth"])
-    p.meta.update(geometry_version=hashlib.sha256(p.q.cpu().numpy().tobytes()).hexdigest(),geometry_diagnostics=diag)
-    p.save(dest/"plugin.pt")
-    torch.save(dict(direct=direct.state_dict(),banks=banks,ridge=ridge,gates=gates),dest/"controls.pt")
-    write(dest/"fit_receipt.json",[trace,trace_direct,candidate_seconds,direct_seconds])
-    finish(p,direct,banks,ridge,gates,diag,ds,dest,common,select,trace,trace_direct,candidate_seconds,direct_seconds)
-
-
-def finish(p,direct,banks,ridge,gates,diag,ds,dest,common,select,trace,trace_direct,candidate_seconds,direct_seconds):
-    results,detail = evaluate(p,direct,banks,ridge,ds["test"],gates)
-    n = len(ds["test"])
-    mse,mae = results["base_only","raw"][:2]/n
-    x,b,_,_ = next(batches(ds["select"]))
-    with torch.inference_mode():
-        latency = sync_time(lambda:p(x,b))
-        loaded = Plugin.load(dest/"plugin.pt").to(DEVICE)
-        torch.testing.assert_close(loaded(x,b)["prediction"],p(x,b)["prediction"])
-    rows = []
-    for (k,mode),(ss,sa,sr,fb,err) in results.items():
-        is_orth = k in banks
-        row = dict(common,plugin_variant=k,raw_or_gated=mode,status="OK",failure_reason=None,
-                   base_mse=mse,base_mae=mae,plugin_mse=ss/n,plugin_mae=sa/n,delta_mse_pct=100*(mse-ss/n)/mse,
-                   selection_enabled=gates[k],selection_mse=select[k,"raw"][0]/len(ds["select"]),
-                   active_rank_mean=sr/n if is_orth else None,fallback_rate=fb/n if is_orth or k=="contextual_ensemble" else None,
-                   attribution_error=err if is_orth else None,orth_error=max(v.get("orth_error",0.) for v in diag.values()) if k=="dynamic_orth" else None,
-                   trainable_params=0 if k=="base_only" else count(direct if k=="direct_residual" else p),
-                   learned_state_bytes=sum(t.numel()*t.element_size() for t in p.buffers()) if k=="dynamic_orth" else None,
-                   train_seconds=direct_seconds if k=="direct_residual" else candidate_seconds if k=="dynamic_orth" else None,
-                   inference_latency=latency if k=="dynamic_orth" else None, latency_batch=len(x))
-        rows.append(row)
-    write(dest/"geometry_diagnostics.json",diag)
-    write(dest/"results.json",rows)
-    with (dest/"results.csv").open("w",newline="") as f:
-        writer = csv.DictWriter(f,fieldnames=rows[0])
-        writer.writeheader()
-        writer.writerows(rows)
-    write(dest/"training.json",dict(selection_trace=trace,direct_trace=trace_direct,gates=gates,
-        candidate_geometry_seconds=candidate_seconds,direct_seconds=direct_seconds,
-        plugin_bytes=(dest/"plugin.pt").stat().st_size,latency_seconds_per_batch=latency,
-        peak_allocated_bytes=torch.cuda.max_memory_allocated() if DEVICE.type=="cuda" else None))
-    np.save(dest/"origin_raw_gains.npy",np.array(detail))
-    print(dest,[(r["plugin_variant"],round(r["delta_mse_pct"],3)) for r in rows if r["raw_or_gated"]=="raw"],flush=True)
-
 
 if __name__=="__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("folder",type=Path,nargs="+")
-    parser.add_argument("--seeds",type=int,nargs="+",default=[2027])
-    args = parser.parse_args()
-    torch.set_num_threads(2)
-    with threadpool_limits(limits=2):
-        for folder in args.folder:
-            for seed in args.seeds:
-                run(folder,seed)
+    from study_v02 import main
+    main()

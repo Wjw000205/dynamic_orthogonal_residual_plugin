@@ -1,20 +1,23 @@
 """Float64 streaming moments and approximate joint orthogonal allocation."""
+from settings import legacy_exact
 import numpy as np
 from scipy.fft import dct
 
 
-def dictionary(h, full=False):
-    if full or h<=192:
+def dictionary(h, full=False, cfg=None):
+    cfg=cfg or legacy_exact()
+    if full or h<=cfg.full_horizon:
         return np.eye(h)
     t = np.arange(h)[:,None]+0.5
-    basis = np.cos(np.pi*t*np.arange(64)/h)*np.sqrt(2/h)
+    basis = np.cos(np.pi*t*np.arange(min(h,cfg.dct_dim))/h)*np.sqrt(2/h)
     basis[:,0] /= np.sqrt(2)
     return basis
 
 
 class Moments:
-    def __init__(self, h, full=False):
-        self.D = dictionary(h,full)
+    def __init__(self, h, full=False, cfg=None):
+        self.cfg=cfg or legacy_exact()
+        self.D = dictionary(h,full,self.cfg)
         d = self.D.shape[1]
         self.h, self.n, self.energy, self.outside = h,0,0.,0.
         self.ops = np.zeros((3,d,d))
@@ -25,7 +28,7 @@ class Moments:
     def add(self, r, m):
         if not len(r):
             return
-        r,m = r.astype("float64"),m.astype("float64")
+        r,m = r.astype(self.cfg.geometry_dtype),m.astype(self.cfg.geometry_dtype)
         n,h,c = r.shape
         a = self.D.T @ r
         b = self.D.T @ m
@@ -54,7 +57,10 @@ def objective(q, ops, labels):
     return float(sum(q[:,i] @ ops[k] @ q[:,i] for i,k in enumerate(labels)))
 
 
-def solve(ops, tau, budget=8, steps=20):
+def solve(ops, tau, budget=None, steps=None, cfg=None):
+    cfg=cfg or legacy_exact()
+    budget=cfg.rank_cap if budget is None else budget
+    steps=cfg.refine_steps if steps is None else steps
     k,d,_ = ops.shape
     q = np.empty((d,0))
     labels = []
@@ -95,7 +101,9 @@ def solve(ops, tau, budget=8, steps=20):
         margins.append((e-tau).tolist())
         groups.append(u@v[:,e>tau+tol])
     return groups,dict(greedy=initial,refined=current,stop=reason,margins=margins,
-                       eigenvalues=np.linalg.eigvalsh(ops).tolist(),tau=tau,
+                       eigenvalues=np.linalg.eigvalsh(ops).tolist(),tau=tau,greedy_rank=len(labels),
+                       refined_rank=len(labels),pruned_rank=sum(g.shape[1] for g in groups),
+                       pruned=objective(np.column_stack(groups),ops,[k for k,g in enumerate(groups) for _ in range(g.shape[1])]),
                        final_penalized=sum(float(np.sum(u*(op@u)))-tau*u.shape[1] for u,op in zip(groups,ops)))
 
 

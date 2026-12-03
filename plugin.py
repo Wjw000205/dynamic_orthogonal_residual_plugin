@@ -1,4 +1,6 @@
 """Offline, shared-channel projected residual proposals. No labels in forward."""
+from dataclasses import asdict
+from settings import Config, legacy_exact, fingerprint
 import json
 import numpy as np
 import torch
@@ -20,7 +22,9 @@ def stats(x):
     return torch.stack((mean,std,slope,rms,lag),-1)
 
 
-def context(x,b,idx):
+def context(x,b,idx,cfg=None):
+    if cfg is not None and cfg.context_window:
+        x=x[:,-cfg.context_window:]
     y = x[:,:,idx]
     s,f = stats(y),stats(b)
     short = y[:,-max(1,y.shape[1]//4):].std(1,unbiased=False)
@@ -28,8 +32,8 @@ def context(x,b,idx):
     return torch.cat([v.mean(1),v.std(1,unbiased=False)],-1)
 
 
-def mlp(n,d,out):
-    return nn.Sequential(nn.Linear(n,d),nn.GELU(),nn.Dropout(.1),nn.Linear(d,out))
+def mlp(n,d,out,dropout=.1):
+    return nn.Sequential(nn.Linear(n,d),nn.GELU(),nn.Dropout(dropout),nn.Linear(d,out))
 
 
 def query(x,b,idx):
@@ -37,33 +41,55 @@ def query(x,b,idx):
     return torch.stack([b,b-x[:,-1:,idx],b.diff(dim=1,prepend=b[:,:1]),pos],-1)
 
 
-def pooled(y):
+def pooled(y,bins=16):
     n,c,l = y.shape
-    pool = lambda z: F.adaptive_avg_pool1d(z.reshape(n*c,1,l),16).reshape(n,c,16)
+    pool = lambda z: F.adaptive_avg_pool1d(z.reshape(n*c,1,l),bins).reshape(n,c,bins)
     mean = pool(y)
     return torch.cat([mean,(pool(y.square())-mean.square()).clamp_min(0).sqrt()],-1)
 
 
+def channel_summary(x, embedding, ids=None):
+    summary=stats(x)
+    if embedding is None:
+        return summary
+    if ids is None:
+        ids=torch.arange(x.size(-1),device=x.device)
+    if len(ids)!=x.size(-1):
+        raise ValueError("channel identity count")
+    tokens=embedding(torch.as_tensor(ids,device=x.device)).expand(len(x),-1,-1)
+    return torch.cat([summary,tokens],-1)
+
+
 class Candidates(nn.Module):
-    def __init__(self,d=32):
+    def __init__(self,cfg=None,channels=1):
         super().__init__()
+        self.cfg=cfg or legacy_exact()
+        d=self.cfg.hidden_dim
+        drop=self.cfg.dropout
+        e=self.cfg.identity_dim if self.cfg.cross_view=="identity" else 0
+        width=d
+        if self.cfg.cross_view=="matched_anonymous":
+            # Match the two identity-conditioned MLPs plus learned embedding.
+            extra=self.cfg.identity_dim*(2*d+channels)
+            width=d+round(extra/(2*(5+d+1)+d))
+        self.embedding=nn.Embedding(channels,e) if e else None
         self.conv = nn.ModuleList([nn.Conv1d(n,d,3,dilation=rate) for n,rate in zip([2,d,d],[1,2,4])])
         self.local = nn.Linear(d*2,d)
-        self.long = mlp(32,d,d)
-        self.phi = mlp(5,d,d)
-        self.cross = mlp(d+5,d,d)
-        self.heads = nn.ModuleList(mlp(d+4,d,1) for _ in range(3))
+        self.long = mlp(2*self.cfg.bins,d,d,drop)
+        self.phi = mlp(5+e,width,d,drop)
+        self.cross = mlp(d+5+e,width,d,drop)
+        self.heads = nn.ModuleList(mlp(d+4,d,1,drop) for _ in range(3))
 
-    def forward(self,x,b,idx):
+    def forward(self,x,b,idx,channel_ids=None):
         y = x[:,:,idx].transpose(1,2)
         n,c,_ = y.shape
-        recent = y[:,:,-96:].reshape(n*c,1,-1)
+        recent = y[:,:,-self.cfg.local_length:].reshape(n*c,1,-1)
         z = torch.cat([recent,recent.diff(dim=-1,prepend=recent[:,:,:1])],1)
         for layer in self.conv:
             z = F.gelu(layer(F.pad(z,(2*layer.dilation[0],0))))
         local = self.local(torch.cat([z[:,:,-1],z.mean(-1)],1)).reshape(n,c,-1)
-        long = self.long(pooled(y))
-        summaries = stats(x)
+        long = self.long(pooled(y,self.cfg.bins))
+        summaries = channel_summary(x,self.embedding,channel_ids)
         glob = self.phi(summaries).mean(1,keepdim=True).expand(-1,c,-1)
         cross = self.cross(torch.cat([summaries[:,idx],glob],-1))
         queries = query(x,b,idx)
@@ -75,31 +101,45 @@ class Candidates(nn.Module):
 
 
 class Direct(nn.Module):
-    def __init__(self,width=96):
+    def __init__(self,width=96,cfg=None,channels=1):
         super().__init__()
-        self.net = mlp(32+96+5+5+4,width,1)
+        self.cfg=cfg or legacy_exact()
+        e=self.cfg.identity_dim if self.cfg.cross_view=="identity" else 0
+        self.embedding=nn.Embedding(channels,e) if e else None
+        augmented=self.cfg.cross_view!="anonymous"
+        self.phi=mlp(5+e,self.cfg.hidden_dim,self.cfg.hidden_dim,self.cfg.dropout) if augmented else nn.Identity()
+        features=2*self.cfg.bins+self.cfg.local_length+5+e+(self.cfg.hidden_dim if augmented else 5)+4
+        self.net = mlp(features,width,1,self.cfg.dropout)
 
-    def forward(self,x,b,idx):
+    def forward(self,x,b,idx,channel_ids=None):
         y = x[:,:,idx].transpose(1,2)
-        summary = stats(x)
-        recent = y[:,:,-96:]
-        history = torch.cat([pooled(y),F.pad(recent,(96-recent.size(-1),0)),
-                             summary[:,idx],summary.mean(1,keepdim=True).expand(-1,len(idx),-1)],-1)
+        summary = channel_summary(x,self.embedding,channel_ids)
+        recent = y[:,:,-self.cfg.local_length:]
+        history = torch.cat([pooled(y,self.cfg.bins),F.pad(recent,(self.cfg.local_length-recent.size(-1),0)),
+                             summary[:,idx],self.phi(summary).mean(1,keepdim=True).expand(-1,len(idx),-1)],-1)
         inp = torch.cat([history[:,None].expand(-1,b.size(1),-1,-1),query(x,b,idx)],-1)
         return self.net(inp).squeeze(-1)[:,None]
 
 
 class Plugin(nn.Module):
-    def __init__(self,h,target_indices,meta=None,seed=2027):
+    def __init__(self,h,target_indices,meta=None,seed=2027,cfg=None):
         super().__init__()
         self.indices = tuple(target_indices)
         if h<1 or not self.indices or min(self.indices)<0 or len(set(self.indices))!=len(self.indices):
             raise ValueError("Expected a positive horizon and distinct target column indices")
-        self.h,self.seed,self.meta = h,seed,meta or {}
-        self.experts = Candidates()
-        for key,value in dict(centers=torch.zeros(4,20),mean=torch.zeros(20),std=torch.ones(20),
-                              cutoff=torch.tensor(0.),nproto=torch.tensor(0),support=torch.zeros(5,dtype=torch.long),
-                              q=torch.zeros(5,3,h,min(8,h)),mask=torch.zeros(5,3,min(8,h),dtype=torch.bool),
+        self.cfg=cfg or legacy_exact(seed)
+        self.h,self.seed,self.meta = h,self.cfg.seed,meta or {}
+        columns=self.meta.get("columns")
+        if columns is not None and (len(set(columns))!=len(columns) or max(self.indices)>=len(columns)):
+            raise ValueError("invalid channel schema")
+        channels=len(columns) if columns else max(self.indices)+1
+        self.experts = Candidates(self.cfg,channels)
+        j=self.cfg.prototypes
+        rank=min(self.cfg.rank_cap,h)
+        self.calibration=None
+        for key,value in dict(centers=torch.zeros(j,20),mean=torch.zeros(20),std=torch.ones(20),
+                              cutoff=torch.tensor(0.),nproto=torch.tensor(0),block_support=torch.zeros(j+1,dtype=torch.long),support=torch.zeros(j+1,dtype=torch.long),
+                              q=torch.zeros(j+1,3,h,rank),mask=torch.zeros(j+1,3,rank,dtype=torch.bool),
                               enabled=torch.tensor(True)).items():
             self.register_buffer(key,value)
 
@@ -108,14 +148,14 @@ class Plugin(nn.Module):
         self.mean.copy_(features.mean(0))
         self.std.copy_(features.std(0,unbiased=False).clamp_min(1e-5))
         z = (features-self.mean)/self.std
-        n = min(4,max(1,len(z)//64),len(torch.unique(z,dim=0)))
+        n = min(self.cfg.prototypes,max(1,len(z)//self.cfg.min_support),len(torch.unique(z,dim=0)))
         km = KMeans(n_clusters=n,random_state=self.seed,n_init=10).fit(z.cpu().numpy())
         self.centers[:n].copy_(torch.from_numpy(km.cluster_centers_))
         self.nproto.fill_(n)
-        self.cutoff.copy_(torch.quantile(torch.cdist(z,self.centers[:n]).min(1).values,.99))
+        self.cutoff.copy_(torch.quantile(torch.cdist(z,self.centers[:n]).min(1).values,self.cfg.ood_quantile))
 
     def route(self,x,b):
-        z = (context(x,b,self.indices)-self.mean)/self.std
+        z = (context(x,b,self.indices,self.cfg)-self.mean)/self.std
         if not int(self.nproto):
             return b.new_zeros(len(b),dtype=torch.long),b.new_zeros(len(b)),b.new_ones(len(b),dtype=torch.bool)
         dist,cluster = torch.cdist(z,self.centers[:int(self.nproto)],compute_mode="donot_use_mm_for_euclid_dist").min(1)
@@ -129,11 +169,16 @@ class Plugin(nn.Module):
             raise ValueError("shape or target order disagrees with calibration")
         if x_mask is not None and not x_mask.all():
             raise ValueError("missing observations require upstream imputation")
+        if self.meta.get("columns") and x.size(-1)!=len(self.meta["columns"]):
+            raise ValueError("channel count differs from fitted schema")
+        if not return_aux and not self.enabled:
+            return b
         m = self.experts(x,b,self.indices)
         j,dist,ood = self.route(x,b)
-        low = self.support[j]<64
+        low = self.support[j]<self.cfg.min_support
         selected = j.masked_fill(ood|low,0)
         q,mask = self.q[selected],self.mask[selected]
+        q=q*mask[:,:,None,:]
         coef = torch.einsum("bkhr,bkhc->bkrc",q,m)
         raw = torch.einsum("bkhr,bkrc->bkhc",q,coef)
         active = raw*self.enabled
@@ -146,15 +191,31 @@ class Plugin(nn.Module):
                     candidate_predictions=m,coefficients=coef*self.enabled,coefficient_mask=mask & self.enabled,
                     state_id=selected,prototype_id=j,routing_distance=dist,effective_ranks=mask.sum(-1)*self.enabled,
                     fallback_reason=reason,geometry_version=self.meta.get("geometry_version","unfitted"),
-                    geometry_columns=q,gate_enabled=self.enabled,raw_coefficients=coef)
+                    support=self.support[selected],block_support=self.block_support[selected],
+                    trigger_ood=ood,trigger_low_support=low,trigger_zero_rank=~mask.any((1,2)),
+                    channel_identity_mapping=self.meta.get("columns"),geometry_columns=q,gate_enabled=self.enabled,raw_coefficients=coef)
 
     def save(self,path):
-        torch.save(dict(h=self.h,indices=self.indices,seed=self.seed,meta=json.loads(json.dumps(self.meta)),state=self.state_dict()),path)
+        torch.save(dict(h=self.h,indices=self.indices,seed=self.seed,meta=json.loads(json.dumps(self.meta)),state=self.state_dict(),config=asdict(self.cfg),config_hash=self.cfg.digest,
+                        calibration=self.calibration),path)
 
     @classmethod
-    def load(cls,path):
+    def load(cls,path,expected=None):
         data = torch.load(path,map_location="cpu",weights_only=True)
-        obj = cls(data["h"],data["indices"],data["meta"],data["seed"])
+        cfg=Config(**data["config"]) if "config" in data else legacy_exact(data["seed"])
+        if data.get("config_hash",cfg.digest)!=cfg.digest:
+            raise ValueError("configuration digest mismatch")
+        meta=data["meta"]
+        if expected is not None:
+            for k in ("columns","targets","target_indices","scale","scaler_mean","scaler_scale","checkpoint_hash","H","L"):
+                if k not in expected or expected[k]!=meta.get(k):
+                    raise ValueError("incompatible artifact field "+k)
+        if "target_indices" in meta and tuple(meta["target_indices"])!=tuple(data["indices"]):
+            raise ValueError("incompatible target order")
+        obj = cls(data["h"],data["indices"],meta,data["seed"],cfg)
+        if "config" not in data:
+            data["state"]["block_support"]=obj.block_support
+        obj.calibration=data.get("calibration")
         obj.load_state_dict(data["state"])
         return obj.eval()
 
