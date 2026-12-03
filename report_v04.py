@@ -124,7 +124,7 @@ def real_pairs(timing):
                        global_local_execution=a.local_execution,global_reason_counts=a.reason_counts)
                 ref=source.query("model==@model and seed==@seed and family==@family and method=='direct' and raw_or_gated==@mode")
                 d.update(historical_direct_mse=ref.iloc[0].mse,control_network_retrained=False,
-                         direct_capacity_matched=family=="legacy")
+                         capacity_matched=family=="legacy")
                 for prefix,method in zip(("global","routed"),paths):
                     d[prefix+"_historical_v03_ms"]=historic.query("model==@model and family==@family and seed==@seed and method==@method").iloc[0].ms
                     current=timings.query("model==@model and family==@family and seed==@seed and method==@method")
@@ -141,6 +141,7 @@ def real_pairs(timing):
 def manifest():
     import scipy
     import sklearn
+    blocked=[row for row in [*read(OUT/"mechanism_results.json"),*gather("parity.json")] if row["status"]!="OK"]
     src=[p for p in Path(".").glob("*.py")]
     archive=read(OUT/"artifact_audit.json")
     for path,record in archive.items():
@@ -155,16 +156,25 @@ def manifest():
           artifacts="artifact_audit.json",scientific_configs="resolved_configs.json",real_selected_snapshots="snapshot_manifest.json",
           synthetic_selections={str(p):sha(p) for p in (OUT/"synthetic").rglob("K1*.pt")},
           files={p.name:sha(p) for p in OUT.iterdir() if p.is_file() and p.name not in ("v04_manifest.json","science.log") and not p.name.startswith("bench_")},
-          status="completed",blocked=[],omissions=["No new independent confirmation interval; all reported test effects are development.",
+          status="completed" if not blocked else "partial",blocked=blocked,omissions=["No new independent confirmation interval; all reported test effects are development.",
           "No new Direct training or neural optimization. fixed_dct Direct comparison is historical and unmatched.",
           "fixed_dct seeds 2028/2029 excluded from new real benchmark by protocol."]))
 
 
 def documents(science, timing, real):
+    real_measurements=gather("parity.json")
+    complete=(len(science)==36 and len(science.drop_duplicates(["seed","condition","decoder"]))==36
+              and len(real_measurements)==24 and all(row["status"]=="OK" for row in real_measurements)
+              and len(real)==36)
+    if not complete:
+        (OUT/"validation_report.md").write_text(
+            f"# 部分评估\\n\\n已完成 {len(science)} 个合成条件、{sum(row['status']=='OK' for row in real_measurements)} 个真实推理核验。"
+            "逐条件缺项及原因见 mechanism_results.json 与 inference_parity.json。完整矩阵判断尚待核验。\\n",encoding="utf8")
+        return
     md=["# v0.4 验证报告", "",
         "在 core/rank4 已观察合成开发集上，DCT 的候选拟合改善转化为完整预测改善。固定候选、分开比较空间后，DCT 全局单 cross 的在三个合法 K1 条件中的平均 MSE 最低。ETTh1 的局部单头在六个模型×家族均值上缓和了误差，只有 DLinear 的 routed 均值同时优于冻结基模。", "",
         "## 制品、样本与评分", "",
-        "参考提交 1eaa2d3。全部 12 个合成存档均为与参考 Git blob 一致的真实权重。六个 400 预算输出头严格恢复；同 seed 三套 encoder 参数逐项一致，同一输入上的 encoder 输出一致。DCT 2029 的实际轮数为 351，其余五个为 400。这些轮数只描述历史优化。新增训练、优化步及基模重训均为 0。每个 split 的样本和合法 context 指纹见 resolved_configs.json。", "",
+        "参考提交 1eaa2d3。全部 12 个合成存档均为与参考 Git blob 一致的真实权重。六个 400 预算输出头严格恢复；同 seed 三套 encoder 参数逐项一致，首个 64 样本开发批次的三种视图 encoder 输出逐元素一致。DCT 2029 的实际轮数为 351，其余五个为 400。这些轮数只描述历史优化。新增训练、优化步及基模重训均为 0。每个 split 的样本和合法 context 指纹见 resolved_configs.json。", "",
         "原 A/B 及候选误差共 12 项复算，最大绝对差约 1.67×10⁻¹⁰。36 个预注册条件全部完成。18 个 K1 均在同一既有 S_select 上独立通过严格均方误差门控。该区间用于过输出头早停。K0/K2/K3 仅报告 raw；开发集标签、真实状态、无噪声均值和真实方向不参与 K1 的推理或门控。", "",
         "## 合成完整预测", "",
         "三个 seed 等权。表中列出 raw MSE 及无噪声完整插件误差；原三头候选均方误差为 scalar 0.174804、DCT 0.087388，基准 MSE 0.266775，观测噪声能量 0.022698。", "",
