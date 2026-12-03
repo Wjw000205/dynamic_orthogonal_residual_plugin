@@ -27,8 +27,9 @@ def simulate():
             eps=float(np.quantile(op_norm,cfg.stability_quantile))
             m=np.zeros((n,3,h,1))
             m[:,0,:,0]=candidate
-            for signal in (False,True):
-                mu=candidate*float(signal)
+            for scale in (0.,1.,.55):
+                signal=scale>0
+                mu=candidate*scale
                 r=noise+mu
                 moment=Moments(h,cfg=cfg)
                 moment.add(r[:,:,None],m)
@@ -44,12 +45,16 @@ def simulate():
                     selected=gain(sel+mu)
                     raw=gain(tst+mu)
                     trace=float(np.sum(u*(ops[0]@u)))
-                    rows.append(dict(n=n,rep=rep,signal=signal,rule=rule,rank=sum(v.shape[1] for v in groups),
+                    rows.append(dict(n=n,rep=rep,signal=signal,signal_scale=scale,rule=rule,rank=sum(v.shape[1] for v in groups),
                             max_eigenvalue=float(np.linalg.eigvalsh(ops[0])[-1]),tau=tau,epsilon=eps,threshold=threshold,
                             calibration_gain=discovery,selection_gain=selected,gate=selected>0,raw_test_gain=raw,
                             gated_test_gain=raw if selected>0 else 0.,population_gain=gain(mu),
                             operator_error=abs(trace-discovery)))
     dest=Path("reports_v02")
+    weak=[r for r in rows if r["signal_scale"]==.55]
+    write(dest/"near_boundary_power.json",weak)
+    pd.DataFrame(weak).to_csv(dest/"near_boundary_power.csv",index=False)
+    rows=[r for r in rows if r["signal_scale"]!=.55]
     frame=pd.DataFrame(rows)
     frame.to_csv(dest/"null_signal_monte_carlo.csv",index=False)
     write(dest/"null_signal_monte_carlo.json",rows)

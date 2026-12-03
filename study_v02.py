@@ -194,7 +194,7 @@ def trial(model,seed,code):
         cfg=base_cfg[family]
         dest=loc/family
         dest.mkdir(exist_ok=True)
-        ident=fingerprint(dict(common=common,configs={s:asdict(base_cfg[s]) for s in names},old_candidate=tensor_hash(old.experts)))
+        ident=fingerprint(dict(common={k:v for k,v in common.items() if k!="code_commit"},configs={s:asdict(base_cfg[s]) for s in names},old_candidate=tensor_hash(old.experts)))
         if (dest/"receipt.json").exists():
             receipt=json.loads((dest/"receipt.json").read_text())
             if ident!=receipt["identity"] or any(sha(dest/f)!=h for f,h in receipt["files"].items()):
@@ -310,6 +310,7 @@ def trial(model,seed,code):
                 restored=loaded(x,b)
                 for key in ("prediction","raw_components","effective_ranks","state_id","coefficients"):
                     torch.testing.assert_close(a[key],restored[key])
+                torch.testing.assert_close(q(x,b,return_aux=False),a['prediction'],atol=3e-5,rtol=2e-5)
                 sec=sync_time(lambda:q(x,b,return_aux=False))
             write(out/"cost.json",dict(batch=len(x),latency=sec,warmup=3,repeats=15,device=str(DEVICE),params=count(q)))
             for row in rows:

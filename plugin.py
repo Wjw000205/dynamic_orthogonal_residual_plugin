@@ -80,24 +80,31 @@ class Candidates(nn.Module):
         self.cross = mlp(d+5+e,width,d,drop)
         self.heads = nn.ModuleList(mlp(d+4,d,1,drop) for _ in range(3))
 
-    def forward(self,x,b,idx,channel_ids=None):
-        y = x[:,:,idx].transpose(1,2)
-        n,c,_ = y.shape
-        recent = y[:,:,-self.cfg.local_length:].reshape(n*c,1,-1)
-        z = torch.cat([recent,recent.diff(dim=-1,prepend=recent[:,:,:1])],1)
-        for layer in self.conv:
-            z = F.gelu(layer(F.pad(z,(2*layer.dilation[0],0))))
-        local = self.local(torch.cat([z[:,:,-1],z.mean(-1)],1)).reshape(n,c,-1)
-        long = self.long(pooled(y,self.cfg.bins))
-        summaries = channel_summary(x,self.embedding,channel_ids)
-        glob = self.phi(summaries).mean(1,keepdim=True).expand(-1,c,-1)
-        cross = self.cross(torch.cat([summaries[:,idx],glob],-1))
-        queries = query(x,b,idx)
-        curves = []
-        for head,view in zip(self.heads,[local,long,cross]):
-            history = view[:,None].expand(-1,b.size(1),-1,-1)
-            curves.append(head(torch.cat([history,queries],-1)).squeeze(-1))
+    def proposals(self,x,b,idx,heads,channel_ids=None):
+        y=x[:,:,idx].transpose(1,2)
+        n,c,_=y.shape
+        views={}
+        if 0 in heads:
+            recent=y[:,:,-self.cfg.local_length:].reshape(n*c,1,-1)
+            z=torch.cat([recent,recent.diff(dim=-1,prepend=recent[:,:,:1])],1)
+            for layer in self.conv:
+                z=F.gelu(layer(F.pad(z,(2*layer.dilation[0],0))))
+            views[0]=self.local(torch.cat([z[:,:,-1],z.mean(-1)],1)).reshape(n,c,-1)
+        if 1 in heads:
+            views[1]=self.long(pooled(y,self.cfg.bins))
+        if 2 in heads:
+            summaries=channel_summary(x,self.embedding,channel_ids)
+            glob=self.phi(summaries).mean(1,keepdim=True).expand(-1,c,-1)
+            views[2]=self.cross(torch.cat([summaries[:,idx],glob],-1))
+        queries=query(x,b,idx)
+        curves=[]
+        for k in heads:
+            history=views[k][:,None].expand(-1,b.size(1),-1,-1)
+            curves.append(self.heads[k](torch.cat([history,queries],-1)).squeeze(-1))
         return torch.stack(curves,1)
+
+    def forward(self,x,b,idx,channel_ids=None):
+        return self.proposals(x,b,idx,(0,1,2),channel_ids)
 
 
 class Direct(nn.Module):
@@ -181,12 +188,26 @@ class Plugin(nn.Module):
             raise ValueError("channel count differs from fitted schema")
         if not return_aux and not self.enabled:
             return b
-        m = self.experts(x,b,self.indices)
         j,dist,ood = self.route(x,b)
         low = self.support[j]<self.cfg.min_support
         selected = j.masked_fill(ood|low,0)
         q,mask = self.q[selected],self.mask[selected]
         q=q*mask[:,:,None,:]
+        if not return_aux and not self.training:
+            # A tensor-only path: no uncomputed diagnostics are returned.
+            active=mask.any(-1)
+            code=(active*active.new_tensor([1,2,4],dtype=torch.long)).sum(-1)
+            pred=b.clone()
+            for group in torch.unique(code).tolist():
+                heads=[k for k in range(3) if group & (1<<k)]
+                if not heads:
+                    continue
+                take=code==group
+                candidates=self.experts.proposals(x[take],b[take],self.indices,heads)
+                u=q[take][:,heads]
+                pred[take]+=(u@(u.transpose(-1,-2)@candidates)).sum(1)
+            return pred
+        m=self.experts(x,b,self.indices)
         coef = torch.einsum("bkhr,bkhc->bkrc",q,m)
         raw = torch.einsum("bkhr,bkrc->bkhc",q,coef)
         active = raw*self.enabled
