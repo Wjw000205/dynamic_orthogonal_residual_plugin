@@ -1,5 +1,6 @@
 """Validated, privately owned FP32 inference image. The v03 selection schema is unchanged."""
 import copy
+import math
 import torch
 from torch import nn
 from settings import fingerprint
@@ -8,6 +9,13 @@ from settings import fingerprint
 def semantics(p):
     if p.stage not in ("SELECTED_ON", "SELECTED_OFF"):
         raise ValueError("preparation requires a bound selection")
+    record = p.selection or {}
+    if (record.get("policy") != "strict_positive_per_origin_S_select_v1" or not record.get("n", 0) > 0
+            or not all(isinstance(record.get(k), str) and len(record[k]) == 64
+                       for k in ("id", "dependencies", "origin_hash", "loss_hash"))
+            or not all(math.isfinite(record.get(k, math.nan)) for k in ("base", "raw"))
+            or record.get("enabled") != (record["raw"] < record["base"])):
+        raise ValueError("invalid v03 selection schema or decision")
     if any(m.training for m in p.modules()):
         raise ValueError("expected eval throughout")
     state = p.state_dict()
@@ -63,6 +71,11 @@ class PreparedPlugin(nn.Module):
             raise RuntimeError("immutable prepared snapshot")
         super().__setattr__(name, value)
 
+    def __delattr__(self, name):
+        if getattr(self, "_sealed", False):
+            raise RuntimeError("immutable prepared snapshot")
+        super().__delattr__(name)
+
     @property
     def metadata(self):
         return copy.deepcopy(self._info)
@@ -71,12 +84,16 @@ class PreparedPlugin(nn.Module):
     def config(self):
         return copy.deepcopy(self._model.cfg)
 
-    def state_dict(self, *args, **kwargs):
-        state = self._model.state_dict(*args, **kwargs)
-        for key in self._model.state_dict():
-            name = kwargs.get("prefix", "") + key
-            state[name] = state[name].detach().clone()
-        return state
+    def state_dict(self, destination=None, prefix="", keep_vars=False):
+        owned = self._model.state_dict(prefix=prefix, keep_vars=False)
+        for key, tensor in owned.items():
+            owned[key] = tensor.detach().clone()
+        if destination is None:
+            return owned
+        destination.update(owned)
+        if hasattr(destination, "_metadata"):
+            destination._metadata.update(copy.deepcopy(owned._metadata))
+        return destination
 
     def train(self, mode=True):
         if mode:

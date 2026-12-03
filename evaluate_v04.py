@@ -2,6 +2,7 @@
 import copy
 import hashlib
 import json
+import subprocess
 from dataclasses import asdict
 from pathlib import Path
 
@@ -46,7 +47,12 @@ def check_file(path, audit):
     with path.open("rb") as f:
         if f.read(4) != b"PK\x03\x04":
             raise FileNotFoundError(f"unmaterialized archive {path}")
-    audit[str(path)] = dict(bytes=path.stat().st_size, sha256=sha(path), source="v03", status="inspected")
+    ref="1eaa2d3abaf1a0eff585cc25460b6bd195400329"
+    blob=subprocess.check_output(["git","rev-parse",ref+":"+path.as_posix()],text=True).strip()
+    actual=subprocess.check_output(["git","hash-object",str(path)],text=True).strip()
+    if actual!=blob:
+        raise ValueError(f"archive differs from reference commit: {path}")
+    audit[str(path)] = dict(bytes=path.stat().st_size, sha256=sha(path), git_blob=blob, source="v03", status="inspected")
 
 
 def encoder(weights):
@@ -170,7 +176,6 @@ def run_seed(seed, archive, rows, replay, audit, configs):
     tj,bad,_ = route["test"]
     old_prop = {s:predict(original,data[s][0]) for s in ("geom","test")}
     tm = estimate_bank(data,old_prop,route,cfg,True)
-    old_scores = {}
     for name,bank,ids in [("A_learned_router",frames(old),np.where(bad|(old.support.cpu().numpy()[tj]<cfg.min_support),0,tj)),
                           ("B_true_state",local_frame(tm,cfg),states+1)]:
         val=score(bank,ids,old_prop["test"],rt,mu)["raw_mse"]
@@ -188,11 +193,23 @@ def run_seed(seed, archive, rows, replay, audit, configs):
             status="BLOCKED_MISSING_ARTIFACT" if isinstance(e,FileNotFoundError) else "BLOCKED_IDENTITY_MISMATCH"
             rows.extend(dict(seed=seed,decoder=kind,condition=k,status=status,reason=str(e)) for k in CONDITIONS)
             continue
-        prop={s:predict(net,d[0]) for s,d in data.items()}
-        cache_id=fingerprint([tensor_hash(net),cfg.digest,data_ids,{k:digest(v) for k,v in prop.items()}])
+
         dest=OUT/"synthetic"/str(seed)/kind
         dest.mkdir(parents=True,exist_ok=True)
-        np.savez(dest/"proposals.npz",**prop)
+        bindings={s:fingerprint([tensor_hash(net),cfg.digest,digest(*d[0].tensors[:2]),digest(d[0].tensors[3])]) for s,d in data.items()}
+        cache=dest/"proposals.npz"
+        receipt=dest/"cache.json"
+        if cache.exists() and receipt.exists():
+            saved=json.loads(receipt.read_text())
+            if saved["inputs"]!=bindings or saved["sha256"]!=sha(cache):
+                raise ValueError(f"proposal cache identity mismatch: {cache}")
+            with np.load(cache,allow_pickle=False) as f:
+                prop={s:f[s] for s in data}
+        else:
+            prop={s:predict(net,d[0]) for s,d in data.items()}
+            np.savez(cache,**prop)
+        cache_id=fingerprint([bindings,{s:digest(v) for s,v in prop.items()}])
+        write(receipt,dict(inputs=bindings,outputs={s:digest(v) for s,v in prop.items()},sha256=sha(cache),id=cache_id))
         audit[str(path)].update(cache_id=cache_id,cache=str(dest/"proposals.npz"),cache_sha=sha(dest/"proposals.npz"),
                                 encoder_output=digest(*original_views.values()))
         err=np.square(prop["test"]-mu[:,None]).mean()
@@ -202,7 +219,7 @@ def run_seed(seed, archive, rows, replay, audit, configs):
         p.experts=net
         p.meta=dict(p.meta,columns=COLS,targets=[COLS[0]],target_indices=[0],scale="generator_native",
                     decoder=dict(kind=kind,dim=16,seed=seed+3100))
-        discovery=fingerprint([data_ids["geom"],cache_id,router_id,cfg.digest])
+        discovery=fingerprint([data_ids["geom"]["samples"],bindings["geom"],digest(prop["geom"]),router_id,cfg.digest])
         moments=estimate_bank(data,prop,route,cfg)
         install_geometry(p,moments,cfg,discovery_id=discovery)
         oracle=estimate_bank(data,prop,route,cfg,True)
@@ -245,6 +262,15 @@ def run_seed(seed, archive, rows, replay, audit, configs):
             local=active & np.array([sum(q.shape[1] for q in bank[j])>0 for j in ids])
             if forward:
                 np.testing.assert_array_equal(ids,forward["state"])
+                projected=apply_frames(bank,ids,prop["test"].astype(float))
+                err=rt.astype(float)-projected.sum(1)
+                expected_losses=np.column_stack((np.square(err).mean(1),abs(err).mean(1)))
+                np.testing.assert_allclose(forward["loss"][:,2:4],expected_losses,atol=5e-6,rtol=0)
+                expected_gain=(2*rt[:,None]*projected-projected**2).mean(2)
+                np.testing.assert_allclose(forward["gains"][:,0],expected_gain,atol=5e-6,rtol=0)
+                rank=np.array([[u.shape[1] for u in bank[j]] for j in ids])
+                np.testing.assert_array_equal(forward["rank"],rank*on)
+                s["max_origin_raw_score_error"]=float(abs(forward["loss"][:,2:4]-expected_losses).max())
                 mean=forward["loss"].mean(0)
                 np.testing.assert_allclose(mean[:4],[s["base_mse"],s["base_mae"],s["raw_mse"],s["raw_mae"]],atol=5e-6,rtol=0)
                 np.testing.assert_allclose(mean[4:],mean[2:4] if on else mean[:2],atol=5e-6,rtol=0)
