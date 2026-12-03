@@ -2,6 +2,28 @@
 
 在冻结的官方预测后叠加三个可带符号的修正。候选网络只读合法历史与基模预测。对每个状态，三个时间子空间互相正交，在所有输出通道间共享。总时间秩上限为 8，允许零秩，也允许一个候选占用全部方向。平方误差贡献在完整预测窗口的标准化坐标上核算。
 
+## v0.2 开发验证
+
+v0.2 以 `409277e9` 为基线，使用原 ETTh1 H=96 基模 checkpoint 和逐 origin 缓存。方法矩阵、数据用途、随机流和父子确认预案在 [实验锁定文件](reports_v02/design.md)。已观测的旧 test 统一作开发分析。全量逐行结果在 [v0.2 报告](reports_v02/validation_report.md) 和 [决策表](reports_v02/decision_table.csv)。
+
+在已有缓存的仓库根目录执行下列 PowerShell 命令。依赖与 v0 相同，模型分别在隔离进程中进行原生校验。若从仅含 Git 跟踪文件的检出开始，先按旧版 README 的 `native.py --export` 步骤从匹配数据和权重重建缓存，或挂载已校验的缓存。真实开发命令不训练基模。
+
+~~~powershell
+$py = "$env:USERPROFILE\.conda\envs\my_fram\python.exe"
+& $py -m unittest -v test_protocol test_v02
+& $py -u study_v02.py --stage audit
+& $py -u null_v02.py
+& $py -u factorial_v02.py
+& $py -u study_v02.py --stage real
+foreach ($m in 'DLinear','PatchTST','OLinear') { & $py -u verify_v02.py $m }
+& $py -u report_v02.py
+& $py -u writeup_v02.py
+~~~
+
+`settings.Config` 定义有效参数。候选、直接对照、路由和几何共享此对象。identity-aware cross 的 ID 由任务 manifest 内的输入列顺序定义。显式传入按重排后列顺序排列的 `channel_ids` 和正确的目标索引可推理同一实体数据。完整 aux 包含实际与原始分量；仅预测接口可跳过关闭的分支。v0 权重可通过 `Plugin.load(path, expected=manifest)` 校验加载。
+
+旧版源码与以下历史命令对应 `409277e9`，历史结果保存在 reports。v0.2 的新输出单独写入 reports_v02。每个真实任务的 receipt 校验影响运行的源码、完整配置、旧候选、缓存、各产物哈希。逐样本 float32 候选缓存在各任务的 proposals 目录。
+
 ## 安装与官方来源
 
 实际环境为 Windows、Python 3.10、PyTorch 2.5.1+cu121。使用 Git for Windows 的 Bash 展开官方脚本的变量与数组。三个官方仓库保存在 vendor 下，在独立 Python 进程中加载。新环境可按以下命令准备。

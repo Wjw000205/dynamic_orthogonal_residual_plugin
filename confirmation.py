@@ -57,3 +57,19 @@ def select_frames(locked,origins,states,parent_gain,child_gain):
         choices[int(j)]=dict(use="child" if better else ("parent" if root else "zero"),blocks=n)
     return dict(status="OK" if blocks>=policy.min_blocks else "INSUFFICIENT_BLOCK_SUPPORT",
                 root="parent" if root else "zero",choices=choices,blocks=blocks)
+
+def confirmed_bank(discovered,decision):
+    """Publish a whole frame per state. Keep scientific status alongside the fallback bank."""
+    frames=np.zeros_like(discovered)
+    root=decision.get("root",decision.get("default","parent"))
+    if root=="parent":
+        frames[:]=discovered[0]
+    for j in range(1,len(frames)):
+        action=decision.get("choices",{}).get(j,{}).get("use",root)
+        if action=="child":
+            frames[j]=discovered[j]
+        elif action=="zero":
+            frames[j].fill(0)
+        elif action!="parent":
+            raise ValueError("unknown whole-frame selection")
+    return frames,decision["status"]

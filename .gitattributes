@@ -8,3 +8,5 @@
 # Preserve the exact bytes of provenance-hashed JSON and cache metadata.
 reports/**/*.json -text
 reports/**/*.json whitespace=cr-at-eol
+reports_v02/**/*.json -text whitespace=cr-at-eol
+reports_v02/**/*.csv -text whitespace=cr-at-eol

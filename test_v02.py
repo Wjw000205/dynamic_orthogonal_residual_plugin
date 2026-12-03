@@ -126,6 +126,32 @@ class V02Checks(unittest.TestCase):
             self.assertTrue(torch.equal(b,p(x,b,return_aux=False)))
             self.assertNotIn("y_future",inspect.signature(p.forward).parameters)
 
+    def test_pruned_prediction_and_schema(self):
+        torch.manual_seed(9)
+        cfg=Config(prototypes=2,min_support=2)
+        meta=dict(columns=["a","b","c"],targets=["a"],target_indices=[0],H=8,L=16,
+                  scale="standardized",scaler_mean=[0]*3,scaler_scale=[1]*3,checkpoint_hash="fixture")
+        p=Plugin(8,[0],meta,cfg=cfg).eval()
+        x,b=torch.randn(12,16,3),torch.randn(12,8,1)
+        p.fit_router(context(x,b,[0],cfg))
+        p.support.fill_(20)
+        for j,k in [(0,0),(1,1),(2,2)]:
+            p.mask[j,k,0]=True
+            p.q[j,k,:,0]=1/8**.5
+        full=p(x,b)
+        torch.testing.assert_close(p(x,b,return_aux=False),full["prediction"])
+        torch.testing.assert_close(p(x[:1],b[:1],return_aux=False),full["prediction"][:1])
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"checkpoint.pt"
+            p.save(path)
+            restored=Plugin.load(path,expected=meta)(x,b)
+            for key in ["prediction","raw_components","effective_ranks","state_id","support","routing_distance"]:
+                torch.testing.assert_close(restored[key],full[key])
+            with self.assertRaises(ValueError):
+                Plugin.load(path,expected=dict(meta,columns=["b","a","c"]))
+            with self.assertRaises(ValueError):
+                Plugin.load(path,expected=dict(meta,scale="original"))
+
     def test_blocks_confirmation(self):
         o=np.arange(625)
         ids,valid=partition(o,0,720,96,96)
