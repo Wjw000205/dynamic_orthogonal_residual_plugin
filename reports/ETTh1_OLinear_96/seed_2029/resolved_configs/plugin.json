@@ -1,0 +1,40 @@
+{
+  "mode": "offline",
+  "seed": 2029,
+  "hidden_dim": 32,
+  "dropout": 0.1,
+  "local_length": 96,
+  "kernel": 3,
+  "dilations": [
+    1,
+    2,
+    4
+  ],
+  "bins": 16,
+  "aggregation": "deepsets_mean",
+  "prototypes": 4,
+  "min_support": 64,
+  "ood_quantile": 0.99,
+  "rank_cap": 8,
+  "pseudocount": 128,
+  "penalty": 0.001,
+  "refine_steps": 20,
+  "full_horizon": 192,
+  "dct_dim": 64,
+  "geometry_dtype": "float64",
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "batch_size": 64,
+  "epochs": 20,
+  "patience": 5,
+  "joint_finetune": false,
+  "case_rule": "first target at minimum, lower median and maximum raw per-origin gain; stable origin tie break",
+  "shuffled_context": "fixed cyclic permutation among locally supported states (fallback preserved)",
+  "perturbation": "history + 0.001*sin(time index); fixed base",
+  "state_fallback_codes": [
+    "valid",
+    "ood",
+    "low_support",
+    "zero_rank"
+  ]
+}

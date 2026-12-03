@@ -1,0 +1,10 @@
+*.py text eol=lf
+*.md text eol=lf
+*.npy binary
+*.pt binary
+*.pth binary
+*.png binary
+*.pdf binary
+# Preserve the exact bytes of provenance-hashed JSON and cache metadata.
+reports/**/*.json -text
+reports/**/*.json whitespace=cr-at-eol
