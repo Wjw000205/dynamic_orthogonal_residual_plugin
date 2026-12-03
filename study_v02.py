@@ -162,8 +162,21 @@ def direct_run(meta,ds,cfg,target,out):
     net=Direct(width,cfg,len(meta["columns"])).to(DEVICE)
     history=[]
     start=time.perf_counter()
-    fit(net,ConcatDataset([ds["fit"],ds["geom"]]),ds["select"],meta["target_indices"],cfg.seed,cfg,history)
-    elapsed=time.perf_counter()-start
+    stamp=fingerprint(dict(config=asdict(cfg),cache=meta["files"],checkpoint=meta["checkpoint_hash"],width=width,
+                           source=sha(Path("plugin.py")),trainer=sha(Path("experiment.py"))))
+    receipt=out/"direct_identity.json"
+    if receipt.exists():
+        prior=json.loads(receipt.read_text())
+        if stamp!=prior["stamp"] or sha(out/"direct.pt")!=prior["file_hash"]:
+            raise ValueError("direct checkpoint identity mismatch")
+        net.load_state_dict(torch.load(out/"direct.pt",map_location=DEVICE,weights_only=True)["weights"])
+        net.eval()
+        history,elapsed=prior["history"],prior["seconds"]
+    else:
+        fit(net,ConcatDataset([ds["fit"],ds["geom"]]),ds["select"],meta["target_indices"],cfg.seed,cfg,history)
+        elapsed=time.perf_counter()-start
+        torch.save(dict(weights=net.state_dict(),width=width,config=asdict(cfg),columns=meta["columns"]),out/"direct.pt")
+        write(receipt,dict(stamp=stamp,file_hash=sha(out/"direct.pt"),history=history,seconds=elapsed))
     scores={}
     with torch.no_grad():
         for s in ("geom","select","test"):
@@ -175,7 +188,6 @@ def direct_run(meta,ds,cfg,target,out):
                 rows.append(torch.stack([a.square().mean((1,2)),a.abs().mean((1,2)),z.square().mean((1,2)),z.abs().mean((1,2))],1).cpu().numpy())
             scores[s]=dict(rows=np.concatenate(rows))
         latency=sync_time(lambda:net(x,b,meta["target_indices"]))
-    torch.save(dict(weights=net.state_dict(),width=width,config=asdict(cfg),columns=meta["columns"]),out/"direct.pt")
     return scores,dict(params=count(net),width=width,history=history,seconds=elapsed,hash=tensor_hash(net),latency=latency,batch=len(x))
 
 
@@ -208,7 +220,7 @@ def trial(model,seed,code):
         rows=[]
         shared=dict(common,candidate_family=family,candidate_hash=trained_hash,train_seconds=training_time)
         for mode in ["raw","gated"]:
-            enabled=basic_scores(scores["select"],True)["delta_mse_pct"]>0
+            enabled=bool(basic_scores(scores["select"],True)["delta_mse_pct"]>0)
             rows.append(dict(shared,variant="direct",router=None,config_hash=cfg.digest,raw_or_gated=mode,gate=enabled,
                     **basic_scores(scores["test"],mode=="raw" or enabled),params=dr["params"],direct_hash=dr["hash"],
                     train_seconds=dr["seconds"],latency=dr["latency"],status="OK",failure_reason=None))
