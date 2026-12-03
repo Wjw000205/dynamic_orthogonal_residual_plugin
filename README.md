@@ -2,6 +2,53 @@
 
 在冻结的官方预测后叠加三个可带符号的修正。候选网络只读合法历史与基模预测。对每个状态，三个时间子空间互相正交，在所有输出通道间共享。总时间秩上限为 8，允许零秩，也允许一个候选占用全部方向。平方误差贡献在完整预测窗口的标准化坐标上核算。
 
+## v0.3 机制证据
+
+[验证报告](reports_v03/validation_report.md) · [预注册协议和追加记录](reports_v03/protocol.md) · [决策表](reports_v03/decision_table.csv) · [理论与证据边界](reports_v03/theory_v03.md)
+
+基线提交为 `09faee7`。新代码在本地研究分支使用现有原生 checkpoint、float32 缓存和冻结候选。输入身份、目标顺序、尺度、上游标签用途、训练与选择区间见 `reports_v03/provenance.json`。每个真实基模只有一份原生 checkpoint。实际测试标签用于 observed-development 评分，不提供新的独立确认。
+
+复现命令在项目根目录执行。完整研究从原缓存开始，需要 v0.2 各任务的 `proposals/{geom,select,test}.npy`；仅有受版本控制文件时，可按 v0.2 的 collect 路径从匹配的冻结候选重建这些数组并校验 provenance 中的 SHA。重现旧基模缓存可用临时独立检出及 v0 的原生导出入口，避免覆盖任何历史实验。下列命令的论文结果及新权重只写 reports_v03。
+
+~~~powershell
+$py = "$env:USERPROFILE\.conda\envs\my_fram\python.exe"
+& $py -u regress_v03.py
+& $py -u blocks_v03.py
+foreach ($m in 'DLinear','PatchTST','OLinear') {
+    if (Test-Path "reports_v03/parity/$m.json") {
+        & $py -u audit_v03.py $m --reuse-native
+    } else {
+        & $py -u audit_v03.py $m
+        & $py -u audit_v03.py $m --reuse-native
+    }
+}
+# 下列命令重做小型合成实验。复核已交付数字可以直接从 router_parity 步骤开始。
+& $py -u mechanism_v03.py
+& $py -u regression_cases_v03.py
+& $py -u router_parity_v03.py
+& $py -u head_costs_v03.py
+& $py -u development_v03.py
+& $py -u verify_controls_v03.py
+foreach ($m in 'DLinear','PatchTST','OLinear') {
+    & $py -u development_v03.py --benchmark $m
+}
+& $py -u stability_v03.py
+& $py -m unittest -v test_protocol test_v02 test_v03
+& $py -u report_v03.py
+& $py -u writeup_v03.py
+~~~
+
+新部署载入示例：
+
+~~~python
+from plugin import Plugin
+p = Plugin.load("reports_v03/real/DLinear/2027/legacy/routed_single_cross.pt", expected=manifest)
+forecast = p(x, base_pred, return_aux=False)
+explanation = p(x, base_pred, return_aux=True)
+~~~
+
+普通加载旧权重只继承几何，实际修正保持关闭。独立历史复算入口 `Plugin.load(path, expected=manifest, legacy_replay=True)` 标明 `LEGACY_REPLAY_UNBOUND`。对新对象用 `select(base_losses, raw_losses, selection_origins)` 写入逐 origin 风险选择结果。生效依赖变化会拒绝旧绑定。确认 API 使用显式上游用途清单和固定权重，本轮没有可运行的真实外部确认任务。合成收益策略可由 `FrozenActionRouter.load(folder, "linear_gain")` 加载，预测只读历史与基模输出。
+
 ## v0.2 开发验证
 
 v0.2 以 `409277e9` 为基线，使用原 ETTh1 H=96 基模 checkpoint 和逐 origin 缓存。方法矩阵、数据用途、随机流和父子确认预案在 [实验锁定文件](reports_v02/design.md)。已观测的旧 test 统一作开发分析。全量逐行结果在 [v0.2 报告](reports_v02/validation_report.md) 和 [决策表](reports_v02/decision_table.csv)。

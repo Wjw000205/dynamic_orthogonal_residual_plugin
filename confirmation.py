@@ -26,12 +26,21 @@ def preregister(path,policy,ranges,h,upstream_data_usage=None):
         raise ValueError("overlap or too-short blocks")
     record=dict(policy=asdict(policy),ranges=ranges,h=h,upstream_data_usage=upstream_data_usage)
     record["id"]=fingerprint(record)
-    if path.exists():
-        import json
-        if json.loads(path.read_text())["id"]!=record["id"]:
-            raise ValueError("attempt to replace locked policy")
-    else:
-        write(path,record)
+    import json,os,tempfile
+    path.parent.mkdir(exist_ok=True,parents=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent,mode="w",encoding="utf8",delete=False) as tmp:
+        json.dump(record,tmp,allow_nan=False)
+        tmp.flush()
+        os.fsync(tmp.fileno())
+    try:
+        try:
+            os.link(tmp.name,path)
+        except FileExistsError:
+            old=json.loads(path.read_text(encoding="utf8"))
+            if old["id"]!=record["id"] or fingerprint({k:v for k,v in old.items() if k!="id"})!=record["id"]:
+                raise ValueError("attempt to replace locked policy")
+    finally:
+        os.unlink(tmp.name)
     return record
 
 
@@ -54,7 +63,7 @@ def select_frames(locked,origins,states,parent_gain,child_gain):
         return dict(status="INSUFFICIENT_BLOCK_SUPPORT",default="parent",choices={},blocks=len(groups))
     states=np.asarray(states)
     gp,gc=np.asarray(parent_gain,dtype=float),np.asarray(child_gain,dtype=float)
-    if any(v.shape!=o.shape for v in (gp,gc,states)) or not np.isfinite([gp,gc]).all():
+    if states.dtype.kind not in "iu" or np.any(states<0) or any(v.shape!=o.shape for v in (gp,gc,states)) or not np.isfinite([gp,gc]).all():
         raise ValueError("invalid aligned gain records")
     w=np.full(len(o),1/len(o))
     if policy.risk_weighting=="equal_block":
@@ -106,8 +115,11 @@ def confirmed_bank(discovered,decision):
     root=decision.get("root",decision.get("default","parent"))
     if root=="parent":
         frames[:]=discovered[0]
+    choices={int(k):item for k,item in decision.get("choices",{}).items()}
+    if len(choices)!=len(decision.get("choices",{})) or any(k<0 or k>=len(frames) for k in choices) or root not in ("parent","zero"):
+        raise ValueError("frame and confirmation state IDs disagree")
     for j in range(1,len(frames)):
-        action=decision.get("choices",{}).get(str(j),decision.get("choices",{}).get(j,{})).get("use",root)
+        action=choices.get(j,{}).get("use",root)
         if action=="child":
             frames[j]=discovered[j]
         elif action=="zero":

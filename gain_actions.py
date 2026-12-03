@@ -3,6 +3,7 @@ import numpy as np
 import torch
 from torch import nn
 from plugin import context
+from settings import fingerprint
 
 
 def fit_action_scores(z,gain,eligible,prototype,regularization=.001):
@@ -30,12 +31,25 @@ class FrozenActionRouter(nn.Module):
         for name,value in [("beta",beta),("average",mean),("lookup",lookup)]:
             self.register_buffer(name,torch.as_tensor(value,dtype=torch.float64))
 
+        self.binding=self.identity()
+
+    def identity(self):
+        return fingerprint([self.plugin.dependency_id(),self.policy,self.keep,self.enabled,
+               self.beta.detach().cpu().tolist(),self.average.detach().cpu().tolist(),self.lookup.detach().cpu().tolist()])
+
+    def train(self,mode=True):
+        super().train(mode)
+        self.plugin.eval()
+        return self
+
     @classmethod
     def load(cls,folder,policy):
         import json
         from native import sha
         from plugin import Plugin
         record=json.loads((folder/"gain_actions.json").read_text())
+        if fingerprint({k:v for k,v in record.items() if k!="policy_id"})!=record.get("policy_id"):
+            raise ValueError("gain-router policy identity mismatch")
         if sha(folder/"risk_bank.pt")!=record["bank_hash"]:
             raise ValueError("gain policy and discovery bank disagree")
         selected=next(p for p in record["policies"] if p["method"]==policy)
@@ -43,6 +57,7 @@ class FrozenActionRouter(nn.Module):
                    policy,selected["r_stop_keep"],selected["confirm_on"]).eval()
 
     def forward(self,x,base_pred,return_aux=True):
+        if self.binding!=self.identity():raise ValueError('stale gain-router binding')
         p=self.plugin
         j,dist,ood=p.route(x,base_pred)
         z=(context(x,base_pred,p.indices,p.cfg)-p.mean)/p.std

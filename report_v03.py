@@ -2,6 +2,7 @@
 import itertools
 import json
 import platform
+import time
 import subprocess
 import sys
 from pathlib import Path
@@ -122,7 +123,11 @@ def aggregate():
             if len(entry)!=1:raise ValueError("unmatched timed path")
             timing=entry.iloc[0]
             df.loc[i,"deployed_ms"]=timing.ms;df.loc[i,"deployed_relative_to_base"]=timing.relative
-            if r.method in CONTROLS:df.loc[i,"control_train_count_this_round"]=0
+            df.loc[i,"shared_candidate_fit_count"]=int(family!="legacy" and r.method not in ("direct","frozen_base"))
+            if r.method in ("direct","frozen_base"):
+                df.loc[i,"train_count"]=0
+                df.loc[i,"train_seconds"]=0.
+            if r.method in CONTROLS:df.loc[i,"control_network_retrained"]=False
         rr=dataids[r.model]
         df.loc[i,"test_origin_sha"]=rr["origin_hashes"]["test"]
     df.to_csv(OUT/"results.csv",index=False);write(OUT/"results.json",records(df))
@@ -150,6 +155,7 @@ def aggregate():
         experiment_source_snapshots=dict(native_and_old_parity="490af5f (unchanged native loader; default FP32 candidate computation)",
             synthetic_training="aaf44ce",real_forward="98b9518",control_binding_and_action_replay="see final source digests"),
         reporting_head=git("rev-parse","HEAD"),file_hashes=sources,source_identity_scope="reconstructed from local commit history and exact saved artifacts",
+        elapsed_seconds_since_protocol_commit=time.time()-float(git("show","-s","--format=%ct","6ed4f67")),wall_time_scope="implementation, experiments and audit since initial protocol lock",
         hardware=torch.cuda.get_device_name(),torch=str(torch.__version__),python=sys.version,platform=platform.platform(),
         native_train_count=0,native_test_traversals_per_checkpoint=1,C_decision=read(OUT/"expansion_decision.json"),
         upstream_data_usage=dict(base_train=[[0,8640]],base_early_stop=[[8640,11520]],candidate_train=[[8640,10080]],candidate_stop=[[10800,11520]],
@@ -157,6 +163,12 @@ def aggregate():
           observed_development=[[11520,14400]],independent_R_fit=None,independent_G_confirm=None,independent_final=None),
         synthetic_originals=read(OUT/"mechanism_training.json"),null_evidence="Reused v02 independent-stream gains; reconstructed observed base risk with stream 12",
         timing="same device/float32/native select batch; 4 warmups + 12 synchronized repeats; per-path memory reset; other system activity uncontrolled"))
+    for pth in (OUT/"real").glob("*/*/*/run.json"):
+        rr=read(pth); folder=pth.parent
+        if rr["family"]=="fixed_dct":
+            cp=torch.load(folder/"frozen_encoder_dct.pt",weights_only=True,map_location="cpu")
+            info=dict(fit_epochs=len(cp["trace"]),seconds=cp["seconds"],encoder_sha=cp["encoder_sha"],head_sha=sha(folder/"frozen_encoder_dct.pt"))
+            write(folder/"head_training.json",info)
     print(df.status.value_counts().to_dict(),len(cost),"timed paths",flush=True)
 
 if __name__=="__main__":

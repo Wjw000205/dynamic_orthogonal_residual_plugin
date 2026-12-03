@@ -258,7 +258,9 @@ def router_study(seed,p,bank,support):
     def fallback(g,valid):return np.where(valid,g,g[:,1:2])
     from gain_actions import fit_action_scores
     tr=fit_
+    fit_start=time.perf_counter()
     beta,avg,table=fit_action_scores(tr["z"],tr["g"],tr["valid"],tr["j"])
+    joint_fit_seconds=time.perf_counter()-fit_start
     reports=[]
     for method in ("KMeans","constant","prototype_table","linear_gain"):
         def choose(d):
@@ -322,8 +324,10 @@ def router_study(seed,p,bank,support):
             assert np.all(gap<=2*err+1e-8)
             row["mean_epsilon"]=float(err.mean())
             row["max_regret_minus_bound"]=float((gap-2*err).max())
-    write(dest/"gain_actions.json",dict(beta=beta.tolist(),average=avg.tolist(),lookup=table.tolist(),policies=reports,
-        bank_hash=sha(dest/"risk_bank.pt"),R_fit_seed=seed+10000,R_stop_seed=seed+20000,G_confirm_seed=seed+30000,final_seed=seed+40000))
+    policy_record=dict(beta=beta.tolist(),average=avg.tolist(),lookup=table.tolist(),policies=reports,
+        joint_action_estimation_seconds=joint_fit_seconds,bank_hash=sha(dest/"risk_bank.pt"),R_fit_seed=seed+10000,R_stop_seed=seed+20000,G_confirm_seed=seed+30000,final_seed=seed+40000)
+    policy_record["policy_id"]=fingerprint(policy_record)
+    write(dest/"gain_actions.json",policy_record)
     return reports
 
 
