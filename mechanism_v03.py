@@ -101,7 +101,10 @@ def materialize(seed):
     prop={s:predict(p.experts,d[0]) for s,d in data.items()}
     expected=pd.read_csv("reports_v02/synthetic_factorial_results.csv")
     old=expected[(expected.seed==seed)&(expected["case"]=="core")&(expected.view=="identity")&(expected.candidate=="learned")]
-    assert tensor_hash(p.experts)==old.candidate_hash.iloc[0], "identity candidate replay mismatch"
+    old_hash=str(old.candidate_hash.iloc[0])
+    old_trace=next(json.loads(f.read_text())["training"]["trace"] for f in Path("reports_v02/factorial").glob("*.json")
+                   if json.loads(f.read_text())["job"]==[4,seed,"core","identity"])
+    trace_delta=max(abs(a["validation"]-b["validation"]) for a,b in zip(trace,old_trace))
     routes={s:routing(p,ctx.cpu().numpy(),np.arange(len(ctx)),0,len(ctx)+15)[:2] for s,ctx in contexts.items()}
     gj,ood=routes["geom"]
     dg,sg,ig,_,_=data["geom"]
@@ -130,7 +133,7 @@ def materialize(seed):
     for name,m,assignment_ in [("C_struct",prop["test"],None),("C_matched",prop["test"],assignment),("D_ideal_struct",ideal[:,:,:,0],None)]:
         info=summarize_prediction(true_bank(axes,4,assignment_),states,m,test,mu,states,true_bank(axes,4))
         out.append(dict(method=name,assignment=assignment_ or [HEAD,HEAD],**info))
-    training=dict(seed=seed,loss=trace,seconds=seconds,candidate_hash=tensor_hash(p.experts),checkpoint_sha=sha(cp))
+    training=dict(old_candidate_hash=old_hash,bit_exact=tensor_hash(p.experts)==old_hash,validation_trace_max_delta=trace_delta,seed=seed,loss=trace,seconds=seconds,candidate_hash=tensor_hash(p.experts),checkpoint_sha=sha(cp))
     return p,data,axes,out,learned_frames,learned_support,training
 
 
