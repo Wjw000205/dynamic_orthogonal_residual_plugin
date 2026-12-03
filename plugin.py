@@ -250,7 +250,16 @@ class Plugin(nn.Module):
         dist,cluster = torch.cdist(z,self.centers[:int(self.nproto)],compute_mode="donot_use_mm_for_euclid_dist").min(1)
         return cluster+1,dist,dist>self.cutoff
 
+    def prepare_inference(self):
+        from inference_v04 import PreparedPlugin
+        return PreparedPlugin(self)
+
     def forward(self,x,base_pred,x_time=None,future_time=None,known_future_cov=None,target_indices=None,
+                x_mask=None,return_aux=True,channel_ids=None):
+        return self._predict(self.gate(),x,base_pred,x_time,future_time,known_future_cov,target_indices,
+                             x_mask,return_aux,channel_ids)
+
+    def _predict(self,gate,x,base_pred,x_time=None,future_time=None,known_future_cov=None,target_indices=None,
                 x_mask=None,return_aux=True,channel_ids=None):
         b = base_pred
         if channel_ids is not None:
@@ -268,7 +277,6 @@ class Plugin(nn.Module):
             raise ValueError("missing observations require upstream imputation")
         if self.meta.get("columns") and x.size(-1)!=len(self.meta["columns"]):
             raise ValueError("channel count differs from fitted schema")
-        gate=self.gate()
         if not return_aux and not gate:
             return b
         if self.frame_policy=="global" and not return_aux:
@@ -312,7 +320,7 @@ class Plugin(nn.Module):
                     fallback_reason=reason,geometry_version=self.meta.get("geometry_version","unfitted"),
                     support=self.support[selected],block_support=self.block_support[selected],
                     trigger_ood=ood,trigger_low_support=low,trigger_zero_rank=~mask.any((1,2)),
-                    channel_identity_mapping=self.meta.get("columns"),geometry_columns=q,gate_enabled=gate,deployment_stage=self.stage,raw_coefficients=coef)
+                    channel_identity_mapping=self.meta.get("columns"),raw_geometry_columns=q,geometry_columns=q if gate else torch.zeros_like(q),gate_enabled=gate,deployment_stage=self.stage,raw_coefficients=coef)
 
     def save(self,path):
         self.gate()
