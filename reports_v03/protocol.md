@@ -13,3 +13,5 @@
 **P1-D** 理想候选受学习路由限制时，在同一冻结的 KMeans 路由、估计 frame、候选上比较原动作、最佳常量、按原型动作表、线性条件收益 ridge（标准化 context，惩罚 1e-3，截距不惩罚）。独立 R_fit/R_stop/G_confirm/final 合成样本 1536/512/512/768，分别用原种子加 10000/20000/30000/40000，新生成器调用之间独立。允许 zero、global、所有达到支持且当前非 OOD 的完整局部 frame；不可用的拟议动作回到 global。平局 zero、global、编号升序。各策略在 R_stop 相对 global 严格有益才保留，在 G_confirm 对 zero 严格有益才部署。末段仅评估合法条件均值收益、同资格条件 regret、含噪风险和动作频率。真实 R_fit/R_stop/G_confirm 缺失则阻塞。
 
 **P2** 各 seed 主组共用 v0.2 legacy 候选，history96 frame；global_single_cross、routed_single_cross、global_multi、dynamic_multi，同一 rank_cap=8、原算子和 tau。另报 base、signed ridge、contextual ridge、Direct、shuffled、旧 legacy anchor。每方法自己选 gate。记录同 origin 的损失差、逐块变化、零头与活跃头分别计数。判据为效应大小、配对方向与强对照，旧开发时间区间不是新确认集。P0 若有未解边界/数值问题，只阻塞依赖分支。
+
+追加 2026-12-04 06:06（主分析已完成）：补记前向第二折仅有一个成熟训练窗口时的全局估计，供核对所有数值上可评分的 origin。单独标记描述性超低训练支持。预注册的主要留出汇总仍按每折训练至少64窗计算；块长、局部支持量、bootstrap 及确认门槛均不变。合成重训候选记录新旧权重 hash 是否逐位相同，并使用原定数值容差比较原系统 MSE。

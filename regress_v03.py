@@ -45,11 +45,16 @@ def checks():
             assert audit_stage_origins(lock,ix)["status"]=="OK"
             res=select_frames(lock,origin,j,base,g)
             assert res["choices"]["1"]["use"]=="parent"
-            pos=select_frames(lock,origin,j,base,gain(child)+10)
+            rr_pos=rr+480*v
+            positive_gain=lambda val:(2*rr_pos*val-val**2).mean(1)
+            pos=select_frames(lock,origin,j,positive_gain(parent),positive_gain(child))
             assert pos["choices"]["1"]["use"]=="child"
             bank=np.stack([np.outer(u,u),np.outer(v,v)])
             chosen,status=confirmed_bank(bank,json.loads(json.dumps(pos)))
             assert np.allclose(chosen[1],bank[1]) and np.allclose(chosen[0],bank[0])
+            np.testing.assert_allclose(positive_gain((chosen[j]@m)).mean(),pos["selected_gain"])
+            selected,status=confirmed_bank(bank,json.loads(json.dumps(res)))
+            np.testing.assert_allclose(gain(selected[j]@m).mean(),res["selected_gain"])
             actual_gain=gain(np.where(j[:,None],child,parent))
             np.testing.assert_allclose([actual_gain.mean(),(actual_gain-base).mean()],[-4.305,-4.405])
             bad=select_frames(preregister(Path(tmp)/(risk+"bad"),Policy(195),ranges,96),origin,j,base,g)

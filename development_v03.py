@@ -36,12 +36,28 @@ class ControlPath(nn.Module):
         if weights is not None:self.register_buffer("weights",weights)
         else:self.weights=None
 
+    def dependency_id(self):
+        return fingerprint([self.method,self.idx,tensor_hash(self),self.p.cfg.digest if self.p is not None else None,
+                            self.selection.get("source_sha"),self.selection.get("checkpoint")])
+
+    def select(self,loss,origins):
+        # Selection is explicitly per origin and strictly improves on the base.
+        spec={k:v for k,v in self.selection.items() if k not in ("id","binding","evidence_hash")}
+        if fingerprint(np.asarray(origins).tolist())!=spec["selection_origins"]:
+            raise ValueError("selection identity mismatch")
+        spec.update(enabled=bool(loss[:,2].mean()<loss[:,0].mean()),base_mse=float(loss[:,0].mean()),
+                    raw_mse=float(loss[:,2].mean()),evidence_hash=fingerprint(loss[:,[0,2]].tolist()),binding=self.dependency_id())
+        self.selection=dict(spec,id=fingerprint(spec))
+        return self.selection
+
     def forward(self,x,b,return_aux=False):
+        if self.selection.get("id") and (fingerprint({k:v for k,v in self.selection.items() if k!="id"})!=self.selection["id"] or self.selection.get("binding")!=self.dependency_id()):
+            raise ValueError("stale control selection")
         on=self.selection["enabled"]
         if not return_aux and (not on or self.method=="frozen_base"):return b
         state=None
         if self.method=="frozen_base":
-            curves=torch.zeros_like(b[:,None]);raw=curves
+            curves=None;raw=b[:,None][:,:0]
         elif self.method=="direct":
             curves=self.net(x,b,self.idx);raw=curves
         else:
@@ -217,8 +233,7 @@ def trial(model,seed,family):
                   selection_origins=common["origin_hash"]["select"],checkpoint=meta["checkpoint_hash"],method=method)
         control=build_control(method,dest,meta,direct_src,spec)
         with torch.no_grad():sel=control_score(control,ds["select"])
-        spec.update(enabled=bool(sel[:,2].mean()<sel[:,0].mean()),base_mse=sel[:,0].mean(),raw_mse=sel[:,2].mean())
-        spec["id"]=fingerprint(spec)
+        spec=control.select(sel,ds["select"].origins)
         with torch.no_grad():loss=control_score(control,ds["test"])
         losses[method]=loss;ct[method]=spec
         rows+=rows_for(common,method,loss,spec["enabled"],float((states["test"]>0).mean()) if method=="contextual_ridge" else 0.,

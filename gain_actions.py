@@ -30,6 +30,18 @@ class FrozenActionRouter(nn.Module):
         for name,value in [("beta",beta),("average",mean),("lookup",lookup)]:
             self.register_buffer(name,torch.as_tensor(value,dtype=torch.float64))
 
+    @classmethod
+    def load(cls,folder,policy):
+        import json
+        from native import sha
+        from plugin import Plugin
+        record=json.loads((folder/"gain_actions.json").read_text())
+        if sha(folder/"risk_bank.pt")!=record["bank_hash"]:
+            raise ValueError("gain policy and discovery bank disagree")
+        selected=next(p for p in record["policies"] if p["method"]==policy)
+        return cls(Plugin.load(folder/"risk_bank.pt"),record["beta"],record["average"],record["lookup"],
+                   policy,selected["r_stop_keep"],selected["confirm_on"]).eval()
+
     def forward(self,x,base_pred,return_aux=True):
         p=self.plugin
         j,dist,ood=p.route(x,base_pred)

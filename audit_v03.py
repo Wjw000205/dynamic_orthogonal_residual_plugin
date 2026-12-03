@@ -90,21 +90,28 @@ def resource(fn,modules,batch):
 
 
 @torch.no_grad()
-def audit(model):
+def audit(model,reuse_native=False):
     folder,meta,ds=load_data(model)
     net,n,checkpoint,commit,basehash=frozen_native(model,folder,meta)
     base=FrozenNative(net,96,meta["target_indices"]).eval()
-    native_err=0.;origins=[]
-    for x,b,y,o in DataLoader(ds["test"],batch_size=n):
-        pred=base(x.to(DEVICE)).cpu()
-        torch.testing.assert_close(pred,b,atol=3e-5,rtol=2e-5)
-        native_err=max(native_err,float((pred-b).abs().max()));origins.extend(o.tolist())
-    del x,b,y,pred
-    assert np.array_equal(origins,ds["test"].origins)
-    x=next(iter(DataLoader(ds["select"],batch_size=n)))[0].to(DEVICE)
-    costs=[]
-    bc=resource(lambda:base(x),[base],n)
-    costs.append(dict(method="base_only",model=model,**bc))
+    origins=ds["test"].origins.tolist()
+    path=OUT/"parity"/(model+".json")
+    if reuse_native:
+        evidence=json.loads(path.read_text())
+        assert evidence["checkpoint"]==sha(checkpoint) and evidence["test_origins"]==origins and evidence["source_sha" if "source_sha" in evidence else "base_sha"]==commit
+        native_err=evidence["native_error"]
+        costs=[]
+    else:
+        actual=[];native_err=0.
+        for x,b,y,o in DataLoader(ds["test"],batch_size=n):
+            pred=base(x.to(DEVICE)).cpu()
+            torch.testing.assert_close(pred,b,atol=3e-5,rtol=2e-5)
+            native_err=max(native_err,float((pred-b).abs().max()));actual.extend(o.tolist())
+        del x,b,y,pred
+        assert actual==origins
+        x=next(iter(DataLoader(ds["select"],batch_size=n)))[0].to(DEVICE)
+        bc=resource(lambda:base(x),[base],n)
+        costs=[dict(method="base_only",model=model,**bc)]
     result=[]
     old=pd.read_csv("reports_v02/results.csv")
     for path in sorted((V2/model).glob("*/*/*/plugin.pt")):
@@ -146,17 +153,18 @@ def audit(model):
             legacy_replay_error=max(errors),explicit_selection_error=float(np.max(abs(new["loss"]-d["loss"]))),
             branch_gain_error=branch_error,fast_error=d["fast_error"],attribution_error=d["attribution_error"],
             gate=selected.gate(),gate_id=selected.selection["id"],raw_mse=means[2],actual_mse=means[4],candidate_hash=tensor_hash(selected.experts)))
-        for aux in (False,True):
+        for aux in (() if reuse_native else (False,True)):
             fn=lambda:selected(x,base(x),return_aux=aux)
             cost=resource(fn,[base,selected],n)
             costs.append(dict(model=model,seed=seed,router=name,method="full_aux" if aux else "prediction_only",**cost))
         del selected
     for row in costs:row.update(relative=row["ms"]/bc["ms"],extra_ms=row["ms"]-bc["ms"])
-    write(OUT/"parity"/(model+".json"),dict(base_sha=commit,checkpoint=sha(checkpoint),native_error=native_err,
+    write(OUT/("parity_final" if reuse_native else "parity")/(model+".json"),dict(native_reused=reuse_native,source_files={f:sha(Path(f)) for f in ("plugin.py","audit_v03.py","geometry.py","experiment.py")},base_sha=commit,checkpoint=sha(checkpoint),native_error=native_err,
           test_origins=origins,native_traversals=1,base_hash=basehash,rows=result))
-    pd.DataFrame(costs).to_csv(OUT/"parity"/(model+"_cost.csv"),index=False)
+    if not reuse_native:pd.DataFrame(costs).to_csv(OUT/"parity"/(model+"_cost.csv"),index=False)
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser();parser.add_argument("model",choices=MODELS)
     torch.set_num_threads(2)
-    audit(parser.parse_args().model)
+    parser.add_argument("--reuse-native",action="store_true")
+    args=parser.parse_args();audit(args.model,args.reuse_native)
