@@ -4,6 +4,7 @@ import numpy as np
 import torch
 from experiment import estimate
 from geometry import Moments,solve
+from time_protocol import make_origin_blocks,make_geometry_holdout
 
 FEATURES=[prefix+name for prefix in ("channel_mean_","channel_std_") for name in
           ("hist_mean","hist_std","hist_slope","hist_diff_rms","hist_lag1","forecast_mean_minus_last",
@@ -107,12 +108,12 @@ def frame_score(frames,r,m,state):
 
 def block_diagnostic(r,m,proto,ood,origins,start,stop,cfg):
     h=r.shape[1]
-    ids,inside=partition(origins,start,stop,h,cfg.block_size(h))
-    groups=[np.flatnonzero((ids==b)&inside) for b in np.unique(ids[inside])]
+    groups=make_origin_blocks(origins,start,stop,h,cfg.block_size(h))
+    folds=list(make_geometry_holdout(origins,start,stop,h,cfg.block_size(h)))
     supported=[accumulate(r,m,proto,ood,cfg,g) for g in groups]
     n=len(groups)
     info=dict(block_length=cfg.block_size(h),start=start,stop=stop,complete_blocks=n,
-              kept_origins=origins[inside].tolist(),excluded_origins=origins[~inside].tolist(),
+              origin_blocks=n,semantics="origin blocks; partial tail retained; origin-weighted",kept_origins=origins.tolist(),excluded_origins=[],
               windows_by_block=[len(g) for g in groups],status="OK" if n>=cfg.min_blocks else "INSUFFICIENT_BLOCK_SUPPORT")
     if not n:
         return info,None
@@ -125,8 +126,12 @@ def block_diagnostic(r,m,proto,ood,origins,start,stop,cfg):
     boot=rng.multinomial(n,np.full(n,1/n),size=cfg.bootstrap)
     deviations=[]
     empty=np.zeros(cfg.prototypes+1,int)
+    thresholds=[]
+    replicate_counts=[]
     for weights in boot:
         joined=pooled_moments(supported,weights,cfg)
+        thresholds.append(cfg.penalty*joined[0].energy/joined[0].n)
+        replicate_counts.append([int(v.n) for v in joined])
         delta=[]
         for j,v in enumerate(joined):
             empty[j]+=int(v.n==0)
@@ -137,7 +142,7 @@ def block_diagnostic(r,m,proto,ood,origins,start,stop,cfg):
                 delta.append(float(np.abs(np.linalg.eigvalsh(diff)).max()))
         deviations.append(delta)
     epsilon=np.quantile(deviations,cfg.stability_quantile,axis=0)
-    info.update(epsilon=epsilon.tolist(),bootstrap_repeats=cfg.bootstrap,empty_state_replicates=empty.tolist(),
+    info.update(replicate_thresholds=thresholds,replicate_counts=replicate_counts,epsilon=epsilon.tolist(),bootstrap_repeats=cfg.bootstrap,empty_state_replicates=empty.tolist(),
                 old_tau_matched_blocks=cfg.penalty*full[0].energy/full[0].n,
                 block_estimator_ranks={name:[[q.shape[1] for q in frame] for frame in local_frame(full,cfg,e)]
                         for name,e in [('old',None),('empirical',epsilon)]})
@@ -172,15 +177,18 @@ def block_diagnostic(r,m,proto,ood,origins,start,stop,cfg):
             holdout.append(dict(origins=origins[ix].tolist(),dynamic=frame_score(frame,r[ix],m[ix],state),
                                 parent=frame_score(frame,r[ix],m[ix],state*0),local_rate=float((state!=0).mean())))
         # Forward-only validation on all legal targets in this block, using all earlier complete targets.
-        prev=np.flatnonzero(origins+h<=origins[ix[0]])
+        prev,purged,score=folds[j]
+        fold=dict(train=origins[prev].tolist(),purged=origins[purged].tolist(),score=origins[score].tolist())
         if len(prev)>=cfg.min_support:
             train=accumulate(r,m,proto,ood,cfg,prev)
             frame=local_frame(train,cfg)
             state=np.where(ood[ix]|(np.array([v.n for v in train])[proto[ix]]<cfg.min_support),0,proto[ix])
-            chronological.append(dict(start=int(origins[ix[0]]),train_windows=len(prev),windows=len(ix),
+            chronological.append(dict(**fold,status="OK",start=int(origins[ix[0]]),train_windows=len(prev),windows=len(ix),
                        dynamic=frame_score(frame,r[ix],m[ix],state),parent=frame_score(frame,r[ix],m[ix],state*0),
                        local_rate=float((state!=0).mean())))
-    info.update(lobo=holdout,later_blocks=chronological,adjacent_refit_stability=stability,note="LOBO estimates a refit procedure; complete-target blocks are not independent.")
+        else:
+            chronological.append(dict(**fold,status="INSUFFICIENT_TRAIN_WINDOWS",windows=len(ix),train_windows=len(prev),dynamic=None,parent=None,local_rate=None))
+    info.update(block_deletion_sensitivity=holdout,later_blocks=chronological,adjacent_refit_stability=stability,note="Deletion retains overlapping training targets; forward folds purge crossing targets. Candidates fixed, previously selected on later S_select.")
     return info,epsilon
 
 

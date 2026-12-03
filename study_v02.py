@@ -273,7 +273,7 @@ def trial(model,seed,code):
                 met={s:measure(bank,routes[s][2],d[s],cfg) for s in ["geom","select","test"]}
                 gate=bool(basic_scores(met["select"],True)["delta_mse_pct"]>0)
                 if method=="dynamic_orth":
-                    q.enabled.fill_(gate)
+                    q.select(met["select"]["rows"][:,0],met["select"]["rows"][:,2],ds["select"].origins)
                 raw=met["test"]
                 state=routes["test"][2]
                 local=np.zeros(len(state),bool) if method in ("global_orth","frozen_base","ridge") else state>0

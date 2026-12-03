@@ -22,6 +22,9 @@ class ProtocolTests(unittest.TestCase):
             self.p.q[0,k,:,:2]=u[:,2*k:2*k+2]
             self.p.mask[0,k,:2]=True
 
+        self.p.mark_ready("unit-frame")
+        self.p.select([1],[0],[0])
+
     def test_orthogonal_attribution_and_scalar_edits(self):
         out=self.p(self.x,self.b)
         v=out["components"]
@@ -47,6 +50,7 @@ class ProtocolTests(unittest.TestCase):
             after=descriptors(u.numpy())
             for name in ("bands","roughness","coverage"):
                 np.testing.assert_allclose(old[name],after[name],atol=1e-6)
+        self.p.select([1],[0],[0])
         out=self.p(self.x,self.b)
         torch.testing.assert_close(out["prediction"],before["prediction"])
         torch.testing.assert_close(evaluate_explanation(out,self.y)["gain"],evaluate_explanation(before,self.y)["gain"])
@@ -83,10 +87,11 @@ class ProtocolTests(unittest.TestCase):
             out=p(torch.ones(2,length,1),b)
             self.assertTrue(torch.equal(out["prediction"],b))
         self.p.fit_router(context(self.x,self.b,self.p.indices))
+        self.p.select([1],[0],[0])
         out=self.p(self.x,self.b)
         self.assertTrue((out["state_id"]==0).all())
         self.assertGreater(out["components"].abs().sum(),0)
-        self.p.enabled.fill_(False)
+        self.p.select([0],[1],[0])
         out=self.p(self.x,self.b)
         self.assertTrue(torch.equal(out["prediction"],self.b))
         self.assertEqual(out["components"].abs().sum(),0)

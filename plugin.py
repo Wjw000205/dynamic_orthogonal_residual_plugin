@@ -1,4 +1,5 @@
 """Offline, shared-channel projected residual proposals. No labels in forward."""
+import hashlib
 from dataclasses import asdict
 from settings import Config, legacy_exact, fingerprint
 import json
@@ -144,11 +145,63 @@ class Plugin(nn.Module):
         j=self.cfg.prototypes
         rank=min(self.cfg.rank_cap,h)
         self.calibration=None
+        self.stage='UNFITTED'
+        self.selection=None
+        self.discovery=None
+        self.frame_policy='routed'
         for key,value in dict(centers=torch.zeros(j,20),mean=torch.zeros(20),std=torch.ones(20),
                               cutoff=torch.tensor(0.),nproto=torch.tensor(0),block_support=torch.zeros(j+1,dtype=torch.long),support=torch.zeros(j+1,dtype=torch.long),
                               q=torch.zeros(j+1,3,h,rank),mask=torch.zeros(j+1,3,rank,dtype=torch.bool),
-                              enabled=torch.tensor(True)).items():
+                              enabled=torch.tensor(False)).items():
             self.register_buffer(key,value)
+
+    def dependency_id(self):
+        sha=hashlib.sha256()
+        for name,value in sorted(self.state_dict().items()):
+            if name!="enabled":
+                sha.update(name.encode())
+                sha.update(value.detach().cpu().contiguous().numpy().tobytes())
+        schema={k:self.meta.get(k) for k in ("checkpoint_hash","native_config_id","target_indices","columns","targets","L","H","scale","scaler_mean","scaler_scale","files","splits")}
+        return fingerprint([sha.hexdigest(),self.cfg.digest,self.indices,self.h,schema,self.discovery,self.frame_policy])
+
+    def mark_ready(self,discovery):
+        if not discovery:
+            raise ValueError("geometry discovery identity required")
+        self.discovery=discovery
+        self.stage="GEOMETRY_READY_UNSELECTED"
+        self.selection=None
+        self.enabled.fill_(False)
+
+    def select(self,base_loss,raw_loss,origins,policy="strict_positive_per_origin_S_select_v1"):
+        if self.stage not in ("GEOMETRY_READY_UNSELECTED","SELECTED_ON","SELECTED_OFF") or not self.discovery:
+            raise ValueError("select requires identified fitted geometry")
+        a,b=np.asarray(base_loss,dtype=float),np.asarray(raw_loss,dtype=float)
+        origins=np.asarray(origins)
+        if policy!="strict_positive_per_origin_S_select_v1" or a.ndim!=1 or not len(a) or b.shape!=a.shape or origins.shape!=a.shape or not np.isfinite([a,b]).all() or np.any(np.diff(origins)<=0):
+            raise ValueError("invalid selection record")
+        split=self.meta.get("splits",{}).get("select")
+        if split and not np.array_equal(origins,np.arange(split["start"],split["start"]+split["used"])):
+            raise ValueError("selection origins disagree with cache")
+        on=bool(b.mean()<a.mean())
+        record=dict(policy=policy,origin_hash=fingerprint(origins.tolist()),n=len(a),base=float(a.mean()),raw=float(b.mean()),
+                    dependencies=self.dependency_id(),enabled=on)
+        self.selection=dict(record,id=fingerprint(record))
+        self.stage="SELECTED_ON" if on else "SELECTED_OFF"
+        self.enabled.fill_(on)
+        return on
+
+    def gate(self):
+        if self.stage=="LEGACY_REPLAY_UNBOUND":
+            return bool(self.enabled)
+        if self.stage.startswith("SELECTED_"):
+            record=self.selection or {}
+            valid=(record.get("id")==fingerprint({k:v for k,v in record.items() if k!="id"}) and
+                   record.get("dependencies")==self.dependency_id() and
+                   bool(record.get("enabled"))==(self.stage=="SELECTED_ON")==bool(self.enabled))
+            if not valid:
+                raise ValueError("selection binding no longer matches deployment dependencies")
+            return self.stage=="SELECTED_ON"
+        return False
 
     @torch.no_grad()
     def fit_router(self,features):
@@ -186,11 +239,19 @@ class Plugin(nn.Module):
             raise ValueError("missing observations require upstream imputation")
         if self.meta.get("columns") and x.size(-1)!=len(self.meta["columns"]):
             raise ValueError("channel count differs from fitted schema")
-        if not return_aux and not self.enabled:
+        gate=self.gate()
+        if not return_aux and not gate:
             return b
-        j,dist,ood = self.route(x,b)
+        if self.frame_policy=="global" and not return_aux:
+            j=torch.zeros(len(x),dtype=torch.long,device=b.device)
+            dist=b.new_zeros(len(x))
+            ood=j.bool()
+        else:
+            j,dist,ood = self.route(x,b)
         low = self.support[j]<self.cfg.min_support
         selected = j.masked_fill(ood|low,0)
+        if self.frame_policy=="global":
+            selected=torch.zeros_like(j)
         q,mask = self.q[selected],self.mask[selected]
         q=q*mask[:,:,None,:]
         if not return_aux and not self.training:
@@ -210,26 +271,27 @@ class Plugin(nn.Module):
         m=self.experts(x,b,self.indices)
         coef = torch.einsum("bkhr,bkhc->bkrc",q,m)
         raw = torch.einsum("bkhr,bkrc->bkhc",q,coef)
-        active = raw*self.enabled
+        active = raw*gate
         pred = b+active.sum(1)
         if not return_aux:
             return pred
         reason = torch.where(ood,1,torch.where(low,2,torch.where(~mask.any((1,2)),3,0)))
         return dict(prediction=pred,base_prediction=b,correction=active.sum(1),components=active,
                     raw_components=raw,raw_correction=raw.sum(1),raw_prediction=b+raw.sum(1),
-                    candidate_predictions=m,coefficients=coef*self.enabled,coefficient_mask=mask & self.enabled,
-                    state_id=selected,prototype_id=j,routing_distance=dist,effective_ranks=mask.sum(-1)*self.enabled,
+                    candidate_predictions=m,coefficients=coef*gate,coefficient_mask=mask & gate,
+                    state_id=selected,prototype_id=j,routing_distance=dist,effective_ranks=mask.sum(-1)*gate,
                     fallback_reason=reason,geometry_version=self.meta.get("geometry_version","unfitted"),
                     support=self.support[selected],block_support=self.block_support[selected],
                     trigger_ood=ood,trigger_low_support=low,trigger_zero_rank=~mask.any((1,2)),
-                    channel_identity_mapping=self.meta.get("columns"),geometry_columns=q,gate_enabled=self.enabled,raw_coefficients=coef)
+                    channel_identity_mapping=self.meta.get("columns"),geometry_columns=q,gate_enabled=gate,deployment_stage=self.stage,raw_coefficients=coef)
 
     def save(self,path):
-        torch.save(dict(h=self.h,indices=self.indices,seed=self.seed,meta=json.loads(json.dumps(self.meta)),state=self.state_dict(),config=asdict(self.cfg),config_hash=self.cfg.digest,
+        self.gate()
+        torch.save(dict(deployment=dict(stage=self.stage,selection=self.selection,discovery=self.discovery,frame_policy=self.frame_policy),h=self.h,indices=self.indices,seed=self.seed,meta=json.loads(json.dumps(self.meta)),state=self.state_dict(),config=asdict(self.cfg),config_hash=self.cfg.digest,
                         calibration=self.calibration),path)
 
     @classmethod
-    def load(cls,path,expected=None):
+    def load(cls,path,expected=None,legacy_replay=False):
         data = torch.load(path,map_location="cpu",weights_only=True)
         cfg=Config(**data["config"]) if "config" in data else legacy_exact(data["seed"])
         if data.get("config_hash",cfg.digest)!=cfg.digest:
@@ -246,6 +308,19 @@ class Plugin(nn.Module):
             data["state"]["block_support"]=obj.block_support
         obj.calibration=data.get("calibration")
         obj.load_state_dict(data["state"])
+        deployment=data.get("deployment")
+        if deployment and deployment["stage"]!="LEGACY_REPLAY_UNBOUND":
+            obj.stage=deployment["stage"]
+            if obj.stage not in ("UNFITTED","GEOMETRY_READY_UNSELECTED","SELECTED_ON","SELECTED_OFF"):
+                raise ValueError("unknown deployment state")
+            obj.selection=deployment["selection"]
+            obj.discovery=deployment["discovery"]
+            obj.frame_policy=deployment["frame_policy"]
+            obj.gate()
+        elif legacy_replay:
+            obj.stage="LEGACY_REPLAY_UNBOUND"
+        else:
+            obj.mark_ready(fingerprint([meta.get("files"),meta.get("geometry_version"),"imported_geometry"]))
         return obj.eval()
 
 

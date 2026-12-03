@@ -16,9 +16,7 @@ from native import RECIPES,sha,write
 from study_v02 import load_data,DEST,MODELS,tensor_hash,DEVICE
 
 
-@torch.inference_mode()
-def check(model):
-    folder,meta,ds=load_data(model)
+def frozen_native(model,folder,meta):
     repo=Path("vendor")/model
     commit=subprocess.check_output(["git","-C",repo,"rev-parse","HEAD"],text=True).strip()
     assert commit==meta["backbone_commit"]
@@ -37,6 +35,13 @@ def check(model):
     net.eval().requires_grad_(False)
     before=tensor_hash(net)
     n=args.test_batch_size if model=="OLinear" else args.batch_size
+    return net,n,ckpt,commit,before
+
+
+@torch.inference_mode()
+def check(model):
+    folder,meta,ds=load_data(model)
+    net,n,ckpt,commit,before=frozen_native(model,folder,meta)
     x,b,_,_=next(iter(DataLoader(ds["select"],batch_size=n)))
     x,b=x.to(DEVICE),b.to(DEVICE)
     base=FrozenNative(net,meta["H"],meta["target_indices"])

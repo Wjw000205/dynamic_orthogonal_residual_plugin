@@ -2,7 +2,7 @@
 from dataclasses import asdict,dataclass
 import numpy as np
 from settings import fingerprint
-from analysis_v02 import partition
+from time_protocol import validate_stage_targets,make_origin_blocks
 from native import write
 
 STAGES=("P_fit","S_stop","G_discover","G_confirm","final_test")
@@ -12,18 +12,19 @@ STAGES=("P_fit","S_stop","G_discover","G_confirm","final_test")
 class Policy:
     block_length:int
     min_blocks:int=8
-    rule:str="strict_positive_equal_block_mean"
+    rule:str="strict_positive_joint_increment"
+    risk_weighting:str="origin"
     def __post_init__(self):
-        if self.block_length<1 or self.min_blocks<1 or self.rule!="strict_positive_equal_block_mean":
+        if self.block_length<1 or self.min_blocks<1 or self.rule!="strict_positive_joint_increment" or self.risk_weighting not in ("origin","equal_block"):
             raise ValueError("unsupported confirmation policy")
 
 
-def preregister(path,policy,ranges,h):
+def preregister(path,policy,ranges,h,upstream_data_usage=None):
     if set(ranges)!=set(STAGES) or any(ranges[s][0]>=ranges[s][1] for s in STAGES):
         raise ValueError("missing or invalid time interval")
     if any(ranges[a][1]>ranges[b][0] for a,b in zip(STAGES,STAGES[1:])) or policy.block_length<h:
         raise ValueError("overlap or too-short blocks")
-    record=dict(policy=asdict(policy),ranges=ranges,h=h)
+    record=dict(policy=asdict(policy),ranges=ranges,h=h,upstream_data_usage=upstream_data_usage)
     record["id"]=fingerprint(record)
     if path.exists():
         import json
@@ -44,19 +45,60 @@ def select_frames(locked,origins,states,parent_gain,child_gain):
     h=locked["h"]
     start,stop=locked["ranges"]["G_confirm"]
     o=np.asarray(origins)
-    if len(np.unique(o))!=len(o) or np.any(o<start) or np.any(o+h>stop):
-        raise ValueError("target window outside confirmation interval")
-    ids,valid=partition(o,start,stop,h,policy.block_length)
-    def accepted(g,keep):
-        means=[g[keep&(ids==j)].mean() for j in np.unique(ids[keep])]
-        return len(means)>=policy.min_blocks and np.mean(means)>0,len(means)
-    root,blocks=accepted(parent_gain,valid)
+    validate_stage_targets(o,start,stop,h)
+    independent=check_usage(locked)
+    if independent is not None:
+        return dict(status="BLOCKED_INSUFFICIENT_CALIBRATION",default="parent",choices={},failure_reason=independent)
+    groups=make_origin_blocks(o,start,stop,h,policy.block_length)
+    if len(groups)<policy.min_blocks:
+        return dict(status="INSUFFICIENT_BLOCK_SUPPORT",default="parent",choices={},blocks=len(groups))
+    states=np.asarray(states)
+    gp,gc=np.asarray(parent_gain,dtype=float),np.asarray(child_gain,dtype=float)
+    if any(v.shape!=o.shape for v in (gp,gc,states)) or not np.isfinite([gp,gc]).all():
+        raise ValueError("invalid aligned gain records")
+    w=np.full(len(o),1/len(o))
+    if policy.risk_weighting=="equal_block":
+        for group in groups:
+            w[group]=1/(len(groups)*len(group))
+    root="parent" if w@gp>0 else "zero"
+    base=gp if root=="parent" else np.zeros_like(gp)
+    actual=base.copy()
     choices={}
+    accepted=0.
     for j in np.unique(states):
-        better,n=accepted(child_gain-(parent_gain if root else 0),valid&(states==j))
-        choices[int(j)]=dict(use="child" if better else ("parent" if root else "zero"),blocks=n)
-    return dict(status="OK" if blocks>=policy.min_blocks else "INSUFFICIENT_BLOCK_SUPPORT",
-                root="parent" if root else "zero",choices=choices,blocks=blocks)
+        keep=states==j
+        blocks=sum(keep[group].any() for group in groups)
+        inc=float(w[keep]@(gc[keep]-base[keep]))
+        use=j>0 and blocks>=policy.min_blocks and inc>0
+        if use:
+            actual[keep]=gc[keep]
+            accepted+=inc
+        choices[str(int(j))]=dict(use="child" if use else root,blocks=int(blocks),windows=int(keep.sum()),increment=inc)
+    total=float(w@actual)
+    root_gain=float(w@base)
+    if abs(total-root_gain-accepted)>1e-10*(1+abs(total)):
+        raise AssertionError("policy reconstruction failed")
+    return dict(status="OK",root=root,choices=choices,blocks=len(groups),root_gain=root_gain,selected_gain=total,
+                relative_to_root=total-root_gain,accepted_increments=accepted,relative_to_zero=total,policy_id=locked["id"])
+
+
+USAGE=("base_train","base_early_stop","candidate_train","candidate_stop","router_train","router_select","geometry_discovery","scheme_selection","observed_development")
+
+
+def check_usage(locked):
+    usage=locked.get("upstream_data_usage")
+    if not isinstance(usage,dict) or any(k not in usage or not isinstance(usage[k],list) for k in USAGE):
+        return "missing upstream label-usage manifest"
+    for key in USAGE:
+        for interval in usage[key]:
+            if len(interval)!=2 or interval[1]<=interval[0]:
+                raise ValueError("invalid label range "+key)
+            for stage in ("G_confirm","final_test"):
+                a,b=locked["ranges"][stage]
+                if interval[0]<b and interval[1]>a:
+                    return f"{key} overlaps {stage}"
+    return None
+
 
 def confirmed_bank(discovered,decision):
     """Publish a whole frame per state. Keep scientific status alongside the fallback bank."""
@@ -65,7 +107,7 @@ def confirmed_bank(discovered,decision):
     if root=="parent":
         frames[:]=discovered[0]
     for j in range(1,len(frames)):
-        action=decision.get("choices",{}).get(j,{}).get("use",root)
+        action=decision.get("choices",{}).get(str(j),decision.get("choices",{}).get(j,{})).get("use",root)
         if action=="child":
             frames[j]=discovered[j]
         elif action=="zero":
@@ -93,4 +135,4 @@ def audit_stage_origins(locked, origins_by_stage, observed_development=None):
             if start<b and stop>a:
                 raise ValueError("previously observed development interval cannot confirm")
         counts[stage]=len(origins)
-    return dict(status="OK" if min(counts.values())>0 else "BLOCKED_INSUFFICIENT_CALIBRATION",windows=counts)
+    return dict(status="OK" if min(counts.values())>0 and check_usage(locked) is None else "BLOCKED_INSUFFICIENT_CALIBRATION",windows=counts)

@@ -118,7 +118,8 @@ class V02Checks(unittest.TestCase):
             torch.testing.assert_close(out["prediction"],new["prediction"])
             torch.testing.assert_close(out["prediction"][:1],p(x[:1],b[:1])["prediction"])
             self.assertGreater(out["raw_correction"].abs().max(),0)
-            p.enabled.fill_(False)
+            p.mark_ready("fixture")
+            p.select([0],[1],[0])
             off=p(x,b)
             for key in ("correction","components","coefficients"):
                 self.assertFalse(off[key].any())
@@ -138,6 +139,8 @@ class V02Checks(unittest.TestCase):
         for j,k in [(0,0),(1,1),(2,2)]:
             p.mask[j,k,0]=True
             p.q[j,k,:,0]=1/8**.5
+        p.mark_ready("fixture")
+        p.select([1],[0],[0])
         full=p(x,b)
         torch.testing.assert_close(p(x,b,return_aux=False),full["prediction"])
         torch.testing.assert_close(p(x[:1],b[:1],return_aux=False),full["prediction"][:1])
@@ -160,7 +163,9 @@ class V02Checks(unittest.TestCase):
         ranges={s:(i*100,(i+1)*100) for i,s in enumerate(["P_fit","S_stop","G_discover","G_confirm","final_test"])}
         with tempfile.TemporaryDirectory() as d:
             path=Path(d)/"policy.json"
-            lock=preregister(path,Policy(10),ranges,10)
+            from confirmation import USAGE
+            usage={k:[] for k in USAGE}
+            lock=preregister(path,Policy(10),ranges,10,usage)
             origins={k:np.arange(a,b,10) for k,(a,b) in ranges.items()}
             self.assertEqual(audit_stage_origins(lock,origins)["status"],"OK")
             with self.assertRaises(ValueError):
@@ -172,8 +177,8 @@ class V02Checks(unittest.TestCase):
             self.assertEqual(status,"INSUFFICIENT_BLOCK_SUPPORT")
             o=np.arange(300,400,10)
             g=np.ones(len(o))
-            self.assertEqual(select_frames(lock,o,o*0,g,g)["choices"][0]["use"],"parent")
-            self.assertEqual(select_frames(lock,o,o*0,g,2*g)["choices"][0]["use"],"child")
+            self.assertEqual(select_frames(lock,o,o*0+1,g,g)["choices"]["1"]["use"],"parent")
+            self.assertEqual(select_frames(lock,o,o*0+1,g,2*g)["choices"]["1"]["use"],"child")
             with self.assertRaises(ValueError):
                 select_frames(lock,o+100,o*0,g,g)
             with self.assertRaises(ValueError):

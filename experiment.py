@@ -91,7 +91,7 @@ def estimate(local, global_m, cfg):
     return omega*local.ops/local.n+(1-omega)*global_m.ops/global_m.n,omega
 
 
-def install_geometry(p,moments,cfg,block_counts=None,epsilon=None):
+def install_geometry(p,moments,cfg,block_counts=None,epsilon=None,discovery_id=None):
     """Construct every dependent artifact before publishing a new calibration snapshot."""
     if p.cfg!=cfg or len(moments)!=cfg.prototypes+1 or not moments[0].n:
         raise ValueError("incompatible or empty calibration")
@@ -149,12 +149,14 @@ def install_geometry(p,moments,cfg,block_counts=None,epsilon=None):
     banks["global_orth"] = frame[:1].expand_as(frame)
     if not all(torch.isfinite(a).all() for a in [ridge,*banks.values()]):
         raise FloatingPointError("nonfinite geometry")
-    buffers=dict(p._buffers,q=frame,mask=mask,support=support,enabled=torch.ones_like(p.enabled),
+    buffers=dict(p._buffers,q=frame,mask=mask,support=support,enabled=torch.zeros_like(p.enabled),
                  block_support=torch.as_tensor(block_counts,device=frame.device) if block_counts is not None else torch.zeros_like(support))
     metadata=dict(p.meta,geometry_version=hashlib.sha256(frame.cpu().numpy().tobytes()).hexdigest(),
                   geometry_diagnostics=diagnostics)
     calibration=dict(banks={k:v.detach().cpu() for k,v in banks.items()},ridge=ridge.cpu())
-    p.__dict__.update(_buffers=buffers,meta=metadata,calibration=calibration)
+    discovery=discovery_id or hashlib.sha256(b"".join(m.ops.tobytes()+str(m.n).encode() for m in moments)).hexdigest()
+    p.__dict__.update(_buffers=buffers,meta=metadata,calibration=calibration,discovery=discovery,
+                      selection=None,stage="GEOMETRY_READY_UNSELECTED")
     return banks,ridge,diagnostics
 
 
