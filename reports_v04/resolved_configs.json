@@ -1,0 +1,245 @@
+{
+  "2027": {
+    "config": {
+      "version": "0.2",
+      "seed": 2027,
+      "hidden_dim": 32,
+      "dropout": 0.1,
+      "local_length": 96,
+      "bins": 16,
+      "prototypes": 4,
+      "context_window": null,
+      "min_support": 64,
+      "ood_quantile": 0.99,
+      "filter_geometry_ood": true,
+      "rank_cap": 8,
+      "pseudocount": 128.0,
+      "penalty": 0.001,
+      "refine_steps": 20,
+      "full_horizon": 192,
+      "dct_dim": 64,
+      "geometry_dtype": "float64",
+      "cross_view": "identity",
+      "identity_dim": 8,
+      "random_control_stream": "spawned",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 64,
+      "epochs": 100,
+      "patience": 10,
+      "block_length": null,
+      "min_blocks": 8,
+      "bootstrap": 200,
+      "stability_quantile": 0.95
+    },
+    "generator": "generate(4,seed,'core')",
+    "target_indices": [
+      0
+    ],
+    "columns": [
+      "target",
+      "role2",
+      "role3",
+      "other"
+    ],
+    "splits": {
+      "fit": {
+        "n": 1536,
+        "samples": "dd1c0d5c9a35a43b49bf743bdcd3bde5c784725546d4430545bd0aab4e669591",
+        "oracle": "ad68c8073b0bf4305dfcd2c1e066d6c1f907b924dc1c0325e9326d42bab69c65",
+        "context": "dbbf7bcc8468de5b60c2626c5d049a0a0b6ebd6df8dca9daa6c8167a2a6066d5",
+        "assignments": "5f3d416de6bc48964811ddc4927b0c1b133389a6b3dddef40cc634faae5aaedd"
+      },
+      "geom": {
+        "n": 768,
+        "samples": "175ab45708e89a41b5a15c8cf6fc6967c89265bfcea1021457028a6667ad72a5",
+        "oracle": "14feeb8aa8e9011e89cf844128e647d43a2431399b8386ccf36af0a149d9649b",
+        "context": "e7d1a38dae923aa5ac97aa4b5459678b1da4bd0df9054bedccb3152ce3b97e3c",
+        "assignments": "9af453e47a8e70a47c520213c610d888c145963f87580b35faff86727a70fa7b"
+      },
+      "select": {
+        "n": 512,
+        "samples": "cc9af9dd6e8e29d87f09f2c575d0f6f0e5094acb24ad8885166304a962c47d3e",
+        "oracle": "7b439aed9f1e2e3c5e38d59f5ed7ef94981b01cebc3930b30c85e2d751982d47",
+        "context": "8824ac37c7856ae07c37bec47943412d0f46a48058bb3b1bfb70d1d6cc57f4cd",
+        "assignments": "f61aa4ca733c6b059bd555c2888f22c462bf406146aa642d855437a5d55eac36"
+      },
+      "test": {
+        "n": 768,
+        "samples": "1a20ecc61f93bd1f74c349d9dd2b3de9042cabc30a5e0dab702d52e87f0de7ef",
+        "oracle": "01ec245a0d080015d4570c0bce1558786d236f3617023a3cba25f2f4ee501bf5",
+        "context": "bcc9ed7ecc317ea6ce44a3270fd32318ed76e114ab840607dc4905d316f118b2",
+        "assignments": "7b11cb765996fd620ac2796186c5d9621aa888bb3f4e9e29ab36bdd029362ed6"
+      }
+    },
+    "router_id": "bccc760f1f970f5df04e6dbae18471b0d960125467beeb3541b9d5a39561d4b7",
+    "label_use": {
+      "fit": "historical training",
+      "geom": "geometry and K3 matching",
+      "select": "historical early stop and new K1 gate",
+      "test": "observed development scoring"
+    }
+  },
+  "2028": {
+    "config": {
+      "version": "0.2",
+      "seed": 2028,
+      "hidden_dim": 32,
+      "dropout": 0.1,
+      "local_length": 96,
+      "bins": 16,
+      "prototypes": 4,
+      "context_window": null,
+      "min_support": 64,
+      "ood_quantile": 0.99,
+      "filter_geometry_ood": true,
+      "rank_cap": 8,
+      "pseudocount": 128.0,
+      "penalty": 0.001,
+      "refine_steps": 20,
+      "full_horizon": 192,
+      "dct_dim": 64,
+      "geometry_dtype": "float64",
+      "cross_view": "identity",
+      "identity_dim": 8,
+      "random_control_stream": "spawned",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 64,
+      "epochs": 100,
+      "patience": 10,
+      "block_length": null,
+      "min_blocks": 8,
+      "bootstrap": 200,
+      "stability_quantile": 0.95
+    },
+    "generator": "generate(4,seed,'core')",
+    "target_indices": [
+      0
+    ],
+    "columns": [
+      "target",
+      "role2",
+      "role3",
+      "other"
+    ],
+    "splits": {
+      "fit": {
+        "n": 1536,
+        "samples": "ff1a682efb18324ef8d192b1d68f1287d80c90e9e08eb73252bc15c7aaf0987c",
+        "oracle": "51d79bb6fb1013bc6a04b24e689ce7a525053aff30a9870bba9b63debed34dff",
+        "context": "6b4c7825b244afc4c5bacb68ec832d67891ecfd6bdd1691dd86f14f8d08f189b",
+        "assignments": "47c9a45651df49658efb6841d3a34050fa4887e767cf9e798a4b2b8caac75114"
+      },
+      "geom": {
+        "n": 768,
+        "samples": "ae94c739f961548e6be9524a8eac42f856ef23b4e293dddb918eafcb7fa85df0",
+        "oracle": "e79602a53dcc27efa9287b018d8c743a7a5bc173d08797f8a9fb8b805db4679a",
+        "context": "7cb5f5064f7892604b6534b92ae0c5b224d2a841b78c6b36463b66b0ba2773a1",
+        "assignments": "2149977cbcccacd248db21ca4ac87008521199a563a959117b798993d29b17f9"
+      },
+      "select": {
+        "n": 512,
+        "samples": "036797b480849b5d45f8b7481e8c59f430ec2b1eaaa97ee12bc9d0860c5aa058",
+        "oracle": "95cf2574a496cad94ac8eaf9029761c0a56a4cf5315db02e7c528686d8d34ae5",
+        "context": "abb28d036d5d866048f98333d87f85b914cd138c06d5c8087f192e4a071e0967",
+        "assignments": "c0f89660881f3516adea4ba49d653bef672c827db840eda210f49d5aa25bea7c"
+      },
+      "test": {
+        "n": 768,
+        "samples": "7f194179d1e3eee800c248da468eaee53b429158b6a43ebe47fa7a001bcba571",
+        "oracle": "546fd08af467ff18006faefc7dcbb16fcd36e71538d68fd10349dfa663517280",
+        "context": "868ae78c13bfa3b4618f0ef84cbe2a8f3abdc5841f8f8560013bbde6175f250a",
+        "assignments": "6f647bcc9e236480c6f01f9771120b543cbe81152d6a26c72474631e964c2b42"
+      }
+    },
+    "router_id": "d442369ae514c620bd51a09f0cbadef05cc6eae219e28577cb53d6f3f14f877c",
+    "label_use": {
+      "fit": "historical training",
+      "geom": "geometry and K3 matching",
+      "select": "historical early stop and new K1 gate",
+      "test": "observed development scoring"
+    }
+  },
+  "2029": {
+    "config": {
+      "version": "0.2",
+      "seed": 2029,
+      "hidden_dim": 32,
+      "dropout": 0.1,
+      "local_length": 96,
+      "bins": 16,
+      "prototypes": 4,
+      "context_window": null,
+      "min_support": 64,
+      "ood_quantile": 0.99,
+      "filter_geometry_ood": true,
+      "rank_cap": 8,
+      "pseudocount": 128.0,
+      "penalty": 0.001,
+      "refine_steps": 20,
+      "full_horizon": 192,
+      "dct_dim": 64,
+      "geometry_dtype": "float64",
+      "cross_view": "identity",
+      "identity_dim": 8,
+      "random_control_stream": "spawned",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 64,
+      "epochs": 100,
+      "patience": 10,
+      "block_length": null,
+      "min_blocks": 8,
+      "bootstrap": 200,
+      "stability_quantile": 0.95
+    },
+    "generator": "generate(4,seed,'core')",
+    "target_indices": [
+      0
+    ],
+    "columns": [
+      "target",
+      "role2",
+      "role3",
+      "other"
+    ],
+    "splits": {
+      "fit": {
+        "n": 1536,
+        "samples": "ef50780d9083d766df05fef820326c7a0962e8e5af7b998766765c278936fdcf",
+        "oracle": "9e3bc71c6e1556998e4999f96a012f85510896f603e7d0f1c20e0d61ae8000f7",
+        "context": "a45f97e5ac28042e1d7330477438016b2c9486363a09cb56686746e8a5038bca",
+        "assignments": "3d88b457f1c9eb2561e8d5e2e888ca06fb8c83bf45f1820b37b0de8caaf81286"
+      },
+      "geom": {
+        "n": 768,
+        "samples": "0e3b5f2a538fca434eda6ed3c06843e2b8ac889c76c1d17bba052a878ea250d0",
+        "oracle": "15615ae4f9a9b3a6b3c719569d5222b6f3733829875bacab2f336f24c8bcaa3f",
+        "context": "d4e269c577b6e0b2d34c02112b113ce29550cc3668e0b595e59f5c19395446cd",
+        "assignments": "45924ca6113abe45fe32261dbf1112843a083994628b6dc3ef64ac06006b1731"
+      },
+      "select": {
+        "n": 512,
+        "samples": "14076787b0c8a380801b058fb89813301d973a202ba72218ef2362633a7ed675",
+        "oracle": "997469a3811afcc887efc18c676fdfdd2387ff9989383340314d58431943d6ba",
+        "context": "0b77092e913196b80c5e8ca07adda0c8c759fb7b59409f5cbde326c53b45885d",
+        "assignments": "0fa160ac79576f6289f781f8bd3583717ef24cec001f69d0c6031dac3abc5a35"
+      },
+      "test": {
+        "n": 768,
+        "samples": "3ac8a1e1305c122e44749f31e47158def2581e5a69b06c8e7f5f55b0a251e172",
+        "oracle": "9cde518050544e0bd76f3b1731393dbb7ef56e9fcc8c8807e8ffee38b7870f7a",
+        "context": "dd64351d776b13627ff94a25a706245e33331cc07c986df9c41be970b44752bf",
+        "assignments": "f8dcdeb29791b97d3624eef27f210dc063c8379defe72b30823c98bb79d770bd"
+      }
+    },
+    "router_id": "7b758d6ec225cff93fc8cfb5f3cad8e0dececf7cd0ef64c25462ab52121b76fe",
+    "label_use": {
+      "fit": "historical training",
+      "geom": "geometry and K3 matching",
+      "select": "historical early stop and new K1 gate",
+      "test": "observed development scoring"
+    }
+  }
+}
