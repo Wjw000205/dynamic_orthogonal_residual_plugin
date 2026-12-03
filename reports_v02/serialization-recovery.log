@@ -1,0 +1,29 @@
+DLinear 2027 legacy 7 [625, 12, 2, 0, 23]
+DLinear 2027 history96 7 [625, 17, 303, 248, 0]
+DLinear 2027 geom_no_ood_filter 7 [625, 245, 145, 32, 203]
+DLinear 2027 J1 7 [625, 413]
+DLinear 2027 J2 7 [625, 7, 34]
+Traceback (most recent call last):
+  File "F:\Python program\dynamic_orthogonal_residual_plugin\study_v02.py", line 365, in <module>
+    main()
+  File "F:\Python program\dynamic_orthogonal_residual_plugin\study_v02.py", line 355, in main
+    trial(model,seed,code)
+  File "F:\Python program\dynamic_orthogonal_residual_plugin\study_v02.py", line 320, in trial
+    write(dest/"rows.json",rows)
+  File "F:\Python program\dynamic_orthogonal_residual_plugin\native.py", line 39, in write
+    tmp.write_text(json.dumps(obj, indent=2, allow_nan=False), encoding="utf8")
+  File "C:\Users\33932\.conda\envs\my_fram\lib\json\__init__.py", line 238, in dumps
+    **kw).encode(obj)
+  File "C:\Users\33932\.conda\envs\my_fram\lib\json\encoder.py", line 201, in encode
+    chunks = list(chunks)
+  File "C:\Users\33932\.conda\envs\my_fram\lib\json\encoder.py", line 429, in _iterencode
+    yield from _iterencode_list(o, _current_indent_level)
+  File "C:\Users\33932\.conda\envs\my_fram\lib\json\encoder.py", line 325, in _iterencode_list
+    yield from chunks
+  File "C:\Users\33932\.conda\envs\my_fram\lib\json\encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\33932\.conda\envs\my_fram\lib\json\encoder.py", line 438, in _iterencode
+    o = _default(o)
+  File "C:\Users\33932\.conda\envs\my_fram\lib\json\encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bool_ is not JSON serializable

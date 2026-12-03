@@ -8,7 +8,7 @@ import numpy as np
 import torch
 from torch.utils.data import TensorDataset
 from analysis_v02 import partition
-from confirmation import preregister,select_frames,Policy
+from confirmation import preregister,select_frames,confirmed_bank,audit_stage_origins,Policy
 from experiment import DEVICE,calibrate,install_geometry
 from geometry import dictionary,Moments,solve
 from plugin import Candidates,Direct,Plugin,context
@@ -161,6 +161,15 @@ class V02Checks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             path=Path(d)/"policy.json"
             lock=preregister(path,Policy(10),ranges,10)
+            origins={k:np.arange(a,b,10) for k,(a,b) in ranges.items()}
+            self.assertEqual(audit_stage_origins(lock,origins)["status"],"OK")
+            with self.assertRaises(ValueError):
+                audit_stage_origins(lock,origins,observed_development=(320,390))
+            mixed=np.arange(24).reshape(3,2,4)
+            result,status=confirmed_bank(mixed,dict(root="zero",status="INSUFFICIENT_BLOCK_SUPPORT",choices={1:dict(use="child")}))
+            np.testing.assert_array_equal(result[1],mixed[1])
+            self.assertFalse(result[0].any())
+            self.assertEqual(status,"INSUFFICIENT_BLOCK_SUPPORT")
             o=np.arange(300,400,10)
             g=np.ones(len(o))
             self.assertEqual(select_frames(lock,o,o*0,g,g)["choices"][0]["use"],"parent")

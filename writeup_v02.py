@@ -120,6 +120,7 @@ def main():
     diag=read(DEST/"geometry_diagnostics.json")
     orth=max(a.get("orth_error",0.) for value in diag.values() for a in value.values())
     errors=ok[ok.attribution_error.notna()]
+    live=pd.DataFrame(read(DEST/"deployed_math.json"))
     single=(comparisons.dynamic_orth-comparisons.single_cross)
     dynamic=(comparisons.dynamic_orth-comparisons.global_orth)
     ci=read(DEST/"context_visibility.json")
@@ -154,11 +155,11 @@ def main():
       "signal_scale 为条件均值相对固定候选的倍率。每格 100 次独立重复。旧规则在无信号时 400 次实验中有 371 次发现非零秩，独立门控仅放行 3 次。经验阈值在该组消除误选；完全匹配强信号两规则均检出，接近盈亏边界的信号检出明显下降。null_signal_monte_carlo.csv 同时列出每次的精确总体收益、独立 selection、raw/gated test 和迹恒等误差。","",
       "## 多头、同候选空间和普通集成","",
       "以下为原始修正的相对改善百分比。对照间共用完全相同的候选哈希；单头独占总时间秩预算。不同候选家族间允许独立训练，不能把它们的差异归功于几何。","",table(comparisons),"",
-      f"在上表 {len(comparisons)} 个预设模型/配置均值中，多头优于单 cross 的有 {int((single>1e-5).sum())} 个，动态优于全局的有 {int((dynamic>1e-5).sum())} 个（排除 1e-5 个百分点内的数值平局）。这些配置共享数据、候选或同一预测，计数用于描述，不能当作独立胜率检验。结果不足以支持稳定的多头或动态优势。可通过候选 Gram 谱、有效秩、分支收益、负收益块比例进一步检查重叠和分工。","",
+      f"在上表 {len(comparisons)} 个预设模型/配置均值中，多头优于单 cross 的有 {int((single>1e-5).sum())} 个，动态优于全局的有 {int((dynamic>1e-5).sum())} 个（排除 1e-5 个百分点内的数值平局）。这些配置共享数据、候选或同一预测，计数用于描述，不能当作独立胜率检验。原始动态 MSE 优于普通 ridge 的组合有 {int((comparisons.dynamic_orth>comparisons.ridge).sum())}/{len(comparisons)} 个，优于状态相关 ridge 的有 {int((comparisons.dynamic_orth>comparisons.contextual_ridge).sum())}/{len(comparisons)} 个。投影对普通混合有约束作用，但更有竞争力的对手是单 cross。结果不足以支持稳定的多头或动态优势。可通过候选 Gram 谱、有效秩、分支收益、负收益块比例进一步检查重叠和分工。","",
       "identity_cross 在 OLinear 上较匿名 legacy 缓和退化，但参数匹配的匿名模型在该任务的平均 MSE 更低。DLinear 的身份版本未超过 legacy；PatchTST 的身份版本仍退化。身份信息改变了可表达函数，现有开发结果无法把整体收益单独归于身份。combined 在 DLinear、PatchTST 的跨种子平均多头收益均低于同候选单 cross，OLinear 的 combined 与 identity_cross 使用相同的原生 96 步历史。","",
       "直接残差采用同信息预算的 P_fit+G_geom，宽度由参数量选定。其总体门控后的相对改善如下。","",table(direct),"",
       "## 解释、成本与研究判断","",
-      f"真实 frame 的最大正交误差 {orth:.3g}；原始与实际输出的最大收益加和误差 {errors.attribution_error.max():.3g}、固定输出删除误差 {errors.deletion_error.max():.3g}。跨种子匹配后分支 projector 距离范围 {min(proj):.3g}–{max(proj):.3g}，同 origin 分支输出 RMSE 范围 {min(rms):.3g}–{max(rms):.3g}，收益符号一致率范围 {min(sign):.1%}–{max(sign):.1%}。秩不等时主角只覆盖较小秩，必须联合读秩差和 projector 距离。时间块的重新拟合稳定性见 block_gain_diagnostics.json。","",
+      f"float64 求解 frame 最大正交误差 {orth:.3g}，部署时的 float32 存储 frame 为 {live.stored_orth_error.max():.3g}。分批检查所有开发窗口，在实际 float32 最终预测上，部署收益加和误差最大 {live.gated_identity.max():.3g}、删除误差最大 {live.gated_deletion.max():.3g}。组内旋转后首个固定 batch 的原始分量差最大 {live.rotation.max():.3g}。另在 float64 指标核算路径上，收益加和与删除误差分别为 {errors.attribution_error.max():.3g} 和 {errors.deletion_error.max():.3g}。跨种子匹配后分支 projector 距离范围 {min(proj):.3g}–{max(proj):.3g}，同 origin 分支输出 RMSE 范围 {min(rms):.3g}–{max(rms):.3g}，收益符号一致率范围 {min(sign):.1%}–{max(sign):.1%}。秩不等时主角只覆盖较小秩，必须联合读秩差和 projector 距离。时间块的重新拟合稳定性见 block_gain_diagnostics.json。","",
       f"共核验 {len(parity)} 个 native wrapper，最大 native/cache 基线误差 {parity.native_error.max():.3g}，最大最终预测差 {parity.cached_wrapped_error.max():.3g}。相同 batch 的仅预测路径耗时为基模的 {parity.relative_factor.min():.2f}–{parity.relative_factor.max():.2f} 倍，完整 aux 单列。各组的可训练参数、绝对增加时间、存储和 GPU 峰值见 costs.csv；GPU 热身 4 次、同步计时 30 次，单机测量不能直接外推。","",
       "保留有效配置、原子校准、身份契约、零秩、单头和父空间路径。身份修复了不当交换对称性，真实收益依任务变化。history96 与去除发现阶段 OOD 过滤值得继续作对照，尚无足够块数确认部署收益。下一步优先用新的独立时间段冻结候选及父空间，按已锁定策略比较局部增量；同步以单 cross 作为父模型。保留当前负结果。","",
       "可复核材料包括 decision_table.csv、theory_notes.md、原始测试日志、单元格 JSON/CSV，以及 figures 中按既定规则选出的案例。"]

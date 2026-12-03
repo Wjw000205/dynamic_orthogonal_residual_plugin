@@ -1,0 +1,3820 @@
+[
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 0.8394438999239355,
+    "variant": "direct",
+    "router": null,
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "raw_or_gated": "raw",
+    "gate": true,
+    "base_mse": 0.36125904454787383,
+    "base_mae": 0.3826777519784413,
+    "plugin_mse": 0.3768477203586821,
+    "plugin_mae": 0.40426161420287504,
+    "delta_mse_pct": -4.315096340444002,
+    "params": 18387,
+    "direct_hash": "98a14790455e89360959ef4108ab24af178f3eed2595ea839db2e75ff47b8cd1",
+    "latency": 0.0008533800020813942,
+    "status": "OK",
+    "failure_reason": null
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 0.8394438999239355,
+    "variant": "direct",
+    "router": null,
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "raw_or_gated": "gated",
+    "gate": true,
+    "base_mse": 0.36125904454787383,
+    "base_mae": 0.3826777519784413,
+    "plugin_mse": 0.3768477203586821,
+    "plugin_mae": 0.40426161420287504,
+    "delta_mse_pct": -4.315096340444002,
+    "params": 18387,
+    "direct_hash": "98a14790455e89360959ef4108ab24af178f3eed2595ea839db2e75ff47b8cd1",
+    "latency": 0.0008533800020813942,
+    "status": "OK",
+    "failure_reason": null
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "identity_cross",
+    "variant": "random_orth",
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "raw_or_gated": "raw",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.36243564834839853,
+    "plugin_mae": 0.3844763853515053,
+    "delta_mse_pct": -0.32569526983032837,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.0002636396358175038,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.0011766036205129171,
+    "orth_error": 1.8091884895297224e-07,
+    "attribution_error": 3.082809832063993e-12,
+    "deletion_error": 3.082816770957897e-12,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "ad3dc0f7bc53b0ce957542142a1edc199771e00bead3072967133e2fc4a9a280"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "identity_cross",
+    "variant": "random_orth",
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "raw_or_gated": "gated",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.36243564834839853,
+    "plugin_mae": 0.3844763853515053,
+    "delta_mse_pct": -0.32569526983032837,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.0002636396358175038,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.0011766036205129171,
+    "orth_error": 1.8091884895297224e-07,
+    "attribution_error": 3.082809832063993e-12,
+    "deletion_error": 3.082816770957897e-12,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "ad3dc0f7bc53b0ce957542142a1edc199771e00bead3072967133e2fc4a9a280"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "identity_cross",
+    "variant": "residual_pca",
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "raw_or_gated": "raw",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3796553286744767,
+    "plugin_mae": 0.4101943523700478,
+    "delta_mse_pct": -5.092269443509134,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.010441228228672828,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.018396283946591097,
+    "orth_error": 2.534737725678004e-07,
+    "attribution_error": 2.3360548044581986e-10,
+    "deletion_error": 2.3360554925200023e-10,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "b7fbc84aeeba27821f3b5240a0d65ce22c9b1a79e4ec7c8ba8c8dcbaffc9ff7f"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "identity_cross",
+    "variant": "residual_pca",
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "raw_or_gated": "gated",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3796553286744767,
+    "plugin_mae": 0.4101943523700478,
+    "delta_mse_pct": -5.092269443509134,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.010441228228672828,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.018396283946591097,
+    "orth_error": 2.534737725678004e-07,
+    "attribution_error": 2.3360548044581986e-10,
+    "deletion_error": 2.3360554925200023e-10,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "b7fbc84aeeba27821f3b5240a0d65ce22c9b1a79e4ec7c8ba8c8dcbaffc9ff7f"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "identity_cross",
+    "variant": "single_local",
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "raw_or_gated": "raw",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3708507921841314,
+    "plugin_mae": 0.39802634880109466,
+    "delta_mse_pct": -2.65508852891716,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.028005497634871535,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.009591747456245803,
+    "orth_error": 2.1116494327684894e-07,
+    "attribution_error": 4.10478942503012e-16,
+    "deletion_error": 4.10478942503012e-16,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "7c0781b16bba103c56d6cfd774f1a1ee0c6f8311aae4ea5b265fd31904bf855e"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "identity_cross",
+    "variant": "single_local",
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "raw_or_gated": "gated",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3708507921841314,
+    "plugin_mae": 0.39802634880109466,
+    "delta_mse_pct": -2.65508852891716,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.028005497634871535,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.009591747456245803,
+    "orth_error": 2.1116494327684894e-07,
+    "attribution_error": 4.10478942503012e-16,
+    "deletion_error": 4.10478942503012e-16,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "7c0781b16bba103c56d6cfd774f1a1ee0c6f8311aae4ea5b265fd31904bf855e"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "identity_cross",
+    "variant": "single_long",
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "raw_or_gated": "raw",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3686365900550373,
+    "plugin_mae": 0.3970052347651989,
+    "delta_mse_pct": -2.0421759495900638,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.014354027381389693,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.00737754532715168,
+    "orth_error": 3.373393840393952e-08,
+    "attribution_error": 4.180683577104105e-16,
+    "deletion_error": 4.180683577104105e-16,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "003ee77fd2e385ec507367ae2d16c77aa046389fecf1fbb182cc262a73621830"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "identity_cross",
+    "variant": "single_long",
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "raw_or_gated": "gated",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3686365900550373,
+    "plugin_mae": 0.3970052347651989,
+    "delta_mse_pct": -2.0421759495900638,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.014354027381389693,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.00737754532715168,
+    "orth_error": 3.373393840393952e-08,
+    "attribution_error": 4.180683577104105e-16,
+    "deletion_error": 4.180683577104105e-16,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "003ee77fd2e385ec507367ae2d16c77aa046389fecf1fbb182cc262a73621830"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "identity_cross",
+    "variant": "single_cross",
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "raw_or_gated": "raw",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3615598788950185,
+    "plugin_mae": 0.3881919867911703,
+    "delta_mse_pct": -0.083273809063944,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.02006808366478017,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.0003008341671328907,
+    "orth_error": 0.0,
+    "attribution_error": 4.597017211338539e-16,
+    "deletion_error": 4.597017211338539e-16,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "9a7ae5b81618163636b9c9af5e43c0d502a7fb0535b80b7a842ccf7ee95c11c6"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "identity_cross",
+    "variant": "single_cross",
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "raw_or_gated": "gated",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3615598788950185,
+    "plugin_mae": 0.3881919867911703,
+    "delta_mse_pct": -0.083273809063944,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.02006808366478017,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.0003008341671328907,
+    "orth_error": 0.0,
+    "attribution_error": 4.597017211338539e-16,
+    "deletion_error": 4.597017211338539e-16,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "9a7ae5b81618163636b9c9af5e43c0d502a7fb0535b80b7a842ccf7ee95c11c6"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "identity_cross",
+    "variant": "dynamic_orth",
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "raw_or_gated": "raw",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3707626178294336,
+    "plugin_mae": 0.3980720653932461,
+    "delta_mse_pct": -2.63068101414774,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.028123483878573666,
+    "later_block_refit_raw_gain": -0.042882978749059525,
+    "test_gain": -0.00950357310154798,
+    "orth_error": 1.4095314104468325e-07,
+    "attribution_error": 7.659891644584693e-11,
+    "deletion_error": 7.659888175137741e-11,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": [
+      2228,
+      557,
+      0,
+      0
+    ],
+    "geometry_hash": "f989e1792f00b1ef3e225190df2ac22f455a94f68757959896bd49072ef7d34d",
+    "latency": 0.002313326671719551
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "identity_cross",
+    "variant": "dynamic_orth",
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "raw_or_gated": "gated",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3707626178294336,
+    "plugin_mae": 0.3980720653932461,
+    "delta_mse_pct": -2.63068101414774,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.028123483878573666,
+    "later_block_refit_raw_gain": -0.042882978749059525,
+    "test_gain": -0.00950357310154798,
+    "orth_error": 1.4095314104468325e-07,
+    "attribution_error": 7.659891644584693e-11,
+    "deletion_error": 7.659888175137741e-11,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": [
+      2228,
+      557,
+      0,
+      0
+    ],
+    "geometry_hash": "f989e1792f00b1ef3e225190df2ac22f455a94f68757959896bd49072ef7d34d",
+    "latency": 0.002313326671719551
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "identity_cross",
+    "variant": "shuffled_context",
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "raw_or_gated": "raw",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.37545352171504526,
+    "plugin_mae": 0.40052942026504906,
+    "delta_mse_pct": -3.9291686102562506,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.010964610848571286,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.014194476987159643,
+    "orth_error": 1.4095314104468325e-07,
+    "attribution_error": 8.085401272117654e-11,
+    "deletion_error": 8.085395374057835e-11,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "2a4f4e5210f4f32dd5b7502f27510cade470649443157b9ba3e57c7654fb3adb"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "identity_cross",
+    "variant": "shuffled_context",
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "raw_or_gated": "gated",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.37545352171504526,
+    "plugin_mae": 0.40052942026504906,
+    "delta_mse_pct": -3.9291686102562506,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.010964610848571286,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.014194476987159643,
+    "orth_error": 1.4095314104468325e-07,
+    "attribution_error": 8.085401272117654e-11,
+    "deletion_error": 8.085395374057835e-11,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "2a4f4e5210f4f32dd5b7502f27510cade470649443157b9ba3e57c7654fb3adb"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "identity_cross",
+    "variant": "expert_assignment_swap",
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "raw_or_gated": "raw",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.370439949085867,
+    "plugin_mae": 0.3984706848183728,
+    "delta_mse_pct": -2.5413631830025984,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        3,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.011851891325060673,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.009180904357981412,
+    "orth_error": 1.4095314104468325e-07,
+    "attribution_error": 2.6329313729256398e-11,
+    "deletion_error": 2.6329396995983245e-11,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "3ef4d3d7842df6ae754bdbb1b70c41696054b7ddfd4eb7f7403fd2e16d88ff62"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "identity_cross",
+    "variant": "expert_assignment_swap",
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "raw_or_gated": "gated",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.370439949085867,
+    "plugin_mae": 0.3984706848183728,
+    "delta_mse_pct": -2.5413631830025984,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        3,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.011851891325060673,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.009180904357981412,
+    "orth_error": 1.4095314104468325e-07,
+    "attribution_error": 2.6329313729256398e-11,
+    "deletion_error": 2.6329396995983245e-11,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "3ef4d3d7842df6ae754bdbb1b70c41696054b7ddfd4eb7f7403fd2e16d88ff62"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "identity_cross",
+    "variant": "global_orth",
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "raw_or_gated": "raw",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3720471540944016,
+    "plugin_mae": 0.39733888949404617,
+    "delta_mse_pct": -2.9862530845814472,
+    "params": 18363,
+    "local_execution": 0.0,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.020786857460664353,
+    "later_block_refit_raw_gain": -0.047713564643240725,
+    "test_gain": -0.010788109366515974,
+    "orth_error": 1.3386445946120434e-07,
+    "attribution_error": 4.969982758673552e-16,
+    "deletion_error": 4.969982758673552e-16,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": null,
+    "reason_counts": null,
+    "geometry_hash": "4a4408eb10d0c67fe87ec27e91f89f6735ada1b78a5179d76895a5ae40d45e45"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "identity_cross",
+    "variant": "global_orth",
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "raw_or_gated": "gated",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3720471540944016,
+    "plugin_mae": 0.39733888949404617,
+    "delta_mse_pct": -2.9862530845814472,
+    "params": 18363,
+    "local_execution": 0.0,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.020786857460664353,
+    "later_block_refit_raw_gain": -0.047713564643240725,
+    "test_gain": -0.010788109366515974,
+    "orth_error": 1.3386445946120434e-07,
+    "attribution_error": 4.969982758673552e-16,
+    "deletion_error": 4.969982758673552e-16,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": null,
+    "reason_counts": null,
+    "geometry_hash": "4a4408eb10d0c67fe87ec27e91f89f6735ada1b78a5179d76895a5ae40d45e45"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "identity_cross",
+    "variant": "frozen_base",
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "raw_or_gated": "raw",
+    "gate": false,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3612590447278856,
+    "plugin_mae": 0.38267775201431253,
+    "delta_mse_pct": 0.0,
+    "params": 0,
+    "local_execution": 0.0,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": null,
+    "calibration_gain": 0.0,
+    "later_block_refit_raw_gain": null,
+    "test_gain": 0.0,
+    "orth_error": null,
+    "attribution_error": null,
+    "deletion_error": null,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": null,
+    "global_fallback": null,
+    "reason_counts": null,
+    "geometry_hash": null
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "identity_cross",
+    "variant": "frozen_base",
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "raw_or_gated": "gated",
+    "gate": false,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3612590447278856,
+    "plugin_mae": 0.38267775201431253,
+    "delta_mse_pct": 0.0,
+    "params": 0,
+    "local_execution": 0.0,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": null,
+    "calibration_gain": 0.0,
+    "later_block_refit_raw_gain": null,
+    "test_gain": 0.0,
+    "orth_error": null,
+    "attribution_error": null,
+    "deletion_error": null,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": null,
+    "global_fallback": null,
+    "reason_counts": null,
+    "geometry_hash": null
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "identity_cross",
+    "variant": "ridge",
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "raw_or_gated": "raw",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3646236685574809,
+    "plugin_mae": 0.38718456880965585,
+    "delta_mse_pct": -0.9313604402983566,
+    "params": 18363,
+    "local_execution": 0.0,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": null,
+    "calibration_gain": 0.01888265014484495,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.0033646238295952924,
+    "orth_error": null,
+    "attribution_error": null,
+    "deletion_error": null,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": null,
+    "global_fallback": null,
+    "reason_counts": null,
+    "geometry_hash": "c62b04985613e1884c52da7ceb149475e0833859b768d0c9238f560c35cf4e30"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "identity_cross",
+    "variant": "ridge",
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "raw_or_gated": "gated",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3646236685574809,
+    "plugin_mae": 0.38718456880965585,
+    "delta_mse_pct": -0.9313604402983566,
+    "params": 18363,
+    "local_execution": 0.0,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": null,
+    "calibration_gain": 0.01888265014484495,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.0033646238295952924,
+    "orth_error": null,
+    "attribution_error": null,
+    "deletion_error": null,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": null,
+    "global_fallback": null,
+    "reason_counts": null,
+    "geometry_hash": "c62b04985613e1884c52da7ceb149475e0833859b768d0c9238f560c35cf4e30"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "identity_cross",
+    "variant": "contextual_ridge",
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "raw_or_gated": "raw",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.39341100202002244,
+    "plugin_mae": 0.4211786872726856,
+    "delta_mse_pct": -8.899972958837598,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": null,
+    "calibration_gain": 0.04258793700795663,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.032151957292136824,
+    "orth_error": null,
+    "attribution_error": null,
+    "deletion_error": null,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": null,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "0b88f619b4158d090b9addef1aaf3ac67e44dc96109b4da94cf5f60c260fda58"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "identity_cross",
+    "variant": "contextual_ridge",
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "raw_or_gated": "gated",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.39341100202002244,
+    "plugin_mae": 0.4211786872726856,
+    "delta_mse_pct": -8.899972958837598,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": null,
+    "calibration_gain": 0.04258793700795663,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.032151957292136824,
+    "orth_error": null,
+    "attribution_error": null,
+    "deletion_error": null,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": null,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "0b88f619b4158d090b9addef1aaf3ac67e44dc96109b4da94cf5f60c260fda58"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "identity_cross",
+    "variant": "empirical_uncertainty_geometry",
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "status": "INSUFFICIENT_BLOCK_SUPPORT",
+    "failure_reason": "7 full blocks < 8"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "identity_cross",
+    "variant": "confirmed_parent_child",
+    "config_hash": "7d328368c9a40ac1445a1c3c854bc43413a851d9c2ad52f63bfacb5564fb46b3",
+    "status": "BLOCKED_INSUFFICIENT_CALIBRATION",
+    "failure_reason": "No external G_confirm and final_test"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "combined",
+    "variant": "random_orth",
+    "config_hash": "5da755da65fe1252e3d9ff5a36e11760481f66f70f1d5ae17d202ee4b5fb0f52",
+    "raw_or_gated": "raw",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.36243564834839853,
+    "plugin_mae": 0.3844763853515053,
+    "delta_mse_pct": -0.32569526983032837,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.0002636396358175038,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.0011766036205129171,
+    "orth_error": 1.8091884895297224e-07,
+    "attribution_error": 3.082809832063993e-12,
+    "deletion_error": 3.082816770957897e-12,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "d99ab37c47499111a89f665597bc35295be92467c0e6f42523166b99f891dbbd"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "combined",
+    "variant": "random_orth",
+    "config_hash": "5da755da65fe1252e3d9ff5a36e11760481f66f70f1d5ae17d202ee4b5fb0f52",
+    "raw_or_gated": "gated",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.36243564834839853,
+    "plugin_mae": 0.3844763853515053,
+    "delta_mse_pct": -0.32569526983032837,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.0002636396358175038,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.0011766036205129171,
+    "orth_error": 1.8091884895297224e-07,
+    "attribution_error": 3.082809832063993e-12,
+    "deletion_error": 3.082816770957897e-12,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "d99ab37c47499111a89f665597bc35295be92467c0e6f42523166b99f891dbbd"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "combined",
+    "variant": "residual_pca",
+    "config_hash": "5da755da65fe1252e3d9ff5a36e11760481f66f70f1d5ae17d202ee4b5fb0f52",
+    "raw_or_gated": "raw",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3796553286744767,
+    "plugin_mae": 0.4101943523700478,
+    "delta_mse_pct": -5.092269443509134,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.010441228228672828,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.018396283946591097,
+    "orth_error": 2.534737725678004e-07,
+    "attribution_error": 2.3360548044581986e-10,
+    "deletion_error": 2.3360554925200023e-10,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "f0a953f3080aaa9837d2581ee68c3f93508b34330932391b775de2327a3d9c00"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "combined",
+    "variant": "residual_pca",
+    "config_hash": "5da755da65fe1252e3d9ff5a36e11760481f66f70f1d5ae17d202ee4b5fb0f52",
+    "raw_or_gated": "gated",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3796553286744767,
+    "plugin_mae": 0.4101943523700478,
+    "delta_mse_pct": -5.092269443509134,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.010441228228672828,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.018396283946591097,
+    "orth_error": 2.534737725678004e-07,
+    "attribution_error": 2.3360548044581986e-10,
+    "deletion_error": 2.3360554925200023e-10,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "f0a953f3080aaa9837d2581ee68c3f93508b34330932391b775de2327a3d9c00"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "combined",
+    "variant": "single_local",
+    "config_hash": "5da755da65fe1252e3d9ff5a36e11760481f66f70f1d5ae17d202ee4b5fb0f52",
+    "raw_or_gated": "raw",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3708507921841314,
+    "plugin_mae": 0.39802634880109466,
+    "delta_mse_pct": -2.65508852891716,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.028005497634871535,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.009591747456245803,
+    "orth_error": 2.1116494327684894e-07,
+    "attribution_error": 4.10478942503012e-16,
+    "deletion_error": 4.10478942503012e-16,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "2c62002b375b360c13a6f7312a41b0e12492c6a5deab0e657732c92adc22be3b"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "combined",
+    "variant": "single_local",
+    "config_hash": "5da755da65fe1252e3d9ff5a36e11760481f66f70f1d5ae17d202ee4b5fb0f52",
+    "raw_or_gated": "gated",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3708507921841314,
+    "plugin_mae": 0.39802634880109466,
+    "delta_mse_pct": -2.65508852891716,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.028005497634871535,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.009591747456245803,
+    "orth_error": 2.1116494327684894e-07,
+    "attribution_error": 4.10478942503012e-16,
+    "deletion_error": 4.10478942503012e-16,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "2c62002b375b360c13a6f7312a41b0e12492c6a5deab0e657732c92adc22be3b"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "combined",
+    "variant": "single_long",
+    "config_hash": "5da755da65fe1252e3d9ff5a36e11760481f66f70f1d5ae17d202ee4b5fb0f52",
+    "raw_or_gated": "raw",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3686365900550373,
+    "plugin_mae": 0.3970052347651989,
+    "delta_mse_pct": -2.0421759495900638,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.014354027381389693,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.00737754532715168,
+    "orth_error": 3.373393840393952e-08,
+    "attribution_error": 4.180683577104105e-16,
+    "deletion_error": 4.180683577104105e-16,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "66e832480e4e02d879b21e15abb160408764cdc94b0e11286c5d9efc7fe9b437"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "combined",
+    "variant": "single_long",
+    "config_hash": "5da755da65fe1252e3d9ff5a36e11760481f66f70f1d5ae17d202ee4b5fb0f52",
+    "raw_or_gated": "gated",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3686365900550373,
+    "plugin_mae": 0.3970052347651989,
+    "delta_mse_pct": -2.0421759495900638,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.014354027381389693,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.00737754532715168,
+    "orth_error": 3.373393840393952e-08,
+    "attribution_error": 4.180683577104105e-16,
+    "deletion_error": 4.180683577104105e-16,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "66e832480e4e02d879b21e15abb160408764cdc94b0e11286c5d9efc7fe9b437"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "combined",
+    "variant": "single_cross",
+    "config_hash": "5da755da65fe1252e3d9ff5a36e11760481f66f70f1d5ae17d202ee4b5fb0f52",
+    "raw_or_gated": "raw",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3615598788950185,
+    "plugin_mae": 0.3881919867911703,
+    "delta_mse_pct": -0.083273809063944,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.02006808366478017,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.0003008341671328907,
+    "orth_error": 0.0,
+    "attribution_error": 4.597017211338539e-16,
+    "deletion_error": 4.597017211338539e-16,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "c9c0146b8fa9767799ed1012d743b2b1101d80f9211de51f8dcf5ac465a0b103"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "combined",
+    "variant": "single_cross",
+    "config_hash": "5da755da65fe1252e3d9ff5a36e11760481f66f70f1d5ae17d202ee4b5fb0f52",
+    "raw_or_gated": "gated",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3615598788950185,
+    "plugin_mae": 0.3881919867911703,
+    "delta_mse_pct": -0.083273809063944,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.02006808366478017,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.0003008341671328907,
+    "orth_error": 0.0,
+    "attribution_error": 4.597017211338539e-16,
+    "deletion_error": 4.597017211338539e-16,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "c9c0146b8fa9767799ed1012d743b2b1101d80f9211de51f8dcf5ac465a0b103"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "combined",
+    "variant": "dynamic_orth",
+    "config_hash": "5da755da65fe1252e3d9ff5a36e11760481f66f70f1d5ae17d202ee4b5fb0f52",
+    "raw_or_gated": "raw",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3707626178294336,
+    "plugin_mae": 0.3980720653932461,
+    "delta_mse_pct": -2.63068101414774,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.028123483878573666,
+    "later_block_refit_raw_gain": -0.042882978749059525,
+    "test_gain": -0.00950357310154798,
+    "orth_error": 1.4095314104468325e-07,
+    "attribution_error": 7.659891644584693e-11,
+    "deletion_error": 7.659888175137741e-11,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": [
+      2228,
+      557,
+      0,
+      0
+    ],
+    "geometry_hash": "19077cb0ceb14fa85151bcc6ef2a28d1d5191eedb6cd08d8329c09ccf9bb0ec9",
+    "latency": 0.0022920666728168727
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "combined",
+    "variant": "dynamic_orth",
+    "config_hash": "5da755da65fe1252e3d9ff5a36e11760481f66f70f1d5ae17d202ee4b5fb0f52",
+    "raw_or_gated": "gated",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3707626178294336,
+    "plugin_mae": 0.3980720653932461,
+    "delta_mse_pct": -2.63068101414774,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.028123483878573666,
+    "later_block_refit_raw_gain": -0.042882978749059525,
+    "test_gain": -0.00950357310154798,
+    "orth_error": 1.4095314104468325e-07,
+    "attribution_error": 7.659891644584693e-11,
+    "deletion_error": 7.659888175137741e-11,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": [
+      2228,
+      557,
+      0,
+      0
+    ],
+    "geometry_hash": "19077cb0ceb14fa85151bcc6ef2a28d1d5191eedb6cd08d8329c09ccf9bb0ec9",
+    "latency": 0.0022920666728168727
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "combined",
+    "variant": "shuffled_context",
+    "config_hash": "5da755da65fe1252e3d9ff5a36e11760481f66f70f1d5ae17d202ee4b5fb0f52",
+    "raw_or_gated": "raw",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.37545352171504526,
+    "plugin_mae": 0.40052942026504906,
+    "delta_mse_pct": -3.9291686102562506,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.010964610848571286,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.014194476987159643,
+    "orth_error": 1.4095314104468325e-07,
+    "attribution_error": 8.085401272117654e-11,
+    "deletion_error": 8.085395374057835e-11,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "785aa7f3731f3c7a382da70b5636121898a36f444809dec8e426ee6dacf8edc4"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "combined",
+    "variant": "shuffled_context",
+    "config_hash": "5da755da65fe1252e3d9ff5a36e11760481f66f70f1d5ae17d202ee4b5fb0f52",
+    "raw_or_gated": "gated",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.37545352171504526,
+    "plugin_mae": 0.40052942026504906,
+    "delta_mse_pct": -3.9291686102562506,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.010964610848571286,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.014194476987159643,
+    "orth_error": 1.4095314104468325e-07,
+    "attribution_error": 8.085401272117654e-11,
+    "deletion_error": 8.085395374057835e-11,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "785aa7f3731f3c7a382da70b5636121898a36f444809dec8e426ee6dacf8edc4"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "combined",
+    "variant": "expert_assignment_swap",
+    "config_hash": "5da755da65fe1252e3d9ff5a36e11760481f66f70f1d5ae17d202ee4b5fb0f52",
+    "raw_or_gated": "raw",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.370439949085867,
+    "plugin_mae": 0.3984706848183728,
+    "delta_mse_pct": -2.5413631830025984,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        3,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.011851891325060673,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.009180904357981412,
+    "orth_error": 1.4095314104468325e-07,
+    "attribution_error": 2.6329313729256398e-11,
+    "deletion_error": 2.6329396995983245e-11,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "08bd56f281a87587ad141330c0bc97ce265437df29c57ffa8d6e0d13ceb02246"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "combined",
+    "variant": "expert_assignment_swap",
+    "config_hash": "5da755da65fe1252e3d9ff5a36e11760481f66f70f1d5ae17d202ee4b5fb0f52",
+    "raw_or_gated": "gated",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.370439949085867,
+    "plugin_mae": 0.3984706848183728,
+    "delta_mse_pct": -2.5413631830025984,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        3,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.011851891325060673,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.009180904357981412,
+    "orth_error": 1.4095314104468325e-07,
+    "attribution_error": 2.6329313729256398e-11,
+    "deletion_error": 2.6329396995983245e-11,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "08bd56f281a87587ad141330c0bc97ce265437df29c57ffa8d6e0d13ceb02246"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "combined",
+    "variant": "global_orth",
+    "config_hash": "5da755da65fe1252e3d9ff5a36e11760481f66f70f1d5ae17d202ee4b5fb0f52",
+    "raw_or_gated": "raw",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3720471540944016,
+    "plugin_mae": 0.39733888949404617,
+    "delta_mse_pct": -2.9862530845814472,
+    "params": 18363,
+    "local_execution": 0.0,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.020786857460664353,
+    "later_block_refit_raw_gain": -0.047713564643240725,
+    "test_gain": -0.010788109366515974,
+    "orth_error": 1.3386445946120434e-07,
+    "attribution_error": 4.969982758673552e-16,
+    "deletion_error": 4.969982758673552e-16,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": null,
+    "reason_counts": null,
+    "geometry_hash": "9108f77bc616ec964862b97728aa61cf73bd180954f1700b800d2f980d9d67a8"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "combined",
+    "variant": "global_orth",
+    "config_hash": "5da755da65fe1252e3d9ff5a36e11760481f66f70f1d5ae17d202ee4b5fb0f52",
+    "raw_or_gated": "gated",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3720471540944016,
+    "plugin_mae": 0.39733888949404617,
+    "delta_mse_pct": -2.9862530845814472,
+    "params": 18363,
+    "local_execution": 0.0,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ]
+    ],
+    "calibration_gain": 0.020786857460664353,
+    "later_block_refit_raw_gain": -0.047713564643240725,
+    "test_gain": -0.010788109366515974,
+    "orth_error": 1.3386445946120434e-07,
+    "attribution_error": 4.969982758673552e-16,
+    "deletion_error": 4.969982758673552e-16,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": 0.0,
+    "global_fallback": null,
+    "reason_counts": null,
+    "geometry_hash": "9108f77bc616ec964862b97728aa61cf73bd180954f1700b800d2f980d9d67a8"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "combined",
+    "variant": "frozen_base",
+    "config_hash": "5da755da65fe1252e3d9ff5a36e11760481f66f70f1d5ae17d202ee4b5fb0f52",
+    "raw_or_gated": "raw",
+    "gate": false,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3612590447278856,
+    "plugin_mae": 0.38267775201431253,
+    "delta_mse_pct": 0.0,
+    "params": 0,
+    "local_execution": 0.0,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": null,
+    "calibration_gain": 0.0,
+    "later_block_refit_raw_gain": null,
+    "test_gain": 0.0,
+    "orth_error": null,
+    "attribution_error": null,
+    "deletion_error": null,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": null,
+    "global_fallback": null,
+    "reason_counts": null,
+    "geometry_hash": null
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "combined",
+    "variant": "frozen_base",
+    "config_hash": "5da755da65fe1252e3d9ff5a36e11760481f66f70f1d5ae17d202ee4b5fb0f52",
+    "raw_or_gated": "gated",
+    "gate": false,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3612590447278856,
+    "plugin_mae": 0.38267775201431253,
+    "delta_mse_pct": 0.0,
+    "params": 0,
+    "local_execution": 0.0,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": null,
+    "calibration_gain": 0.0,
+    "later_block_refit_raw_gain": null,
+    "test_gain": 0.0,
+    "orth_error": null,
+    "attribution_error": null,
+    "deletion_error": null,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": null,
+    "global_fallback": null,
+    "reason_counts": null,
+    "geometry_hash": null
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "combined",
+    "variant": "ridge",
+    "config_hash": "5da755da65fe1252e3d9ff5a36e11760481f66f70f1d5ae17d202ee4b5fb0f52",
+    "raw_or_gated": "raw",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3646236685574809,
+    "plugin_mae": 0.38718456880965585,
+    "delta_mse_pct": -0.9313604402983566,
+    "params": 18363,
+    "local_execution": 0.0,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": null,
+    "calibration_gain": 0.01888265014484495,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.0033646238295952924,
+    "orth_error": null,
+    "attribution_error": null,
+    "deletion_error": null,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": null,
+    "global_fallback": null,
+    "reason_counts": null,
+    "geometry_hash": "083857d97038b71d3f32e68df4c185a975c5a122756b8ca288f6628fe89ae8fb"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "combined",
+    "variant": "ridge",
+    "config_hash": "5da755da65fe1252e3d9ff5a36e11760481f66f70f1d5ae17d202ee4b5fb0f52",
+    "raw_or_gated": "gated",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.3646236685574809,
+    "plugin_mae": 0.38718456880965585,
+    "delta_mse_pct": -0.9313604402983566,
+    "params": 18363,
+    "local_execution": 0.0,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": null,
+    "calibration_gain": 0.01888265014484495,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.0033646238295952924,
+    "orth_error": null,
+    "attribution_error": null,
+    "deletion_error": null,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": null,
+    "global_fallback": null,
+    "reason_counts": null,
+    "geometry_hash": "083857d97038b71d3f32e68df4c185a975c5a122756b8ca288f6628fe89ae8fb"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "combined",
+    "variant": "contextual_ridge",
+    "config_hash": "5da755da65fe1252e3d9ff5a36e11760481f66f70f1d5ae17d202ee4b5fb0f52",
+    "raw_or_gated": "raw",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.39341100202002244,
+    "plugin_mae": 0.4211786872726856,
+    "delta_mse_pct": -8.899972958837598,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": null,
+    "calibration_gain": 0.04258793700795663,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.032151957292136824,
+    "orth_error": null,
+    "attribution_error": null,
+    "deletion_error": null,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": null,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "6e3567b7c55e507ec15deb0b1e31084dceed5ab227ebc4cfcce1a91f0351206a"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "combined",
+    "variant": "contextual_ridge",
+    "config_hash": "5da755da65fe1252e3d9ff5a36e11760481f66f70f1d5ae17d202ee4b5fb0f52",
+    "raw_or_gated": "gated",
+    "gate": true,
+    "base_mse": 0.3612590447278856,
+    "base_mae": 0.38267775201431253,
+    "plugin_mse": 0.39341100202002244,
+    "plugin_mae": 0.4211786872726856,
+    "delta_mse_pct": -8.899972958837598,
+    "params": 18363,
+    "local_execution": 0.8,
+    "ood_rate": 0.2,
+    "low_support_rate": 0.0,
+    "ranks": null,
+    "calibration_gain": 0.04258793700795663,
+    "later_block_refit_raw_gain": null,
+    "test_gain": -0.032151957292136824,
+    "orth_error": null,
+    "attribution_error": null,
+    "deletion_error": null,
+    "status": "OK",
+    "failure_reason": null,
+    "zero_rank_rate": null,
+    "global_fallback": 0.2,
+    "reason_counts": null,
+    "geometry_hash": "6e3567b7c55e507ec15deb0b1e31084dceed5ab227ebc4cfcce1a91f0351206a"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "combined",
+    "variant": "empirical_uncertainty_geometry",
+    "config_hash": "5da755da65fe1252e3d9ff5a36e11760481f66f70f1d5ae17d202ee4b5fb0f52",
+    "status": "INSUFFICIENT_BLOCK_SUPPORT",
+    "failure_reason": "7 full blocks < 8"
+  },
+  {
+    "dataset": "ETTh1",
+    "backbone": "OLinear",
+    "H": 96,
+    "L": 96,
+    "seed": 2028,
+    "protocol": "ETTh1_observed_development_labeled_posthoc",
+    "code_commit": "791c2d8d80a35fa568b0a756d719afd92a3c5e83",
+    "code_hash": "7af94d497222a01f098b3ad924c4dd8bec097cd6dd94e1e7b67a5570e255fdee",
+    "base_sha": "f168e01a3e0e316ad98330b5e77afed1f77b0af5",
+    "checkpoint_hash": "ef2b165b35f7f67ee91a1edcd7fda2d270f0c5aabe2fbe781e45abc584b447c7",
+    "cache_hash": "e985a7af7173f378c6b8f6f870610517bce395c18df9c8cc8a3f016ad58a54cc",
+    "windows": {
+      "fit": 1345,
+      "geom": 625,
+      "select": 625,
+      "test": 2785
+    },
+    "complete_blocks": {
+      "fit": 15,
+      "geom": 7,
+      "select": 7,
+      "test": 30
+    },
+    "candidate_family": "identity_cross",
+    "candidate_hash": "dba85d056e70168b1fb3b1c55887a0bd6f7b54776a835a14a22214c8a417504f",
+    "train_seconds": 1.2004796999972314,
+    "router": "combined",
+    "variant": "confirmed_parent_child",
+    "config_hash": "5da755da65fe1252e3d9ff5a36e11760481f66f70f1d5ae17d202ee4b5fb0f52",
+    "status": "BLOCKED_INSUFFICIENT_CALIBRATION",
+    "failure_reason": "No external G_confirm and final_test"
+  }
+]

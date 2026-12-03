@@ -16,6 +16,7 @@ $py = "$env:USERPROFILE\.conda\envs\my_fram\python.exe"
 & $py -u factorial_v02.py
 & $py -u study_v02.py --stage real
 foreach ($m in 'DLinear','PatchTST','OLinear') { & $py -u verify_v02.py $m }
+& $py -u deployed_math_v02.py
 & $py -u report_v02.py
 & $py -u writeup_v02.py
 ~~~

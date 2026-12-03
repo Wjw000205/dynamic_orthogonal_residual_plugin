@@ -73,3 +73,24 @@ def confirmed_bank(discovered,decision):
         elif action!="parent":
             raise ValueError("unknown whole-frame selection")
     return frames,decision["status"]
+
+def audit_stage_origins(locked, origins_by_stage, observed_development=None):
+    """Validate a proposed external confirm run before any label-bearing callbacks."""
+    if set(origins_by_stage)!=set(STAGES):
+        raise ValueError("all five stage indices are required")
+    if fingerprint({k:v for k,v in locked.items() if k!="id"})!=locked["id"]:
+        raise ValueError("unrecognized policy")
+    counts={}
+    for stage in STAGES:
+        origins=np.asarray(origins_by_stage[stage])
+        start,stop=locked["ranges"][stage]
+        if origins.ndim!=1 or not np.issubdtype(origins.dtype,np.integer) or np.any(np.diff(origins)<=0):
+            raise ValueError("expected strictly ordered integer forecast origins")
+        if np.any(origins<start) or np.any(origins+locked["h"]>stop):
+            raise ValueError("label window crosses "+stage)
+        if stage in ("G_confirm","final_test") and observed_development is not None:
+            a,b=observed_development
+            if start<b and stop>a:
+                raise ValueError("previously observed development interval cannot confirm")
+        counts[stage]=len(origins)
+    return dict(status="OK" if min(counts.values())>0 else "BLOCKED_INSUFFICIENT_CALIBRATION",windows=counts)

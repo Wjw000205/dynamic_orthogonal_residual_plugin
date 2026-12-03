@@ -1,0 +1,21 @@
+{
+  "mode": "confirm",
+  "status": "BLOCKED_INSUFFICIENT_CALIBRATION",
+  "order": [
+    "P_fit",
+    "S_stop",
+    "G_discover",
+    "G_confirm",
+    "final_test"
+  ],
+  "policy": {
+    "block_length": 96,
+    "min_blocks": 8,
+    "rule": "strict_positive_equal_block_mean"
+  },
+  "tie": "parent",
+  "root_tie": "zero",
+  "inference_without_confirmation": "retain nominated parent; scientific status remains blocked",
+  "intervals": null,
+  "reason": "ETTh1 is previously observed; no external confirmation and final intervals supplied"
+}

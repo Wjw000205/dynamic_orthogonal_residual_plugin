@@ -1,0 +1,4997 @@
+{
+  "identity": "7075ef521f1734c58504f1caacdc17f1c76a1b760c2e381bdbaf1c16659f55a0",
+  "job": [
+    4,
+    2028,
+    "core",
+    "matched_anonymous"
+  ],
+  "rows": [
+    {
+      "case": "core",
+      "true_rank": 4,
+      "seed": 2028,
+      "view": "matched_anonymous",
+      "candidate": "learned",
+      "router": "true",
+      "method": "random_orth",
+      "config_hash": "6fc9be9ccd1b37f90f515d13290c429362f28092615695be2cd26a6b19898318",
+      "candidate_hash": "9d0ce149053e8fda2b8d40fcbd9a0e9c93603138419d4a854c2746320f9189c5",
+      "mse": 0.26247071065486244,
+      "gated_mse": 0.26247071065486244,
+      "gate": true,
+      "gain_vs_global": -0.05534592339637742,
+      "local_rate": 1.0,
+      "low_support": 0.0,
+      "ood": 0.0,
+      "support": [
+        768,
+        368,
+        400,
+        0,
+        0
+      ],
+      "purity": 1.0,
+      "ari": 1.0,
+      "confusion": [
+        [
+          387,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          381,
+          0,
+          0
+        ]
+      ],
+      "alignment": [
+        {
+          "route": 1,
+          "truth": 0,
+          "count": 387,
+          "ranks": [
+            3,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            1.0942110335025876,
+            1.6685748814336059,
+            26.523735601723043
+          ],
+          "projector_distance": 1.1837533228175414,
+          "captured_target": 0.6998410075461408
+        },
+        {
+          "route": 2,
+          "truth": 1,
+          "count": 381,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.06617566896139,
+            40.52207031198703,
+            87.40595334698253,
+            88.50883187594323
+          ],
+          "projector_distance": 2.3450003540796014,
+          "captured_target": 0.31262165562406713
+        }
+      ],
+      "ranks": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "upper": {
+        "latent_state_oracle": 0.022376353795838314,
+        "observable_bayes": 0.022376353795838314
+      },
+      "status": "OK",
+      "training_epochs": 100,
+      "hit_cap": true
+    },
+    {
+      "case": "core",
+      "true_rank": 4,
+      "seed": 2028,
+      "view": "matched_anonymous",
+      "candidate": "learned",
+      "router": "true",
+      "method": "residual_pca",
+      "config_hash": "6fc9be9ccd1b37f90f515d13290c429362f28092615695be2cd26a6b19898318",
+      "candidate_hash": "9d0ce149053e8fda2b8d40fcbd9a0e9c93603138419d4a854c2746320f9189c5",
+      "mse": 0.22181286848264073,
+      "gated_mse": 0.22181286848264073,
+      "gate": true,
+      "gain_vs_global": -0.014688081224155713,
+      "local_rate": 1.0,
+      "low_support": 0.0,
+      "ood": 0.0,
+      "support": [
+        768,
+        368,
+        400,
+        0,
+        0
+      ],
+      "purity": 1.0,
+      "ari": 1.0,
+      "confusion": [
+        [
+          387,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          381,
+          0,
+          0
+        ]
+      ],
+      "alignment": [
+        {
+          "route": 1,
+          "truth": 0,
+          "count": 387,
+          "ranks": [
+            3,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            1.0942110335025876,
+            1.6685748814336059,
+            26.523735601723043
+          ],
+          "projector_distance": 1.1837533228175414,
+          "captured_target": 0.6998410075461408
+        },
+        {
+          "route": 2,
+          "truth": 1,
+          "count": 381,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.06617566896139,
+            40.52207031198703,
+            87.40595334698253,
+            88.50883187594323
+          ],
+          "projector_distance": 2.3450003540796014,
+          "captured_target": 0.31262165562406713
+        }
+      ],
+      "ranks": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "upper": {
+        "latent_state_oracle": 0.022376353795838314,
+        "observable_bayes": 0.022376353795838314
+      },
+      "status": "OK",
+      "training_epochs": 100,
+      "hit_cap": true
+    },
+    {
+      "case": "core",
+      "true_rank": 4,
+      "seed": 2028,
+      "view": "matched_anonymous",
+      "candidate": "learned",
+      "router": "true",
+      "method": "single_local",
+      "config_hash": "6fc9be9ccd1b37f90f515d13290c429362f28092615695be2cd26a6b19898318",
+      "candidate_hash": "9d0ce149053e8fda2b8d40fcbd9a0e9c93603138419d4a854c2746320f9189c5",
+      "mse": 0.21607674752386186,
+      "gated_mse": 0.21607674752386186,
+      "gate": true,
+      "gain_vs_global": -0.00895196026537684,
+      "local_rate": 1.0,
+      "low_support": 0.0,
+      "ood": 0.0,
+      "support": [
+        768,
+        368,
+        400,
+        0,
+        0
+      ],
+      "purity": 1.0,
+      "ari": 1.0,
+      "confusion": [
+        [
+          387,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          381,
+          0,
+          0
+        ]
+      ],
+      "alignment": [
+        {
+          "route": 1,
+          "truth": 0,
+          "count": 387,
+          "ranks": [
+            3,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            1.0942110335025876,
+            1.6685748814336059,
+            26.523735601723043
+          ],
+          "projector_distance": 1.1837533228175414,
+          "captured_target": 0.6998410075461408
+        },
+        {
+          "route": 2,
+          "truth": 1,
+          "count": 381,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.06617566896139,
+            40.52207031198703,
+            87.40595334698253,
+            88.50883187594323
+          ],
+          "projector_distance": 2.3450003540796014,
+          "captured_target": 0.31262165562406713
+        }
+      ],
+      "ranks": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "upper": {
+        "latent_state_oracle": 0.022376353795838314,
+        "observable_bayes": 0.022376353795838314
+      },
+      "status": "OK",
+      "training_epochs": 100,
+      "hit_cap": true
+    },
+    {
+      "case": "core",
+      "true_rank": 4,
+      "seed": 2028,
+      "view": "matched_anonymous",
+      "candidate": "learned",
+      "router": "true",
+      "method": "single_long",
+      "config_hash": "6fc9be9ccd1b37f90f515d13290c429362f28092615695be2cd26a6b19898318",
+      "candidate_hash": "9d0ce149053e8fda2b8d40fcbd9a0e9c93603138419d4a854c2746320f9189c5",
+      "mse": 0.20930094908210004,
+      "gated_mse": 0.20930094908210004,
+      "gate": true,
+      "gain_vs_global": -0.0021761618236150193,
+      "local_rate": 1.0,
+      "low_support": 0.0,
+      "ood": 0.0,
+      "support": [
+        768,
+        368,
+        400,
+        0,
+        0
+      ],
+      "purity": 1.0,
+      "ari": 1.0,
+      "confusion": [
+        [
+          387,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          381,
+          0,
+          0
+        ]
+      ],
+      "alignment": [
+        {
+          "route": 1,
+          "truth": 0,
+          "count": 387,
+          "ranks": [
+            3,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            1.0942110335025876,
+            1.6685748814336059,
+            26.523735601723043
+          ],
+          "projector_distance": 1.1837533228175414,
+          "captured_target": 0.6998410075461408
+        },
+        {
+          "route": 2,
+          "truth": 1,
+          "count": 381,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.06617566896139,
+            40.52207031198703,
+            87.40595334698253,
+            88.50883187594323
+          ],
+          "projector_distance": 2.3450003540796014,
+          "captured_target": 0.31262165562406713
+        }
+      ],
+      "ranks": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "upper": {
+        "latent_state_oracle": 0.022376353795838314,
+        "observable_bayes": 0.022376353795838314
+      },
+      "status": "OK",
+      "training_epochs": 100,
+      "hit_cap": true
+    },
+    {
+      "case": "core",
+      "true_rank": 4,
+      "seed": 2028,
+      "view": "matched_anonymous",
+      "candidate": "learned",
+      "router": "true",
+      "method": "single_cross",
+      "config_hash": "6fc9be9ccd1b37f90f515d13290c429362f28092615695be2cd26a6b19898318",
+      "candidate_hash": "9d0ce149053e8fda2b8d40fcbd9a0e9c93603138419d4a854c2746320f9189c5",
+      "mse": 0.20868273961503483,
+      "gated_mse": 0.20868273961503483,
+      "gate": true,
+      "gain_vs_global": -0.0015579523565498188,
+      "local_rate": 1.0,
+      "low_support": 0.0,
+      "ood": 0.0,
+      "support": [
+        768,
+        368,
+        400,
+        0,
+        0
+      ],
+      "purity": 1.0,
+      "ari": 1.0,
+      "confusion": [
+        [
+          387,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          381,
+          0,
+          0
+        ]
+      ],
+      "alignment": [
+        {
+          "route": 1,
+          "truth": 0,
+          "count": 387,
+          "ranks": [
+            3,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            1.0942110335025876,
+            1.6685748814336059,
+            26.523735601723043
+          ],
+          "projector_distance": 1.1837533228175414,
+          "captured_target": 0.6998410075461408
+        },
+        {
+          "route": 2,
+          "truth": 1,
+          "count": 381,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.06617566896139,
+            40.52207031198703,
+            87.40595334698253,
+            88.50883187594323
+          ],
+          "projector_distance": 2.3450003540796014,
+          "captured_target": 0.31262165562406713
+        }
+      ],
+      "ranks": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "upper": {
+        "latent_state_oracle": 0.022376353795838314,
+        "observable_bayes": 0.022376353795838314
+      },
+      "status": "OK",
+      "training_epochs": 100,
+      "hit_cap": true
+    },
+    {
+      "case": "core",
+      "true_rank": 4,
+      "seed": 2028,
+      "view": "matched_anonymous",
+      "candidate": "learned",
+      "router": "true",
+      "method": "dynamic_orth",
+      "config_hash": "6fc9be9ccd1b37f90f515d13290c429362f28092615695be2cd26a6b19898318",
+      "candidate_hash": "9d0ce149053e8fda2b8d40fcbd9a0e9c93603138419d4a854c2746320f9189c5",
+      "mse": 0.204701850146503,
+      "gated_mse": 0.204701850146503,
+      "gate": true,
+      "gain_vs_global": 0.002422937111982021,
+      "local_rate": 1.0,
+      "low_support": 0.0,
+      "ood": 0.0,
+      "support": [
+        768,
+        368,
+        400,
+        0,
+        0
+      ],
+      "purity": 1.0,
+      "ari": 1.0,
+      "confusion": [
+        [
+          387,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          381,
+          0,
+          0
+        ]
+      ],
+      "alignment": [
+        {
+          "route": 1,
+          "truth": 0,
+          "count": 387,
+          "ranks": [
+            3,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            1.0942110335025876,
+            1.6685748814336059,
+            26.523735601723043
+          ],
+          "projector_distance": 1.1837533228175414,
+          "captured_target": 0.6998410075461408
+        },
+        {
+          "route": 2,
+          "truth": 1,
+          "count": 381,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.06617566896139,
+            40.52207031198703,
+            87.40595334698253,
+            88.50883187594323
+          ],
+          "projector_distance": 2.3450003540796014,
+          "captured_target": 0.31262165562406713
+        }
+      ],
+      "ranks": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "upper": {
+        "latent_state_oracle": 0.022376353795838314,
+        "observable_bayes": 0.022376353795838314
+      },
+      "status": "OK",
+      "training_epochs": 100,
+      "hit_cap": true
+    },
+    {
+      "case": "core",
+      "true_rank": 4,
+      "seed": 2028,
+      "view": "matched_anonymous",
+      "candidate": "learned",
+      "router": "true",
+      "method": "shuffled_context",
+      "config_hash": "6fc9be9ccd1b37f90f515d13290c429362f28092615695be2cd26a6b19898318",
+      "candidate_hash": "9d0ce149053e8fda2b8d40fcbd9a0e9c93603138419d4a854c2746320f9189c5",
+      "mse": 0.21193013246583423,
+      "gated_mse": 0.21193013246583423,
+      "gate": true,
+      "gain_vs_global": -0.00480534520734921,
+      "local_rate": 1.0,
+      "low_support": 0.0,
+      "ood": 0.0,
+      "support": [
+        768,
+        368,
+        400,
+        0,
+        0
+      ],
+      "purity": 1.0,
+      "ari": 1.0,
+      "confusion": [
+        [
+          387,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          381,
+          0,
+          0
+        ]
+      ],
+      "alignment": [
+        {
+          "route": 1,
+          "truth": 0,
+          "count": 387,
+          "ranks": [
+            3,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            1.0942110335025876,
+            1.6685748814336059,
+            26.523735601723043
+          ],
+          "projector_distance": 1.1837533228175414,
+          "captured_target": 0.6998410075461408
+        },
+        {
+          "route": 2,
+          "truth": 1,
+          "count": 381,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.06617566896139,
+            40.52207031198703,
+            87.40595334698253,
+            88.50883187594323
+          ],
+          "projector_distance": 2.3450003540796014,
+          "captured_target": 0.31262165562406713
+        }
+      ],
+      "ranks": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "upper": {
+        "latent_state_oracle": 0.022376353795838314,
+        "observable_bayes": 0.022376353795838314
+      },
+      "status": "OK",
+      "training_epochs": 100,
+      "hit_cap": true
+    },
+    {
+      "case": "core",
+      "true_rank": 4,
+      "seed": 2028,
+      "view": "matched_anonymous",
+      "candidate": "learned",
+      "router": "true",
+      "method": "expert_assignment_swap",
+      "config_hash": "6fc9be9ccd1b37f90f515d13290c429362f28092615695be2cd26a6b19898318",
+      "candidate_hash": "9d0ce149053e8fda2b8d40fcbd9a0e9c93603138419d4a854c2746320f9189c5",
+      "mse": 0.21509784908632146,
+      "gated_mse": 0.21509784908632146,
+      "gate": true,
+      "gain_vs_global": -0.007973061827836442,
+      "local_rate": 1.0,
+      "low_support": 0.0,
+      "ood": 0.0,
+      "support": [
+        768,
+        368,
+        400,
+        0,
+        0
+      ],
+      "purity": 1.0,
+      "ari": 1.0,
+      "confusion": [
+        [
+          387,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          381,
+          0,
+          0
+        ]
+      ],
+      "alignment": [
+        {
+          "route": 1,
+          "truth": 0,
+          "count": 387,
+          "ranks": [
+            3,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            1.0942110335025876,
+            1.6685748814336059,
+            26.523735601723043
+          ],
+          "projector_distance": 1.1837533228175414,
+          "captured_target": 0.6998410075461408
+        },
+        {
+          "route": 2,
+          "truth": 1,
+          "count": 381,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.06617566896139,
+            40.52207031198703,
+            87.40595334698253,
+            88.50883187594323
+          ],
+          "projector_distance": 2.3450003540796014,
+          "captured_target": 0.31262165562406713
+        }
+      ],
+      "ranks": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "upper": {
+        "latent_state_oracle": 0.022376353795838314,
+        "observable_bayes": 0.022376353795838314
+      },
+      "status": "OK",
+      "training_epochs": 100,
+      "hit_cap": true
+    },
+    {
+      "case": "core",
+      "true_rank": 4,
+      "seed": 2028,
+      "view": "matched_anonymous",
+      "candidate": "learned",
+      "router": "true",
+      "method": "global_orth",
+      "config_hash": "6fc9be9ccd1b37f90f515d13290c429362f28092615695be2cd26a6b19898318",
+      "candidate_hash": "9d0ce149053e8fda2b8d40fcbd9a0e9c93603138419d4a854c2746320f9189c5",
+      "mse": 0.20712478725848502,
+      "gated_mse": 0.20712478725848502,
+      "gate": true,
+      "gain_vs_global": 0.0,
+      "local_rate": 1.0,
+      "low_support": 0.0,
+      "ood": 0.0,
+      "support": [
+        768,
+        368,
+        400,
+        0,
+        0
+      ],
+      "purity": 1.0,
+      "ari": 1.0,
+      "confusion": [
+        [
+          387,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          381,
+          0,
+          0
+        ]
+      ],
+      "alignment": [
+        {
+          "route": 1,
+          "truth": 0,
+          "count": 387,
+          "ranks": [
+            3,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            1.0942110335025876,
+            1.6685748814336059,
+            26.523735601723043
+          ],
+          "projector_distance": 1.1837533228175414,
+          "captured_target": 0.6998410075461408
+        },
+        {
+          "route": 2,
+          "truth": 1,
+          "count": 381,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.06617566896139,
+            40.52207031198703,
+            87.40595334698253,
+            88.50883187594323
+          ],
+          "projector_distance": 2.3450003540796014,
+          "captured_target": 0.31262165562406713
+        }
+      ],
+      "ranks": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "upper": {
+        "latent_state_oracle": 0.022376353795838314,
+        "observable_bayes": 0.022376353795838314
+      },
+      "status": "OK",
+      "training_epochs": 100,
+      "hit_cap": true
+    },
+    {
+      "case": "core",
+      "true_rank": 4,
+      "seed": 2028,
+      "view": "matched_anonymous",
+      "candidate": "learned",
+      "router": "true",
+      "method": "frozen_base",
+      "config_hash": "6fc9be9ccd1b37f90f515d13290c429362f28092615695be2cd26a6b19898318",
+      "candidate_hash": "9d0ce149053e8fda2b8d40fcbd9a0e9c93603138419d4a854c2746320f9189c5",
+      "mse": 0.2650005141603027,
+      "gated_mse": 0.2650005141603027,
+      "gate": false,
+      "gain_vs_global": -0.057875726901817665,
+      "local_rate": 1.0,
+      "low_support": 0.0,
+      "ood": 0.0,
+      "support": [
+        768,
+        368,
+        400,
+        0,
+        0
+      ],
+      "purity": 1.0,
+      "ari": 1.0,
+      "confusion": [
+        [
+          387,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          381,
+          0,
+          0
+        ]
+      ],
+      "alignment": [
+        {
+          "route": 1,
+          "truth": 0,
+          "count": 387,
+          "ranks": [
+            3,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            1.0942110335025876,
+            1.6685748814336059,
+            26.523735601723043
+          ],
+          "projector_distance": 1.1837533228175414,
+          "captured_target": 0.6998410075461408
+        },
+        {
+          "route": 2,
+          "truth": 1,
+          "count": 381,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.06617566896139,
+            40.52207031198703,
+            87.40595334698253,
+            88.50883187594323
+          ],
+          "projector_distance": 2.3450003540796014,
+          "captured_target": 0.31262165562406713
+        }
+      ],
+      "ranks": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "upper": {
+        "latent_state_oracle": 0.022376353795838314,
+        "observable_bayes": 0.022376353795838314
+      },
+      "status": "OK",
+      "training_epochs": 100,
+      "hit_cap": true
+    },
+    {
+      "case": "core",
+      "true_rank": 4,
+      "seed": 2028,
+      "view": "matched_anonymous",
+      "candidate": "learned",
+      "router": "true",
+      "method": "ridge",
+      "config_hash": "6fc9be9ccd1b37f90f515d13290c429362f28092615695be2cd26a6b19898318",
+      "candidate_hash": "9d0ce149053e8fda2b8d40fcbd9a0e9c93603138419d4a854c2746320f9189c5",
+      "mse": 0.20831226745800477,
+      "gated_mse": 0.20831226745800477,
+      "gate": true,
+      "gain_vs_global": -0.0011874801995197526,
+      "local_rate": 1.0,
+      "low_support": 0.0,
+      "ood": 0.0,
+      "support": [
+        768,
+        368,
+        400,
+        0,
+        0
+      ],
+      "purity": 1.0,
+      "ari": 1.0,
+      "confusion": [
+        [
+          387,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          381,
+          0,
+          0
+        ]
+      ],
+      "alignment": [
+        {
+          "route": 1,
+          "truth": 0,
+          "count": 387,
+          "ranks": [
+            3,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            1.0942110335025876,
+            1.6685748814336059,
+            26.523735601723043
+          ],
+          "projector_distance": 1.1837533228175414,
+          "captured_target": 0.6998410075461408
+        },
+        {
+          "route": 2,
+          "truth": 1,
+          "count": 381,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.06617566896139,
+            40.52207031198703,
+            87.40595334698253,
+            88.50883187594323
+          ],
+          "projector_distance": 2.3450003540796014,
+          "captured_target": 0.31262165562406713
+        }
+      ],
+      "ranks": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "upper": {
+        "latent_state_oracle": 0.022376353795838314,
+        "observable_bayes": 0.022376353795838314
+      },
+      "status": "OK",
+      "training_epochs": 100,
+      "hit_cap": true
+    },
+    {
+      "case": "core",
+      "true_rank": 4,
+      "seed": 2028,
+      "view": "matched_anonymous",
+      "candidate": "learned",
+      "router": "true",
+      "method": "contextual_ridge",
+      "config_hash": "6fc9be9ccd1b37f90f515d13290c429362f28092615695be2cd26a6b19898318",
+      "candidate_hash": "9d0ce149053e8fda2b8d40fcbd9a0e9c93603138419d4a854c2746320f9189c5",
+      "mse": 0.20823459845039163,
+      "gated_mse": 0.20823459845039163,
+      "gate": true,
+      "gain_vs_global": -0.0011098111919066178,
+      "local_rate": 1.0,
+      "low_support": 0.0,
+      "ood": 0.0,
+      "support": [
+        768,
+        368,
+        400,
+        0,
+        0
+      ],
+      "purity": 1.0,
+      "ari": 1.0,
+      "confusion": [
+        [
+          387,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          381,
+          0,
+          0
+        ]
+      ],
+      "alignment": [
+        {
+          "route": 1,
+          "truth": 0,
+          "count": 387,
+          "ranks": [
+            3,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            1.0942110335025876,
+            1.6685748814336059,
+            26.523735601723043
+          ],
+          "projector_distance": 1.1837533228175414,
+          "captured_target": 0.6998410075461408
+        },
+        {
+          "route": 2,
+          "truth": 1,
+          "count": 381,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.06617566896139,
+            40.52207031198703,
+            87.40595334698253,
+            88.50883187594323
+          ],
+          "projector_distance": 2.3450003540796014,
+          "captured_target": 0.31262165562406713
+        }
+      ],
+      "ranks": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "upper": {
+        "latent_state_oracle": 0.022376353795838314,
+        "observable_bayes": 0.022376353795838314
+      },
+      "status": "OK",
+      "training_epochs": 100,
+      "hit_cap": true
+    },
+    {
+      "case": "core",
+      "true_rank": 4,
+      "seed": 2028,
+      "view": "matched_anonymous",
+      "candidate": "learned",
+      "router": "learned",
+      "method": "random_orth",
+      "config_hash": "6fc9be9ccd1b37f90f515d13290c429362f28092615695be2cd26a6b19898318",
+      "candidate_hash": "9d0ce149053e8fda2b8d40fcbd9a0e9c93603138419d4a854c2746320f9189c5",
+      "mse": 0.24618284360555867,
+      "gated_mse": 0.24618284360555867,
+      "gate": true,
+      "gain_vs_global": -0.039058056347073655,
+      "local_rate": 0.9947916666666666,
+      "low_support": 0.0,
+      "ood": 0.005208333333333333,
+      "support": [
+        768,
+        179,
+        120,
+        144,
+        320
+      ],
+      "purity": 0.54296875,
+      "ari": 0.002670069897061423,
+      "confusion": [
+        [
+          62,
+          73,
+          75,
+          177
+        ],
+        [
+          85,
+          48,
+          64,
+          184
+        ]
+      ],
+      "alignment": [
+        {
+          "route": 0,
+          "truth": 0,
+          "count": 3,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.0740371812146285,
+            1.7140957870374047,
+            48.272049871305825,
+            71.46822917144239
+          ],
+          "projector_distance": 1.7071694520633298,
+          "captured_target": 0.6356965380500594
+        },
+        {
+          "route": 0,
+          "truth": 1,
+          "count": 1,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.45858321902474,
+            45.4880220378269,
+            89.4186533605514,
+            89.7072556776969
+          ],
+          "projector_distance": 2.3853388294199083,
+          "captured_target": 0.2887698139150428
+        },
+        {
+          "route": 1,
+          "truth": 0,
+          "count": 61,
+          "ranks": [
+            5,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            0.8595111568948351,
+            1.0713166863077255,
+            43.59898406624915,
+            73.58301722532326
+          ],
+          "projector_distance": 1.9474366048255916,
+          "captured_target": 0.6509363339232956
+        },
+        {
+          "route": 1,
+          "truth": 1,
+          "count": 85,
+          "ranks": [
+            5,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            16.64867446014035,
+            40.73564091655408,
+            58.31811964499245,
+            89.65943688376886
+          ],
+          "projector_distance": 2.337544867996646,
+          "captured_target": 0.44198549891294175
+        },
+        {
+          "route": 2,
+          "truth": 0,
+          "count": 72,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.5122924772489683,
+            2.447276921344867,
+            59.90638696301309,
+            80.01331344588888
+          ],
+          "projector_distance": 1.8552785659683908,
+          "captured_target": 0.5697426896514298
+        },
+        {
+          "route": 2,
+          "truth": 1,
+          "count": 48,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            30.290790249178208,
+            37.05070045373843,
+            88.86869004286403,
+            89.69914723655114
+          ],
+          "projector_distance": 2.2878037035424503,
+          "captured_target": 0.34574428607632646
+        },
+        {
+          "route": 3,
+          "truth": 0,
+          "count": 74,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.280922557357732,
+            2.7618165044367697,
+            45.82170541677322,
+            80.07100575196029
+          ],
+          "projector_distance": 1.7247780663048264,
+          "captured_target": 0.6281425857000504
+        },
+        {
+          "route": 3,
+          "truth": 1,
+          "count": 63,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.35568410067812,
+            44.79580520762049,
+            89.10913232995847,
+            89.82980020452112
+          ],
+          "projector_distance": 2.37950501811266,
+          "captured_target": 0.292244491547911
+        },
+        {
+          "route": 4,
+          "truth": 0,
+          "count": 177,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            0.9657171276288211,
+            2.119803383221711,
+            37.5655052381516,
+            75.78434696616148
+          ],
+          "projector_distance": 1.6205195033930109,
+          "captured_target": 0.6717395803641698
+        },
+        {
+          "route": 4,
+          "truth": 1,
+          "count": 184,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            41.862765875107144,
+            53.83133608028316,
+            89.24721306005917,
+            89.53325157688495
+          ],
+          "projector_distance": 2.488703100295252,
+          "captured_target": 0.2257946227964112
+        }
+      ],
+      "ranks": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "upper": {
+        "latent_state_oracle": 0.022376353795838314,
+        "observable_bayes": 0.022376353795838314
+      },
+      "status": "OK",
+      "training_epochs": 100,
+      "hit_cap": true
+    },
+    {
+      "case": "core",
+      "true_rank": 4,
+      "seed": 2028,
+      "view": "matched_anonymous",
+      "candidate": "learned",
+      "router": "learned",
+      "method": "residual_pca",
+      "config_hash": "6fc9be9ccd1b37f90f515d13290c429362f28092615695be2cd26a6b19898318",
+      "candidate_hash": "9d0ce149053e8fda2b8d40fcbd9a0e9c93603138419d4a854c2746320f9189c5",
+      "mse": 0.22691305302971665,
+      "gated_mse": 0.22691305302971665,
+      "gate": true,
+      "gain_vs_global": -0.019788265771231633,
+      "local_rate": 0.9947916666666666,
+      "low_support": 0.0,
+      "ood": 0.005208333333333333,
+      "support": [
+        768,
+        179,
+        120,
+        144,
+        320
+      ],
+      "purity": 0.54296875,
+      "ari": 0.002670069897061423,
+      "confusion": [
+        [
+          62,
+          73,
+          75,
+          177
+        ],
+        [
+          85,
+          48,
+          64,
+          184
+        ]
+      ],
+      "alignment": [
+        {
+          "route": 0,
+          "truth": 0,
+          "count": 3,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.0740371812146285,
+            1.7140957870374047,
+            48.272049871305825,
+            71.46822917144239
+          ],
+          "projector_distance": 1.7071694520633298,
+          "captured_target": 0.6356965380500594
+        },
+        {
+          "route": 0,
+          "truth": 1,
+          "count": 1,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.45858321902474,
+            45.4880220378269,
+            89.4186533605514,
+            89.7072556776969
+          ],
+          "projector_distance": 2.3853388294199083,
+          "captured_target": 0.2887698139150428
+        },
+        {
+          "route": 1,
+          "truth": 0,
+          "count": 61,
+          "ranks": [
+            5,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            0.8595111568948351,
+            1.0713166863077255,
+            43.59898406624915,
+            73.58301722532326
+          ],
+          "projector_distance": 1.9474366048255916,
+          "captured_target": 0.6509363339232956
+        },
+        {
+          "route": 1,
+          "truth": 1,
+          "count": 85,
+          "ranks": [
+            5,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            16.64867446014035,
+            40.73564091655408,
+            58.31811964499245,
+            89.65943688376886
+          ],
+          "projector_distance": 2.337544867996646,
+          "captured_target": 0.44198549891294175
+        },
+        {
+          "route": 2,
+          "truth": 0,
+          "count": 72,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.5122924772489683,
+            2.447276921344867,
+            59.90638696301309,
+            80.01331344588888
+          ],
+          "projector_distance": 1.8552785659683908,
+          "captured_target": 0.5697426896514298
+        },
+        {
+          "route": 2,
+          "truth": 1,
+          "count": 48,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            30.290790249178208,
+            37.05070045373843,
+            88.86869004286403,
+            89.69914723655114
+          ],
+          "projector_distance": 2.2878037035424503,
+          "captured_target": 0.34574428607632646
+        },
+        {
+          "route": 3,
+          "truth": 0,
+          "count": 74,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.280922557357732,
+            2.7618165044367697,
+            45.82170541677322,
+            80.07100575196029
+          ],
+          "projector_distance": 1.7247780663048264,
+          "captured_target": 0.6281425857000504
+        },
+        {
+          "route": 3,
+          "truth": 1,
+          "count": 63,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.35568410067812,
+            44.79580520762049,
+            89.10913232995847,
+            89.82980020452112
+          ],
+          "projector_distance": 2.37950501811266,
+          "captured_target": 0.292244491547911
+        },
+        {
+          "route": 4,
+          "truth": 0,
+          "count": 177,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            0.9657171276288211,
+            2.119803383221711,
+            37.5655052381516,
+            75.78434696616148
+          ],
+          "projector_distance": 1.6205195033930109,
+          "captured_target": 0.6717395803641698
+        },
+        {
+          "route": 4,
+          "truth": 1,
+          "count": 184,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            41.862765875107144,
+            53.83133608028316,
+            89.24721306005917,
+            89.53325157688495
+          ],
+          "projector_distance": 2.488703100295252,
+          "captured_target": 0.2257946227964112
+        }
+      ],
+      "ranks": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "upper": {
+        "latent_state_oracle": 0.022376353795838314,
+        "observable_bayes": 0.022376353795838314
+      },
+      "status": "OK",
+      "training_epochs": 100,
+      "hit_cap": true
+    },
+    {
+      "case": "core",
+      "true_rank": 4,
+      "seed": 2028,
+      "view": "matched_anonymous",
+      "candidate": "learned",
+      "router": "learned",
+      "method": "single_local",
+      "config_hash": "6fc9be9ccd1b37f90f515d13290c429362f28092615695be2cd26a6b19898318",
+      "candidate_hash": "9d0ce149053e8fda2b8d40fcbd9a0e9c93603138419d4a854c2746320f9189c5",
+      "mse": 0.21735436879637246,
+      "gated_mse": 0.21735436879637246,
+      "gate": true,
+      "gain_vs_global": -0.010229581537887444,
+      "local_rate": 0.9947916666666666,
+      "low_support": 0.0,
+      "ood": 0.005208333333333333,
+      "support": [
+        768,
+        179,
+        120,
+        144,
+        320
+      ],
+      "purity": 0.54296875,
+      "ari": 0.002670069897061423,
+      "confusion": [
+        [
+          62,
+          73,
+          75,
+          177
+        ],
+        [
+          85,
+          48,
+          64,
+          184
+        ]
+      ],
+      "alignment": [
+        {
+          "route": 0,
+          "truth": 0,
+          "count": 3,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.0740371812146285,
+            1.7140957870374047,
+            48.272049871305825,
+            71.46822917144239
+          ],
+          "projector_distance": 1.7071694520633298,
+          "captured_target": 0.6356965380500594
+        },
+        {
+          "route": 0,
+          "truth": 1,
+          "count": 1,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.45858321902474,
+            45.4880220378269,
+            89.4186533605514,
+            89.7072556776969
+          ],
+          "projector_distance": 2.3853388294199083,
+          "captured_target": 0.2887698139150428
+        },
+        {
+          "route": 1,
+          "truth": 0,
+          "count": 61,
+          "ranks": [
+            5,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            0.8595111568948351,
+            1.0713166863077255,
+            43.59898406624915,
+            73.58301722532326
+          ],
+          "projector_distance": 1.9474366048255916,
+          "captured_target": 0.6509363339232956
+        },
+        {
+          "route": 1,
+          "truth": 1,
+          "count": 85,
+          "ranks": [
+            5,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            16.64867446014035,
+            40.73564091655408,
+            58.31811964499245,
+            89.65943688376886
+          ],
+          "projector_distance": 2.337544867996646,
+          "captured_target": 0.44198549891294175
+        },
+        {
+          "route": 2,
+          "truth": 0,
+          "count": 72,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.5122924772489683,
+            2.447276921344867,
+            59.90638696301309,
+            80.01331344588888
+          ],
+          "projector_distance": 1.8552785659683908,
+          "captured_target": 0.5697426896514298
+        },
+        {
+          "route": 2,
+          "truth": 1,
+          "count": 48,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            30.290790249178208,
+            37.05070045373843,
+            88.86869004286403,
+            89.69914723655114
+          ],
+          "projector_distance": 2.2878037035424503,
+          "captured_target": 0.34574428607632646
+        },
+        {
+          "route": 3,
+          "truth": 0,
+          "count": 74,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.280922557357732,
+            2.7618165044367697,
+            45.82170541677322,
+            80.07100575196029
+          ],
+          "projector_distance": 1.7247780663048264,
+          "captured_target": 0.6281425857000504
+        },
+        {
+          "route": 3,
+          "truth": 1,
+          "count": 63,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.35568410067812,
+            44.79580520762049,
+            89.10913232995847,
+            89.82980020452112
+          ],
+          "projector_distance": 2.37950501811266,
+          "captured_target": 0.292244491547911
+        },
+        {
+          "route": 4,
+          "truth": 0,
+          "count": 177,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            0.9657171276288211,
+            2.119803383221711,
+            37.5655052381516,
+            75.78434696616148
+          ],
+          "projector_distance": 1.6205195033930109,
+          "captured_target": 0.6717395803641698
+        },
+        {
+          "route": 4,
+          "truth": 1,
+          "count": 184,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            41.862765875107144,
+            53.83133608028316,
+            89.24721306005917,
+            89.53325157688495
+          ],
+          "projector_distance": 2.488703100295252,
+          "captured_target": 0.2257946227964112
+        }
+      ],
+      "ranks": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "upper": {
+        "latent_state_oracle": 0.022376353795838314,
+        "observable_bayes": 0.022376353795838314
+      },
+      "status": "OK",
+      "training_epochs": 100,
+      "hit_cap": true
+    },
+    {
+      "case": "core",
+      "true_rank": 4,
+      "seed": 2028,
+      "view": "matched_anonymous",
+      "candidate": "learned",
+      "router": "learned",
+      "method": "single_long",
+      "config_hash": "6fc9be9ccd1b37f90f515d13290c429362f28092615695be2cd26a6b19898318",
+      "candidate_hash": "9d0ce149053e8fda2b8d40fcbd9a0e9c93603138419d4a854c2746320f9189c5",
+      "mse": 0.21043424260859436,
+      "gated_mse": 0.21043424260859436,
+      "gate": true,
+      "gain_vs_global": -0.003309455350109347,
+      "local_rate": 0.9947916666666666,
+      "low_support": 0.0,
+      "ood": 0.005208333333333333,
+      "support": [
+        768,
+        179,
+        120,
+        144,
+        320
+      ],
+      "purity": 0.54296875,
+      "ari": 0.002670069897061423,
+      "confusion": [
+        [
+          62,
+          73,
+          75,
+          177
+        ],
+        [
+          85,
+          48,
+          64,
+          184
+        ]
+      ],
+      "alignment": [
+        {
+          "route": 0,
+          "truth": 0,
+          "count": 3,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.0740371812146285,
+            1.7140957870374047,
+            48.272049871305825,
+            71.46822917144239
+          ],
+          "projector_distance": 1.7071694520633298,
+          "captured_target": 0.6356965380500594
+        },
+        {
+          "route": 0,
+          "truth": 1,
+          "count": 1,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.45858321902474,
+            45.4880220378269,
+            89.4186533605514,
+            89.7072556776969
+          ],
+          "projector_distance": 2.3853388294199083,
+          "captured_target": 0.2887698139150428
+        },
+        {
+          "route": 1,
+          "truth": 0,
+          "count": 61,
+          "ranks": [
+            5,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            0.8595111568948351,
+            1.0713166863077255,
+            43.59898406624915,
+            73.58301722532326
+          ],
+          "projector_distance": 1.9474366048255916,
+          "captured_target": 0.6509363339232956
+        },
+        {
+          "route": 1,
+          "truth": 1,
+          "count": 85,
+          "ranks": [
+            5,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            16.64867446014035,
+            40.73564091655408,
+            58.31811964499245,
+            89.65943688376886
+          ],
+          "projector_distance": 2.337544867996646,
+          "captured_target": 0.44198549891294175
+        },
+        {
+          "route": 2,
+          "truth": 0,
+          "count": 72,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.5122924772489683,
+            2.447276921344867,
+            59.90638696301309,
+            80.01331344588888
+          ],
+          "projector_distance": 1.8552785659683908,
+          "captured_target": 0.5697426896514298
+        },
+        {
+          "route": 2,
+          "truth": 1,
+          "count": 48,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            30.290790249178208,
+            37.05070045373843,
+            88.86869004286403,
+            89.69914723655114
+          ],
+          "projector_distance": 2.2878037035424503,
+          "captured_target": 0.34574428607632646
+        },
+        {
+          "route": 3,
+          "truth": 0,
+          "count": 74,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.280922557357732,
+            2.7618165044367697,
+            45.82170541677322,
+            80.07100575196029
+          ],
+          "projector_distance": 1.7247780663048264,
+          "captured_target": 0.6281425857000504
+        },
+        {
+          "route": 3,
+          "truth": 1,
+          "count": 63,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.35568410067812,
+            44.79580520762049,
+            89.10913232995847,
+            89.82980020452112
+          ],
+          "projector_distance": 2.37950501811266,
+          "captured_target": 0.292244491547911
+        },
+        {
+          "route": 4,
+          "truth": 0,
+          "count": 177,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            0.9657171276288211,
+            2.119803383221711,
+            37.5655052381516,
+            75.78434696616148
+          ],
+          "projector_distance": 1.6205195033930109,
+          "captured_target": 0.6717395803641698
+        },
+        {
+          "route": 4,
+          "truth": 1,
+          "count": 184,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            41.862765875107144,
+            53.83133608028316,
+            89.24721306005917,
+            89.53325157688495
+          ],
+          "projector_distance": 2.488703100295252,
+          "captured_target": 0.2257946227964112
+        }
+      ],
+      "ranks": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "upper": {
+        "latent_state_oracle": 0.022376353795838314,
+        "observable_bayes": 0.022376353795838314
+      },
+      "status": "OK",
+      "training_epochs": 100,
+      "hit_cap": true
+    },
+    {
+      "case": "core",
+      "true_rank": 4,
+      "seed": 2028,
+      "view": "matched_anonymous",
+      "candidate": "learned",
+      "router": "learned",
+      "method": "single_cross",
+      "config_hash": "6fc9be9ccd1b37f90f515d13290c429362f28092615695be2cd26a6b19898318",
+      "candidate_hash": "9d0ce149053e8fda2b8d40fcbd9a0e9c93603138419d4a854c2746320f9189c5",
+      "mse": 0.20977371943218068,
+      "gated_mse": 0.20977371943218068,
+      "gate": true,
+      "gain_vs_global": -0.0026489321736956617,
+      "local_rate": 0.9947916666666666,
+      "low_support": 0.0,
+      "ood": 0.005208333333333333,
+      "support": [
+        768,
+        179,
+        120,
+        144,
+        320
+      ],
+      "purity": 0.54296875,
+      "ari": 0.002670069897061423,
+      "confusion": [
+        [
+          62,
+          73,
+          75,
+          177
+        ],
+        [
+          85,
+          48,
+          64,
+          184
+        ]
+      ],
+      "alignment": [
+        {
+          "route": 0,
+          "truth": 0,
+          "count": 3,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.0740371812146285,
+            1.7140957870374047,
+            48.272049871305825,
+            71.46822917144239
+          ],
+          "projector_distance": 1.7071694520633298,
+          "captured_target": 0.6356965380500594
+        },
+        {
+          "route": 0,
+          "truth": 1,
+          "count": 1,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.45858321902474,
+            45.4880220378269,
+            89.4186533605514,
+            89.7072556776969
+          ],
+          "projector_distance": 2.3853388294199083,
+          "captured_target": 0.2887698139150428
+        },
+        {
+          "route": 1,
+          "truth": 0,
+          "count": 61,
+          "ranks": [
+            5,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            0.8595111568948351,
+            1.0713166863077255,
+            43.59898406624915,
+            73.58301722532326
+          ],
+          "projector_distance": 1.9474366048255916,
+          "captured_target": 0.6509363339232956
+        },
+        {
+          "route": 1,
+          "truth": 1,
+          "count": 85,
+          "ranks": [
+            5,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            16.64867446014035,
+            40.73564091655408,
+            58.31811964499245,
+            89.65943688376886
+          ],
+          "projector_distance": 2.337544867996646,
+          "captured_target": 0.44198549891294175
+        },
+        {
+          "route": 2,
+          "truth": 0,
+          "count": 72,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.5122924772489683,
+            2.447276921344867,
+            59.90638696301309,
+            80.01331344588888
+          ],
+          "projector_distance": 1.8552785659683908,
+          "captured_target": 0.5697426896514298
+        },
+        {
+          "route": 2,
+          "truth": 1,
+          "count": 48,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            30.290790249178208,
+            37.05070045373843,
+            88.86869004286403,
+            89.69914723655114
+          ],
+          "projector_distance": 2.2878037035424503,
+          "captured_target": 0.34574428607632646
+        },
+        {
+          "route": 3,
+          "truth": 0,
+          "count": 74,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.280922557357732,
+            2.7618165044367697,
+            45.82170541677322,
+            80.07100575196029
+          ],
+          "projector_distance": 1.7247780663048264,
+          "captured_target": 0.6281425857000504
+        },
+        {
+          "route": 3,
+          "truth": 1,
+          "count": 63,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.35568410067812,
+            44.79580520762049,
+            89.10913232995847,
+            89.82980020452112
+          ],
+          "projector_distance": 2.37950501811266,
+          "captured_target": 0.292244491547911
+        },
+        {
+          "route": 4,
+          "truth": 0,
+          "count": 177,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            0.9657171276288211,
+            2.119803383221711,
+            37.5655052381516,
+            75.78434696616148
+          ],
+          "projector_distance": 1.6205195033930109,
+          "captured_target": 0.6717395803641698
+        },
+        {
+          "route": 4,
+          "truth": 1,
+          "count": 184,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            41.862765875107144,
+            53.83133608028316,
+            89.24721306005917,
+            89.53325157688495
+          ],
+          "projector_distance": 2.488703100295252,
+          "captured_target": 0.2257946227964112
+        }
+      ],
+      "ranks": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "upper": {
+        "latent_state_oracle": 0.022376353795838314,
+        "observable_bayes": 0.022376353795838314
+      },
+      "status": "OK",
+      "training_epochs": 100,
+      "hit_cap": true
+    },
+    {
+      "case": "core",
+      "true_rank": 4,
+      "seed": 2028,
+      "view": "matched_anonymous",
+      "candidate": "learned",
+      "router": "learned",
+      "method": "dynamic_orth",
+      "config_hash": "6fc9be9ccd1b37f90f515d13290c429362f28092615695be2cd26a6b19898318",
+      "candidate_hash": "9d0ce149053e8fda2b8d40fcbd9a0e9c93603138419d4a854c2746320f9189c5",
+      "mse": 0.20668318593139945,
+      "gated_mse": 0.20668318593139945,
+      "gate": true,
+      "gain_vs_global": 0.00044160132708556676,
+      "local_rate": 0.9947916666666666,
+      "low_support": 0.0,
+      "ood": 0.005208333333333333,
+      "support": [
+        768,
+        179,
+        120,
+        144,
+        320
+      ],
+      "purity": 0.54296875,
+      "ari": 0.002670069897061423,
+      "confusion": [
+        [
+          62,
+          73,
+          75,
+          177
+        ],
+        [
+          85,
+          48,
+          64,
+          184
+        ]
+      ],
+      "alignment": [
+        {
+          "route": 0,
+          "truth": 0,
+          "count": 3,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.0740371812146285,
+            1.7140957870374047,
+            48.272049871305825,
+            71.46822917144239
+          ],
+          "projector_distance": 1.7071694520633298,
+          "captured_target": 0.6356965380500594
+        },
+        {
+          "route": 0,
+          "truth": 1,
+          "count": 1,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.45858321902474,
+            45.4880220378269,
+            89.4186533605514,
+            89.7072556776969
+          ],
+          "projector_distance": 2.3853388294199083,
+          "captured_target": 0.2887698139150428
+        },
+        {
+          "route": 1,
+          "truth": 0,
+          "count": 61,
+          "ranks": [
+            5,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            0.8595111568948351,
+            1.0713166863077255,
+            43.59898406624915,
+            73.58301722532326
+          ],
+          "projector_distance": 1.9474366048255916,
+          "captured_target": 0.6509363339232956
+        },
+        {
+          "route": 1,
+          "truth": 1,
+          "count": 85,
+          "ranks": [
+            5,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            16.64867446014035,
+            40.73564091655408,
+            58.31811964499245,
+            89.65943688376886
+          ],
+          "projector_distance": 2.337544867996646,
+          "captured_target": 0.44198549891294175
+        },
+        {
+          "route": 2,
+          "truth": 0,
+          "count": 72,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.5122924772489683,
+            2.447276921344867,
+            59.90638696301309,
+            80.01331344588888
+          ],
+          "projector_distance": 1.8552785659683908,
+          "captured_target": 0.5697426896514298
+        },
+        {
+          "route": 2,
+          "truth": 1,
+          "count": 48,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            30.290790249178208,
+            37.05070045373843,
+            88.86869004286403,
+            89.69914723655114
+          ],
+          "projector_distance": 2.2878037035424503,
+          "captured_target": 0.34574428607632646
+        },
+        {
+          "route": 3,
+          "truth": 0,
+          "count": 74,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.280922557357732,
+            2.7618165044367697,
+            45.82170541677322,
+            80.07100575196029
+          ],
+          "projector_distance": 1.7247780663048264,
+          "captured_target": 0.6281425857000504
+        },
+        {
+          "route": 3,
+          "truth": 1,
+          "count": 63,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.35568410067812,
+            44.79580520762049,
+            89.10913232995847,
+            89.82980020452112
+          ],
+          "projector_distance": 2.37950501811266,
+          "captured_target": 0.292244491547911
+        },
+        {
+          "route": 4,
+          "truth": 0,
+          "count": 177,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            0.9657171276288211,
+            2.119803383221711,
+            37.5655052381516,
+            75.78434696616148
+          ],
+          "projector_distance": 1.6205195033930109,
+          "captured_target": 0.6717395803641698
+        },
+        {
+          "route": 4,
+          "truth": 1,
+          "count": 184,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            41.862765875107144,
+            53.83133608028316,
+            89.24721306005917,
+            89.53325157688495
+          ],
+          "projector_distance": 2.488703100295252,
+          "captured_target": 0.2257946227964112
+        }
+      ],
+      "ranks": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "upper": {
+        "latent_state_oracle": 0.022376353795838314,
+        "observable_bayes": 0.022376353795838314
+      },
+      "status": "OK",
+      "training_epochs": 100,
+      "hit_cap": true
+    },
+    {
+      "case": "core",
+      "true_rank": 4,
+      "seed": 2028,
+      "view": "matched_anonymous",
+      "candidate": "learned",
+      "router": "learned",
+      "method": "shuffled_context",
+      "config_hash": "6fc9be9ccd1b37f90f515d13290c429362f28092615695be2cd26a6b19898318",
+      "candidate_hash": "9d0ce149053e8fda2b8d40fcbd9a0e9c93603138419d4a854c2746320f9189c5",
+      "mse": 0.2080121990785427,
+      "gated_mse": 0.2080121990785427,
+      "gate": true,
+      "gain_vs_global": -0.000887411820057693,
+      "local_rate": 0.9947916666666666,
+      "low_support": 0.0,
+      "ood": 0.005208333333333333,
+      "support": [
+        768,
+        179,
+        120,
+        144,
+        320
+      ],
+      "purity": 0.54296875,
+      "ari": 0.002670069897061423,
+      "confusion": [
+        [
+          62,
+          73,
+          75,
+          177
+        ],
+        [
+          85,
+          48,
+          64,
+          184
+        ]
+      ],
+      "alignment": [
+        {
+          "route": 0,
+          "truth": 0,
+          "count": 3,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.0740371812146285,
+            1.7140957870374047,
+            48.272049871305825,
+            71.46822917144239
+          ],
+          "projector_distance": 1.7071694520633298,
+          "captured_target": 0.6356965380500594
+        },
+        {
+          "route": 0,
+          "truth": 1,
+          "count": 1,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.45858321902474,
+            45.4880220378269,
+            89.4186533605514,
+            89.7072556776969
+          ],
+          "projector_distance": 2.3853388294199083,
+          "captured_target": 0.2887698139150428
+        },
+        {
+          "route": 1,
+          "truth": 0,
+          "count": 61,
+          "ranks": [
+            5,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            0.8595111568948351,
+            1.0713166863077255,
+            43.59898406624915,
+            73.58301722532326
+          ],
+          "projector_distance": 1.9474366048255916,
+          "captured_target": 0.6509363339232956
+        },
+        {
+          "route": 1,
+          "truth": 1,
+          "count": 85,
+          "ranks": [
+            5,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            16.64867446014035,
+            40.73564091655408,
+            58.31811964499245,
+            89.65943688376886
+          ],
+          "projector_distance": 2.337544867996646,
+          "captured_target": 0.44198549891294175
+        },
+        {
+          "route": 2,
+          "truth": 0,
+          "count": 72,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.5122924772489683,
+            2.447276921344867,
+            59.90638696301309,
+            80.01331344588888
+          ],
+          "projector_distance": 1.8552785659683908,
+          "captured_target": 0.5697426896514298
+        },
+        {
+          "route": 2,
+          "truth": 1,
+          "count": 48,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            30.290790249178208,
+            37.05070045373843,
+            88.86869004286403,
+            89.69914723655114
+          ],
+          "projector_distance": 2.2878037035424503,
+          "captured_target": 0.34574428607632646
+        },
+        {
+          "route": 3,
+          "truth": 0,
+          "count": 74,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.280922557357732,
+            2.7618165044367697,
+            45.82170541677322,
+            80.07100575196029
+          ],
+          "projector_distance": 1.7247780663048264,
+          "captured_target": 0.6281425857000504
+        },
+        {
+          "route": 3,
+          "truth": 1,
+          "count": 63,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.35568410067812,
+            44.79580520762049,
+            89.10913232995847,
+            89.82980020452112
+          ],
+          "projector_distance": 2.37950501811266,
+          "captured_target": 0.292244491547911
+        },
+        {
+          "route": 4,
+          "truth": 0,
+          "count": 177,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            0.9657171276288211,
+            2.119803383221711,
+            37.5655052381516,
+            75.78434696616148
+          ],
+          "projector_distance": 1.6205195033930109,
+          "captured_target": 0.6717395803641698
+        },
+        {
+          "route": 4,
+          "truth": 1,
+          "count": 184,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            41.862765875107144,
+            53.83133608028316,
+            89.24721306005917,
+            89.53325157688495
+          ],
+          "projector_distance": 2.488703100295252,
+          "captured_target": 0.2257946227964112
+        }
+      ],
+      "ranks": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "upper": {
+        "latent_state_oracle": 0.022376353795838314,
+        "observable_bayes": 0.022376353795838314
+      },
+      "status": "OK",
+      "training_epochs": 100,
+      "hit_cap": true
+    },
+    {
+      "case": "core",
+      "true_rank": 4,
+      "seed": 2028,
+      "view": "matched_anonymous",
+      "candidate": "learned",
+      "router": "learned",
+      "method": "expert_assignment_swap",
+      "config_hash": "6fc9be9ccd1b37f90f515d13290c429362f28092615695be2cd26a6b19898318",
+      "candidate_hash": "9d0ce149053e8fda2b8d40fcbd9a0e9c93603138419d4a854c2746320f9189c5",
+      "mse": 0.21768566926700014,
+      "gated_mse": 0.21768566926700014,
+      "gate": true,
+      "gain_vs_global": -0.010560882008515127,
+      "local_rate": 0.9947916666666666,
+      "low_support": 0.0,
+      "ood": 0.005208333333333333,
+      "support": [
+        768,
+        179,
+        120,
+        144,
+        320
+      ],
+      "purity": 0.54296875,
+      "ari": 0.002670069897061423,
+      "confusion": [
+        [
+          62,
+          73,
+          75,
+          177
+        ],
+        [
+          85,
+          48,
+          64,
+          184
+        ]
+      ],
+      "alignment": [
+        {
+          "route": 0,
+          "truth": 0,
+          "count": 3,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.0740371812146285,
+            1.7140957870374047,
+            48.272049871305825,
+            71.46822917144239
+          ],
+          "projector_distance": 1.7071694520633298,
+          "captured_target": 0.6356965380500594
+        },
+        {
+          "route": 0,
+          "truth": 1,
+          "count": 1,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.45858321902474,
+            45.4880220378269,
+            89.4186533605514,
+            89.7072556776969
+          ],
+          "projector_distance": 2.3853388294199083,
+          "captured_target": 0.2887698139150428
+        },
+        {
+          "route": 1,
+          "truth": 0,
+          "count": 61,
+          "ranks": [
+            5,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            0.8595111568948351,
+            1.0713166863077255,
+            43.59898406624915,
+            73.58301722532326
+          ],
+          "projector_distance": 1.9474366048255916,
+          "captured_target": 0.6509363339232956
+        },
+        {
+          "route": 1,
+          "truth": 1,
+          "count": 85,
+          "ranks": [
+            5,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            16.64867446014035,
+            40.73564091655408,
+            58.31811964499245,
+            89.65943688376886
+          ],
+          "projector_distance": 2.337544867996646,
+          "captured_target": 0.44198549891294175
+        },
+        {
+          "route": 2,
+          "truth": 0,
+          "count": 72,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.5122924772489683,
+            2.447276921344867,
+            59.90638696301309,
+            80.01331344588888
+          ],
+          "projector_distance": 1.8552785659683908,
+          "captured_target": 0.5697426896514298
+        },
+        {
+          "route": 2,
+          "truth": 1,
+          "count": 48,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            30.290790249178208,
+            37.05070045373843,
+            88.86869004286403,
+            89.69914723655114
+          ],
+          "projector_distance": 2.2878037035424503,
+          "captured_target": 0.34574428607632646
+        },
+        {
+          "route": 3,
+          "truth": 0,
+          "count": 74,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.280922557357732,
+            2.7618165044367697,
+            45.82170541677322,
+            80.07100575196029
+          ],
+          "projector_distance": 1.7247780663048264,
+          "captured_target": 0.6281425857000504
+        },
+        {
+          "route": 3,
+          "truth": 1,
+          "count": 63,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.35568410067812,
+            44.79580520762049,
+            89.10913232995847,
+            89.82980020452112
+          ],
+          "projector_distance": 2.37950501811266,
+          "captured_target": 0.292244491547911
+        },
+        {
+          "route": 4,
+          "truth": 0,
+          "count": 177,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            0.9657171276288211,
+            2.119803383221711,
+            37.5655052381516,
+            75.78434696616148
+          ],
+          "projector_distance": 1.6205195033930109,
+          "captured_target": 0.6717395803641698
+        },
+        {
+          "route": 4,
+          "truth": 1,
+          "count": 184,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            41.862765875107144,
+            53.83133608028316,
+            89.24721306005917,
+            89.53325157688495
+          ],
+          "projector_distance": 2.488703100295252,
+          "captured_target": 0.2257946227964112
+        }
+      ],
+      "ranks": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "upper": {
+        "latent_state_oracle": 0.022376353795838314,
+        "observable_bayes": 0.022376353795838314
+      },
+      "status": "OK",
+      "training_epochs": 100,
+      "hit_cap": true
+    },
+    {
+      "case": "core",
+      "true_rank": 4,
+      "seed": 2028,
+      "view": "matched_anonymous",
+      "candidate": "learned",
+      "router": "learned",
+      "method": "global_orth",
+      "config_hash": "6fc9be9ccd1b37f90f515d13290c429362f28092615695be2cd26a6b19898318",
+      "candidate_hash": "9d0ce149053e8fda2b8d40fcbd9a0e9c93603138419d4a854c2746320f9189c5",
+      "mse": 0.20712478725848502,
+      "gated_mse": 0.20712478725848502,
+      "gate": true,
+      "gain_vs_global": 0.0,
+      "local_rate": 0.9947916666666666,
+      "low_support": 0.0,
+      "ood": 0.005208333333333333,
+      "support": [
+        768,
+        179,
+        120,
+        144,
+        320
+      ],
+      "purity": 0.54296875,
+      "ari": 0.002670069897061423,
+      "confusion": [
+        [
+          62,
+          73,
+          75,
+          177
+        ],
+        [
+          85,
+          48,
+          64,
+          184
+        ]
+      ],
+      "alignment": [
+        {
+          "route": 0,
+          "truth": 0,
+          "count": 3,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.0740371812146285,
+            1.7140957870374047,
+            48.272049871305825,
+            71.46822917144239
+          ],
+          "projector_distance": 1.7071694520633298,
+          "captured_target": 0.6356965380500594
+        },
+        {
+          "route": 0,
+          "truth": 1,
+          "count": 1,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.45858321902474,
+            45.4880220378269,
+            89.4186533605514,
+            89.7072556776969
+          ],
+          "projector_distance": 2.3853388294199083,
+          "captured_target": 0.2887698139150428
+        },
+        {
+          "route": 1,
+          "truth": 0,
+          "count": 61,
+          "ranks": [
+            5,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            0.8595111568948351,
+            1.0713166863077255,
+            43.59898406624915,
+            73.58301722532326
+          ],
+          "projector_distance": 1.9474366048255916,
+          "captured_target": 0.6509363339232956
+        },
+        {
+          "route": 1,
+          "truth": 1,
+          "count": 85,
+          "ranks": [
+            5,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            16.64867446014035,
+            40.73564091655408,
+            58.31811964499245,
+            89.65943688376886
+          ],
+          "projector_distance": 2.337544867996646,
+          "captured_target": 0.44198549891294175
+        },
+        {
+          "route": 2,
+          "truth": 0,
+          "count": 72,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.5122924772489683,
+            2.447276921344867,
+            59.90638696301309,
+            80.01331344588888
+          ],
+          "projector_distance": 1.8552785659683908,
+          "captured_target": 0.5697426896514298
+        },
+        {
+          "route": 2,
+          "truth": 1,
+          "count": 48,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            30.290790249178208,
+            37.05070045373843,
+            88.86869004286403,
+            89.69914723655114
+          ],
+          "projector_distance": 2.2878037035424503,
+          "captured_target": 0.34574428607632646
+        },
+        {
+          "route": 3,
+          "truth": 0,
+          "count": 74,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.280922557357732,
+            2.7618165044367697,
+            45.82170541677322,
+            80.07100575196029
+          ],
+          "projector_distance": 1.7247780663048264,
+          "captured_target": 0.6281425857000504
+        },
+        {
+          "route": 3,
+          "truth": 1,
+          "count": 63,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.35568410067812,
+            44.79580520762049,
+            89.10913232995847,
+            89.82980020452112
+          ],
+          "projector_distance": 2.37950501811266,
+          "captured_target": 0.292244491547911
+        },
+        {
+          "route": 4,
+          "truth": 0,
+          "count": 177,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            0.9657171276288211,
+            2.119803383221711,
+            37.5655052381516,
+            75.78434696616148
+          ],
+          "projector_distance": 1.6205195033930109,
+          "captured_target": 0.6717395803641698
+        },
+        {
+          "route": 4,
+          "truth": 1,
+          "count": 184,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            41.862765875107144,
+            53.83133608028316,
+            89.24721306005917,
+            89.53325157688495
+          ],
+          "projector_distance": 2.488703100295252,
+          "captured_target": 0.2257946227964112
+        }
+      ],
+      "ranks": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "upper": {
+        "latent_state_oracle": 0.022376353795838314,
+        "observable_bayes": 0.022376353795838314
+      },
+      "status": "OK",
+      "training_epochs": 100,
+      "hit_cap": true
+    },
+    {
+      "case": "core",
+      "true_rank": 4,
+      "seed": 2028,
+      "view": "matched_anonymous",
+      "candidate": "learned",
+      "router": "learned",
+      "method": "frozen_base",
+      "config_hash": "6fc9be9ccd1b37f90f515d13290c429362f28092615695be2cd26a6b19898318",
+      "candidate_hash": "9d0ce149053e8fda2b8d40fcbd9a0e9c93603138419d4a854c2746320f9189c5",
+      "mse": 0.2650005141603027,
+      "gated_mse": 0.2650005141603027,
+      "gate": false,
+      "gain_vs_global": -0.057875726901817665,
+      "local_rate": 0.9947916666666666,
+      "low_support": 0.0,
+      "ood": 0.005208333333333333,
+      "support": [
+        768,
+        179,
+        120,
+        144,
+        320
+      ],
+      "purity": 0.54296875,
+      "ari": 0.002670069897061423,
+      "confusion": [
+        [
+          62,
+          73,
+          75,
+          177
+        ],
+        [
+          85,
+          48,
+          64,
+          184
+        ]
+      ],
+      "alignment": [
+        {
+          "route": 0,
+          "truth": 0,
+          "count": 3,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.0740371812146285,
+            1.7140957870374047,
+            48.272049871305825,
+            71.46822917144239
+          ],
+          "projector_distance": 1.7071694520633298,
+          "captured_target": 0.6356965380500594
+        },
+        {
+          "route": 0,
+          "truth": 1,
+          "count": 1,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.45858321902474,
+            45.4880220378269,
+            89.4186533605514,
+            89.7072556776969
+          ],
+          "projector_distance": 2.3853388294199083,
+          "captured_target": 0.2887698139150428
+        },
+        {
+          "route": 1,
+          "truth": 0,
+          "count": 61,
+          "ranks": [
+            5,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            0.8595111568948351,
+            1.0713166863077255,
+            43.59898406624915,
+            73.58301722532326
+          ],
+          "projector_distance": 1.9474366048255916,
+          "captured_target": 0.6509363339232956
+        },
+        {
+          "route": 1,
+          "truth": 1,
+          "count": 85,
+          "ranks": [
+            5,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            16.64867446014035,
+            40.73564091655408,
+            58.31811964499245,
+            89.65943688376886
+          ],
+          "projector_distance": 2.337544867996646,
+          "captured_target": 0.44198549891294175
+        },
+        {
+          "route": 2,
+          "truth": 0,
+          "count": 72,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.5122924772489683,
+            2.447276921344867,
+            59.90638696301309,
+            80.01331344588888
+          ],
+          "projector_distance": 1.8552785659683908,
+          "captured_target": 0.5697426896514298
+        },
+        {
+          "route": 2,
+          "truth": 1,
+          "count": 48,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            30.290790249178208,
+            37.05070045373843,
+            88.86869004286403,
+            89.69914723655114
+          ],
+          "projector_distance": 2.2878037035424503,
+          "captured_target": 0.34574428607632646
+        },
+        {
+          "route": 3,
+          "truth": 0,
+          "count": 74,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.280922557357732,
+            2.7618165044367697,
+            45.82170541677322,
+            80.07100575196029
+          ],
+          "projector_distance": 1.7247780663048264,
+          "captured_target": 0.6281425857000504
+        },
+        {
+          "route": 3,
+          "truth": 1,
+          "count": 63,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.35568410067812,
+            44.79580520762049,
+            89.10913232995847,
+            89.82980020452112
+          ],
+          "projector_distance": 2.37950501811266,
+          "captured_target": 0.292244491547911
+        },
+        {
+          "route": 4,
+          "truth": 0,
+          "count": 177,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            0.9657171276288211,
+            2.119803383221711,
+            37.5655052381516,
+            75.78434696616148
+          ],
+          "projector_distance": 1.6205195033930109,
+          "captured_target": 0.6717395803641698
+        },
+        {
+          "route": 4,
+          "truth": 1,
+          "count": 184,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            41.862765875107144,
+            53.83133608028316,
+            89.24721306005917,
+            89.53325157688495
+          ],
+          "projector_distance": 2.488703100295252,
+          "captured_target": 0.2257946227964112
+        }
+      ],
+      "ranks": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "upper": {
+        "latent_state_oracle": 0.022376353795838314,
+        "observable_bayes": 0.022376353795838314
+      },
+      "status": "OK",
+      "training_epochs": 100,
+      "hit_cap": true
+    },
+    {
+      "case": "core",
+      "true_rank": 4,
+      "seed": 2028,
+      "view": "matched_anonymous",
+      "candidate": "learned",
+      "router": "learned",
+      "method": "ridge",
+      "config_hash": "6fc9be9ccd1b37f90f515d13290c429362f28092615695be2cd26a6b19898318",
+      "candidate_hash": "9d0ce149053e8fda2b8d40fcbd9a0e9c93603138419d4a854c2746320f9189c5",
+      "mse": 0.20831226745800477,
+      "gated_mse": 0.20831226745800477,
+      "gate": true,
+      "gain_vs_global": -0.0011874801995197526,
+      "local_rate": 0.9947916666666666,
+      "low_support": 0.0,
+      "ood": 0.005208333333333333,
+      "support": [
+        768,
+        179,
+        120,
+        144,
+        320
+      ],
+      "purity": 0.54296875,
+      "ari": 0.002670069897061423,
+      "confusion": [
+        [
+          62,
+          73,
+          75,
+          177
+        ],
+        [
+          85,
+          48,
+          64,
+          184
+        ]
+      ],
+      "alignment": [
+        {
+          "route": 0,
+          "truth": 0,
+          "count": 3,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.0740371812146285,
+            1.7140957870374047,
+            48.272049871305825,
+            71.46822917144239
+          ],
+          "projector_distance": 1.7071694520633298,
+          "captured_target": 0.6356965380500594
+        },
+        {
+          "route": 0,
+          "truth": 1,
+          "count": 1,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.45858321902474,
+            45.4880220378269,
+            89.4186533605514,
+            89.7072556776969
+          ],
+          "projector_distance": 2.3853388294199083,
+          "captured_target": 0.2887698139150428
+        },
+        {
+          "route": 1,
+          "truth": 0,
+          "count": 61,
+          "ranks": [
+            5,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            0.8595111568948351,
+            1.0713166863077255,
+            43.59898406624915,
+            73.58301722532326
+          ],
+          "projector_distance": 1.9474366048255916,
+          "captured_target": 0.6509363339232956
+        },
+        {
+          "route": 1,
+          "truth": 1,
+          "count": 85,
+          "ranks": [
+            5,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            16.64867446014035,
+            40.73564091655408,
+            58.31811964499245,
+            89.65943688376886
+          ],
+          "projector_distance": 2.337544867996646,
+          "captured_target": 0.44198549891294175
+        },
+        {
+          "route": 2,
+          "truth": 0,
+          "count": 72,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.5122924772489683,
+            2.447276921344867,
+            59.90638696301309,
+            80.01331344588888
+          ],
+          "projector_distance": 1.8552785659683908,
+          "captured_target": 0.5697426896514298
+        },
+        {
+          "route": 2,
+          "truth": 1,
+          "count": 48,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            30.290790249178208,
+            37.05070045373843,
+            88.86869004286403,
+            89.69914723655114
+          ],
+          "projector_distance": 2.2878037035424503,
+          "captured_target": 0.34574428607632646
+        },
+        {
+          "route": 3,
+          "truth": 0,
+          "count": 74,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.280922557357732,
+            2.7618165044367697,
+            45.82170541677322,
+            80.07100575196029
+          ],
+          "projector_distance": 1.7247780663048264,
+          "captured_target": 0.6281425857000504
+        },
+        {
+          "route": 3,
+          "truth": 1,
+          "count": 63,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.35568410067812,
+            44.79580520762049,
+            89.10913232995847,
+            89.82980020452112
+          ],
+          "projector_distance": 2.37950501811266,
+          "captured_target": 0.292244491547911
+        },
+        {
+          "route": 4,
+          "truth": 0,
+          "count": 177,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            0.9657171276288211,
+            2.119803383221711,
+            37.5655052381516,
+            75.78434696616148
+          ],
+          "projector_distance": 1.6205195033930109,
+          "captured_target": 0.6717395803641698
+        },
+        {
+          "route": 4,
+          "truth": 1,
+          "count": 184,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            41.862765875107144,
+            53.83133608028316,
+            89.24721306005917,
+            89.53325157688495
+          ],
+          "projector_distance": 2.488703100295252,
+          "captured_target": 0.2257946227964112
+        }
+      ],
+      "ranks": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "upper": {
+        "latent_state_oracle": 0.022376353795838314,
+        "observable_bayes": 0.022376353795838314
+      },
+      "status": "OK",
+      "training_epochs": 100,
+      "hit_cap": true
+    },
+    {
+      "case": "core",
+      "true_rank": 4,
+      "seed": 2028,
+      "view": "matched_anonymous",
+      "candidate": "learned",
+      "router": "learned",
+      "method": "contextual_ridge",
+      "config_hash": "6fc9be9ccd1b37f90f515d13290c429362f28092615695be2cd26a6b19898318",
+      "candidate_hash": "9d0ce149053e8fda2b8d40fcbd9a0e9c93603138419d4a854c2746320f9189c5",
+      "mse": 0.20781099285290094,
+      "gated_mse": 0.20781099285290094,
+      "gate": true,
+      "gain_vs_global": -0.0006862055944159284,
+      "local_rate": 0.9947916666666666,
+      "low_support": 0.0,
+      "ood": 0.005208333333333333,
+      "support": [
+        768,
+        179,
+        120,
+        144,
+        320
+      ],
+      "purity": 0.54296875,
+      "ari": 0.002670069897061423,
+      "confusion": [
+        [
+          62,
+          73,
+          75,
+          177
+        ],
+        [
+          85,
+          48,
+          64,
+          184
+        ]
+      ],
+      "alignment": [
+        {
+          "route": 0,
+          "truth": 0,
+          "count": 3,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.0740371812146285,
+            1.7140957870374047,
+            48.272049871305825,
+            71.46822917144239
+          ],
+          "projector_distance": 1.7071694520633298,
+          "captured_target": 0.6356965380500594
+        },
+        {
+          "route": 0,
+          "truth": 1,
+          "count": 1,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.45858321902474,
+            45.4880220378269,
+            89.4186533605514,
+            89.7072556776969
+          ],
+          "projector_distance": 2.3853388294199083,
+          "captured_target": 0.2887698139150428
+        },
+        {
+          "route": 1,
+          "truth": 0,
+          "count": 61,
+          "ranks": [
+            5,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            0.8595111568948351,
+            1.0713166863077255,
+            43.59898406624915,
+            73.58301722532326
+          ],
+          "projector_distance": 1.9474366048255916,
+          "captured_target": 0.6509363339232956
+        },
+        {
+          "route": 1,
+          "truth": 1,
+          "count": 85,
+          "ranks": [
+            5,
+            4
+          ],
+          "rank_disagreement": true,
+          "angles_degrees": [
+            16.64867446014035,
+            40.73564091655408,
+            58.31811964499245,
+            89.65943688376886
+          ],
+          "projector_distance": 2.337544867996646,
+          "captured_target": 0.44198549891294175
+        },
+        {
+          "route": 2,
+          "truth": 0,
+          "count": 72,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.5122924772489683,
+            2.447276921344867,
+            59.90638696301309,
+            80.01331344588888
+          ],
+          "projector_distance": 1.8552785659683908,
+          "captured_target": 0.5697426896514298
+        },
+        {
+          "route": 2,
+          "truth": 1,
+          "count": 48,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            30.290790249178208,
+            37.05070045373843,
+            88.86869004286403,
+            89.69914723655114
+          ],
+          "projector_distance": 2.2878037035424503,
+          "captured_target": 0.34574428607632646
+        },
+        {
+          "route": 3,
+          "truth": 0,
+          "count": 74,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            1.280922557357732,
+            2.7618165044367697,
+            45.82170541677322,
+            80.07100575196029
+          ],
+          "projector_distance": 1.7247780663048264,
+          "captured_target": 0.6281425857000504
+        },
+        {
+          "route": 3,
+          "truth": 1,
+          "count": 63,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            35.35568410067812,
+            44.79580520762049,
+            89.10913232995847,
+            89.82980020452112
+          ],
+          "projector_distance": 2.37950501811266,
+          "captured_target": 0.292244491547911
+        },
+        {
+          "route": 4,
+          "truth": 0,
+          "count": 177,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            0.9657171276288211,
+            2.119803383221711,
+            37.5655052381516,
+            75.78434696616148
+          ],
+          "projector_distance": 1.6205195033930109,
+          "captured_target": 0.6717395803641698
+        },
+        {
+          "route": 4,
+          "truth": 1,
+          "count": 184,
+          "ranks": [
+            4,
+            4
+          ],
+          "rank_disagreement": false,
+          "angles_degrees": [
+            41.862765875107144,
+            53.83133608028316,
+            89.24721306005917,
+            89.53325157688495
+          ],
+          "projector_distance": 2.488703100295252,
+          "captured_target": 0.2257946227964112
+        }
+      ],
+      "ranks": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "upper": {
+        "latent_state_oracle": 0.022376353795838314,
+        "observable_bayes": 0.022376353795838314
+      },
+      "status": "OK",
+      "training_epochs": 100,
+      "hit_cap": true
+    }
+  ],
+  "training": {
+    "trace": [
+      {
+        "epoch": 1,
+        "train": 0.2677744800845782,
+        "validation": 0.2744160629808903
+      },
+      {
+        "epoch": 2,
+        "train": 0.26654513739049435,
+        "validation": 0.2737692855298519
+      },
+      {
+        "epoch": 3,
+        "train": 0.265615679944555,
+        "validation": 0.2724042981863022
+      },
+      {
+        "epoch": 4,
+        "train": 0.2647488918155432,
+        "validation": 0.27149200811982155
+      },
+      {
+        "epoch": 5,
+        "train": 0.2634437059362729,
+        "validation": 0.26993238739669323
+      },
+      {
+        "epoch": 6,
+        "train": 0.2618746142834425,
+        "validation": 0.26805255189538
+      },
+      {
+        "epoch": 7,
+        "train": 0.26029868486026925,
+        "validation": 0.266188632696867
+      },
+      {
+        "epoch": 8,
+        "train": 0.2590858532736699,
+        "validation": 0.2650629132986069
+      },
+      {
+        "epoch": 9,
+        "train": 0.2573080603033304,
+        "validation": 0.2632729411125183
+      },
+      {
+        "epoch": 10,
+        "train": 0.256272009263436,
+        "validation": 0.26219588331878185
+      },
+      {
+        "epoch": 11,
+        "train": 0.25515681132674217,
+        "validation": 0.2610361687839031
+      },
+      {
+        "epoch": 12,
+        "train": 0.2537168587247531,
+        "validation": 0.2597441505640745
+      },
+      {
+        "epoch": 13,
+        "train": 0.25281808773676556,
+        "validation": 0.2584116067737341
+      },
+      {
+        "epoch": 14,
+        "train": 0.251439006999135,
+        "validation": 0.2574567347764969
+      },
+      {
+        "epoch": 15,
+        "train": 0.2506772999962171,
+        "validation": 0.25604462064802647
+      },
+      {
+        "epoch": 16,
+        "train": 0.2496439293026924,
+        "validation": 0.25506462901830673
+      },
+      {
+        "epoch": 17,
+        "train": 0.24811886685589948,
+        "validation": 0.25385851971805096
+      },
+      {
+        "epoch": 18,
+        "train": 0.2471834272146225,
+        "validation": 0.25280919298529625
+      },
+      {
+        "epoch": 19,
+        "train": 0.24669584445655346,
+        "validation": 0.25195408798754215
+      },
+      {
+        "epoch": 20,
+        "train": 0.24502412664393583,
+        "validation": 0.25108071975409985
+      },
+      {
+        "epoch": 21,
+        "train": 0.24438855176170668,
+        "validation": 0.25004793144762516
+      },
+      {
+        "epoch": 22,
+        "train": 0.24350045062601566,
+        "validation": 0.24917312152683735
+      },
+      {
+        "epoch": 23,
+        "train": 0.24295143658916155,
+        "validation": 0.24854933470487595
+      },
+      {
+        "epoch": 24,
+        "train": 0.24215907355149588,
+        "validation": 0.24787003360688686
+      },
+      {
+        "epoch": 25,
+        "train": 0.24165485178430876,
+        "validation": 0.24719365127384663
+      },
+      {
+        "epoch": 26,
+        "train": 0.2411538946131865,
+        "validation": 0.24683209136128426
+      },
+      {
+        "epoch": 27,
+        "train": 0.2404119943579038,
+        "validation": 0.246553435921669
+      },
+      {
+        "epoch": 28,
+        "train": 0.23973008307317892,
+        "validation": 0.2461981661617756
+      },
+      {
+        "epoch": 29,
+        "train": 0.2394744430979093,
+        "validation": 0.24577530287206173
+      },
+      {
+        "epoch": 30,
+        "train": 0.23950342399378619,
+        "validation": 0.24552657082676888
+      },
+      {
+        "epoch": 31,
+        "train": 0.23873412981629372,
+        "validation": 0.24562919698655605
+      },
+      {
+        "epoch": 32,
+        "train": 0.2385989228884379,
+        "validation": 0.2450966890901327
+      },
+      {
+        "epoch": 33,
+        "train": 0.2383409415682157,
+        "validation": 0.2449758406728506
+      },
+      {
+        "epoch": 34,
+        "train": 0.23831800495584807,
+        "validation": 0.24484019167721272
+      },
+      {
+        "epoch": 35,
+        "train": 0.23813559859991074,
+        "validation": 0.2445854377001524
+      },
+      {
+        "epoch": 36,
+        "train": 0.23800172718862692,
+        "validation": 0.24459643475711346
+      },
+      {
+        "epoch": 37,
+        "train": 0.23784320118526617,
+        "validation": 0.24462615884840488
+      },
+      {
+        "epoch": 38,
+        "train": 0.23780918618043265,
+        "validation": 0.24439848959445953
+      },
+      {
+        "epoch": 39,
+        "train": 0.23743094938496748,
+        "validation": 0.24426489137113094
+      },
+      {
+        "epoch": 40,
+        "train": 0.23767952186365923,
+        "validation": 0.24418844655156136
+      },
+      {
+        "epoch": 41,
+        "train": 0.2371176773061355,
+        "validation": 0.24433190934360027
+      },
+      {
+        "epoch": 42,
+        "train": 0.23735331309338412,
+        "validation": 0.2441013567149639
+      },
+      {
+        "epoch": 43,
+        "train": 0.2372952662408352,
+        "validation": 0.24399537593126297
+      },
+      {
+        "epoch": 44,
+        "train": 0.23730273420612016,
+        "validation": 0.24403461813926697
+      },
+      {
+        "epoch": 45,
+        "train": 0.23706153904398283,
+        "validation": 0.24407216534018517
+      },
+      {
+        "epoch": 46,
+        "train": 0.23690618388354778,
+        "validation": 0.2440350465476513
+      },
+      {
+        "epoch": 47,
+        "train": 0.237109516436855,
+        "validation": 0.24394275061786175
+      },
+      {
+        "epoch": 48,
+        "train": 0.2368594209353129,
+        "validation": 0.24405904859304428
+      },
+      {
+        "epoch": 49,
+        "train": 0.23674962917963663,
+        "validation": 0.2438122145831585
+      },
+      {
+        "epoch": 50,
+        "train": 0.2368926095465819,
+        "validation": 0.24375820718705654
+      },
+      {
+        "epoch": 51,
+        "train": 0.23667935530344644,
+        "validation": 0.2438732571899891
+      },
+      {
+        "epoch": 52,
+        "train": 0.2365236133337021,
+        "validation": 0.24381471797823906
+      },
+      {
+        "epoch": 53,
+        "train": 0.23633298153678575,
+        "validation": 0.24373392760753632
+      },
+      {
+        "epoch": 54,
+        "train": 0.23634963544706503,
+        "validation": 0.2435508891940117
+      },
+      {
+        "epoch": 55,
+        "train": 0.23625835962593555,
+        "validation": 0.24348744191229343
+      },
+      {
+        "epoch": 56,
+        "train": 0.23623926440874735,
+        "validation": 0.24341512843966484
+      },
+      {
+        "epoch": 57,
+        "train": 0.23576353241999945,
+        "validation": 0.24353902228176594
+      },
+      {
+        "epoch": 58,
+        "train": 0.23620554866890112,
+        "validation": 0.24338045343756676
+      },
+      {
+        "epoch": 59,
+        "train": 0.2363793272525072,
+        "validation": 0.24315784126520157
+      },
+      {
+        "epoch": 60,
+        "train": 0.23568309098482132,
+        "validation": 0.24305853433907032
+      },
+      {
+        "epoch": 61,
+        "train": 0.23587232331434885,
+        "validation": 0.24310863763093948
+      },
+      {
+        "epoch": 62,
+        "train": 0.23556782118976116,
+        "validation": 0.2427244558930397
+      },
+      {
+        "epoch": 63,
+        "train": 0.23553743648032346,
+        "validation": 0.24251892790198326
+      },
+      {
+        "epoch": 64,
+        "train": 0.23497727140784264,
+        "validation": 0.2423392105847597
+      },
+      {
+        "epoch": 65,
+        "train": 0.23499331747492155,
+        "validation": 0.24183381348848343
+      },
+      {
+        "epoch": 66,
+        "train": 0.23448049587508044,
+        "validation": 0.24164989963173866
+      },
+      {
+        "epoch": 67,
+        "train": 0.2340473843117555,
+        "validation": 0.24116359278559685
+      },
+      {
+        "epoch": 68,
+        "train": 0.23408638748029867,
+        "validation": 0.24087682366371155
+      },
+      {
+        "epoch": 69,
+        "train": 0.2333552831163009,
+        "validation": 0.24052507989108562
+      },
+      {
+        "epoch": 70,
+        "train": 0.23286867203811804,
+        "validation": 0.2399395238608122
+      },
+      {
+        "epoch": 71,
+        "train": 0.23273860601087412,
+        "validation": 0.23966102115809917
+      },
+      {
+        "epoch": 72,
+        "train": 0.2325175597021977,
+        "validation": 0.23906953446567059
+      },
+      {
+        "epoch": 73,
+        "train": 0.23237544049819311,
+        "validation": 0.23865652084350586
+      },
+      {
+        "epoch": 74,
+        "train": 0.23156756100555262,
+        "validation": 0.23803957737982273
+      },
+      {
+        "epoch": 75,
+        "train": 0.2310676264266173,
+        "validation": 0.23759202100336552
+      },
+      {
+        "epoch": 76,
+        "train": 0.23072543367743492,
+        "validation": 0.23702175542712212
+      },
+      {
+        "epoch": 77,
+        "train": 0.230161111180981,
+        "validation": 0.23642592132091522
+      },
+      {
+        "epoch": 78,
+        "train": 0.22954888455569744,
+        "validation": 0.2358892783522606
+      },
+      {
+        "epoch": 79,
+        "train": 0.22875936639805636,
+        "validation": 0.2353917844593525
+      },
+      {
+        "epoch": 80,
+        "train": 0.22846792079508305,
+        "validation": 0.23453084006905556
+      },
+      {
+        "epoch": 81,
+        "train": 0.22795151236156622,
+        "validation": 0.2338701020926237
+      },
+      {
+        "epoch": 82,
+        "train": 0.22731140380104384,
+        "validation": 0.23337511904537678
+      },
+      {
+        "epoch": 83,
+        "train": 0.22674881294369698,
+        "validation": 0.23263118043541908
+      },
+      {
+        "epoch": 84,
+        "train": 0.22617033123970032,
+        "validation": 0.23195059970021248
+      },
+      {
+        "epoch": 85,
+        "train": 0.22586152019600073,
+        "validation": 0.2312276791781187
+      },
+      {
+        "epoch": 86,
+        "train": 0.22507723482946554,
+        "validation": 0.23064688965678215
+      },
+      {
+        "epoch": 87,
+        "train": 0.22411515253285566,
+        "validation": 0.22988785803318024
+      },
+      {
+        "epoch": 88,
+        "train": 0.2240229913343986,
+        "validation": 0.22928045317530632
+      },
+      {
+        "epoch": 89,
+        "train": 0.22336186841130257,
+        "validation": 0.2285887636244297
+      },
+      {
+        "epoch": 90,
+        "train": 0.22256364114582539,
+        "validation": 0.2279922366142273
+      },
+      {
+        "epoch": 91,
+        "train": 0.22196518878142038,
+        "validation": 0.2272803895175457
+      },
+      {
+        "epoch": 92,
+        "train": 0.2211303561925888,
+        "validation": 0.22666134126484394
+      },
+      {
+        "epoch": 93,
+        "train": 0.22115710067252317,
+        "validation": 0.2263618391007185
+      },
+      {
+        "epoch": 94,
+        "train": 0.22026767830053964,
+        "validation": 0.2255176492035389
+      },
+      {
+        "epoch": 95,
+        "train": 0.21939592311779657,
+        "validation": 0.22488870471715927
+      },
+      {
+        "epoch": 96,
+        "train": 0.21922899348040423,
+        "validation": 0.22465231269598007
+      },
+      {
+        "epoch": 97,
+        "train": 0.2191613099227349,
+        "validation": 0.22382907569408417
+      },
+      {
+        "epoch": 98,
+        "train": 0.2185001199444135,
+        "validation": 0.22360066883265972
+      },
+      {
+        "epoch": 99,
+        "train": 0.2180307718614737,
+        "validation": 0.22318227402865887
+      },
+      {
+        "epoch": 100,
+        "train": 0.21741944613556066,
+        "validation": 0.2225420568138361
+      }
+    ],
+    "seconds": 13.29048249986954,
+    "upper": {
+      "fit": {
+        "latent_state_oracle": 0.02237604275736821,
+        "observable_bayes": 0.02237604275736821
+      },
+      "geom": {
+        "latent_state_oracle": 0.02299253455278283,
+        "observable_bayes": 0.02299253455278283
+      },
+      "select": {
+        "latent_state_oracle": 0.02268598510549194,
+        "observable_bayes": 0.02268598510549194
+      },
+      "test": {
+        "latent_state_oracle": 0.022376353795838314,
+        "observable_bayes": 0.022376353795838314
+      }
+    },
+    "config": {
+      "version": "0.2",
+      "seed": 2028,
+      "hidden_dim": 32,
+      "dropout": 0.1,
+      "local_length": 96,
+      "bins": 16,
+      "prototypes": 4,
+      "context_window": null,
+      "min_support": 64,
+      "ood_quantile": 0.99,
+      "filter_geometry_ood": true,
+      "rank_cap": 8,
+      "pseudocount": 128.0,
+      "penalty": 0.001,
+      "refine_steps": 20,
+      "full_horizon": 192,
+      "dct_dim": 64,
+      "geometry_dtype": "float64",
+      "cross_view": "matched_anonymous",
+      "identity_dim": 8,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 64,
+      "epochs": 100,
+      "patience": 10,
+      "block_length": null,
+      "min_blocks": 8,
+      "bootstrap": 200,
+      "stability_quantile": 0.95
+    }
+  },
+  "code": {
+    "code_commit": "2d59d197fc3f88dcbee91c812f6506c0d17b93e9",
+    "code_hash": "f1e007adfc5653d3b5a9ef96f204a06e1759b3081310259854f3d9fe1f9c1676"
+  }
+}
