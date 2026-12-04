@@ -13,6 +13,21 @@ from verify_v06 import fixture
 
 
 class ComponentTests(unittest.TestCase):
+    def test_absent_rotation_with_existing_momentum(self):
+        from train_v06 import active_rotations
+        p=fixture()
+        opt=torch.optim.AdamW(p.rotations,lr=.001,weight_decay=.0001)
+        for a in p.rotations: a.grad=torch.ones_like(a)
+        opt.step()
+        a=p.rotations[1]
+        weight=a.detach().clone()
+        state=copy.deepcopy(opt.state[a])
+        self.assertEqual(active_rotations(p.rotations,[True,False,False,False,False],True),
+                         [True,False,False,False,False])
+        opt.step()
+        self.assertTrue(a.grad is None and torch.equal(weight,a))
+        self.assertTrue(all(torch.equal(v,opt.state[a][k]) for k,v in state.items()))
+
     def test_zero_readout_and_high_slot_on_public_path(self):
         src=Plugin.load("reports_v05/runs/2027/dct/SPACE_MATCHED.pt")
         p=ComponentPlugin.from_legacy(src,3,65)

@@ -59,6 +59,15 @@ def losses(p,data):
     return torch.cat(out).cpu().numpy()
 
 
+def active_rotations(rotations,participating,unfrozen):
+    updated=[]
+    for a,on in zip(rotations,participating):
+        if not on or not unfrozen:
+            a.grad=None
+        updated.append(a.grad is not None)
+    return updated
+
+
 def train(p,train_data,select,seed,cap,ident):
     opt=torch.optim.AdamW([{"params":p.predictor.parameters()},{"params":p.rotations.parameters()}],
                           lr=.001,weight_decay=.0001)
@@ -90,9 +99,8 @@ def train(p,train_data,select,seed,cap,ident):
             loss=coeff_loss(q,m,r)
             opt.zero_grad(set_to_none=True)
             loss.backward()
-            for j,a in enumerate(p.rotations):
-                if not participating[j] or ep<=10: a.grad=None
-                elif a.grad is not None: updates[j]+=1
+            for j,updated in enumerate(active_rotations(p.rotations,participating,ep>10)):
+                updates[j]+=int(updated)
             opt.step()
             steps+=1
             running+=loss.detach()*len(ids)

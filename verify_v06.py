@@ -120,8 +120,9 @@ def admission():
         o=model(x,b);snap=model.prepare_inference()
         close(case+"_sum",o["prediction"],b+o["components"].sum(1))
         close(case+"_fast",model(x,b,return_aux=False),snap(x,b,return_aux=False))
+        image=snap(x,b)
         for key,val in o.items():
-            other=snap(x,b)[key]
+            other=image[key]
             if torch.is_tensor(val):
                 if val.is_floating_point(): close(case+"_"+key,val,other)
                 else: assert torch.equal(val,other)

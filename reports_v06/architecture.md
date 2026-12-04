@@ -21,3 +21,5 @@ I_k=(2〈R,δ_k〉−||δ_k||²)/(HC) 有正负号，固定其他输出和 gate 
 ## 部署
 
 ComponentPlugin.from_legacy 构造新版本。ComponentPlugin.load 和 Plugin.load 都识别已选择的新制品，旧 v03/v04/v05 加载、指纹和三候选工具保留原语义。旧训练、求解和报表中 local/long/cross 的三元循环仍属于原方法；v06 owner、Cayley bank、损失及评分按有效列和 ComponentSpec 工作。卷积宽度、视图数及 fallback 码保持各自含义。新依赖 ID 绑定完整状态、schema、spec、frame policy、encoder、共享读出、旋转、owner、源身份和路由。prepare_inference 复用独立复制和冻结契约，验证后只执行共有预测核心。更换 owner/参数须重选 gate 并准备新快照。
+
+形式上，xᵀ(I−S)x=||x||² 说明 I−S 可逆。(I−S)ᵀ=I+S，且 I±S 作为 S 的多项式可交换，代入 OᵀO 得 I。U 列正交，故 Q 的联合列也正交。归属集互斥意味着 Q_lᵀQ_k=0（l≠k），因此 P_kδ_k=δ_k、P_lδ_k=0 及〈δ_l,δ_k〉=0。对相同联合系数向量 a 的分块使用互斥掩码 D_k，ΣQ D_k a=Q a；这个零训练控制与重新计算依赖 P_k 的读出 w_k 是两种不同运算。
