@@ -13,6 +13,9 @@ from settings import Config, fingerprint
 
 LEGACY_COMPONENTS="component-v06.1"
 COORDINATE_READOUT="component-coordinate-v1"
+PRIVATE_READOUT="component-private-coordinate-v1"
+WIDE_READOUT="component-wide-coordinate-v1"
+FIXED_READOUTS=(PRIVATE_READOUT,WIDE_READOUT)
 
 
 @dataclass(frozen=True)
@@ -23,9 +26,23 @@ class ComponentSpec:
     version: str = "component-v06.1"
 
     def __post_init__(self):
-        if self.version not in (LEGACY_COMPONENTS,COORDINATE_READOUT) or any(type(x)!=int or x<1 for x in
+        if self.version not in (LEGACY_COMPONENTS,COORDINATE_READOUT,*FIXED_READOUTS) or any(type(x)!=int or x<1 for x in
                 (self.max_components,self.rank_budget,self.dictionary_dim)):
             raise ValueError("invalid component specification")
+
+
+@dataclass(frozen=True)
+class FixedReadoutSpec(ComponentSpec):
+    active_slots: tuple = ()
+    hidden_width: int = 64
+
+    def __post_init__(self):
+        super().__post_init__()
+        if self.version not in FIXED_READOUTS or type(self.hidden_width) is not int or self.hidden_width < 1:
+            raise ValueError("invalid fixed readout specification")
+        if tuple(sorted(set(self.active_slots))) != tuple(self.active_slots) or any(
+                type(k) is not int or not 0 <= k < self.max_components for k in self.active_slots):
+            raise ValueError("invalid active slot bank")
 
 
 def balanced(rank, cap):
@@ -46,17 +63,18 @@ def atomic_save(path,payload):
 
 
 class ConditionalReadout(nn.Module):
-    def __init__(self,coordinate_horizon=None):
+    def __init__(self,coordinate_horizon=None,hidden_width=64):
         super().__init__()
         if coordinate_horizon is not None:
             if not 1<=coordinate_horizon<=64:
                 raise ValueError("complete coordinate readout requires 1 <= H <= 64")
             self.register_buffer("time_coordinates",torch.eye(coordinate_horizon))
-        self.features=nn.Sequential(nn.Linear(100,64),nn.GELU(),nn.Linear(64,64))
-        self.temporal=nn.Sequential(nn.Conv1d(67,64,3,padding=1),nn.GELU(),
-                                    nn.Conv1d(64,64,3,padding=1),nn.GELU())
-        self.embedding=nn.Linear(128,64)
-        self.readout=nn.Sequential(nn.Linear(160,64),nn.GELU(),nn.Linear(64,64))
+        width=hidden_width
+        self.features=nn.Sequential(nn.Linear(100,width),nn.GELU(),nn.Linear(width,64))
+        self.temporal=nn.Sequential(nn.Conv1d(67,width,3,padding=1),nn.GELU(),
+                                    nn.Conv1d(width,width,3,padding=1),nn.GELU())
+        self.embedding=nn.Linear(2*width,64)
+        self.readout=nn.Sequential(nn.Linear(160,width),nn.GELU(),nn.Linear(width,64))
         nn.init.zeros_(self.readout[-1].weight)
         nn.init.zeros_(self.readout[-1].bias)
 
@@ -100,8 +118,18 @@ class ComponentPlugin(Plugin):
         self.experts=Candidates(cfg,len(meta["columns"]))
         del self.experts.heads
         self.experts.eval().requires_grad_(False)
-        self.predictor=ConditionalReadout(h if spec.version==COORDINATE_READOUT else None)
+        if spec.version in FIXED_READOUTS:
+            if not isinstance(spec,FixedReadoutSpec):
+                raise ValueError("fixed readouts require an explicit bank specification")
+            if spec.version==PRIVATE_READOUT:
+                self.predictor=nn.ModuleDict({str(k):ConditionalReadout(h,spec.hidden_width) for k in spec.active_slots})
+            else:
+                self.predictor=ConditionalReadout(h,spec.hidden_width)
+        else:
+            self.predictor=ConditionalReadout(h if spec.version==COORDINATE_READOUT else None)
         self.rotations=nn.ParameterList([nn.Parameter(torch.zeros(r,r)) for r in ranks])
+        if spec.version in FIXED_READOUTS:
+            self.rotations.requires_grad_(False)
         width=max(1,max(ranks))
         self.register_buffer("union",torch.zeros(len(ranks),h,width))
         self.register_buffer("owner",torch.full((len(ranks),width),-1,dtype=torch.long))
@@ -118,7 +146,7 @@ class ComponentPlugin(Plugin):
         return self.union
 
     @classmethod
-    def from_legacy(cls,p,cap,max_components=8,*,version=LEGACY_COMPONENTS):
+    def from_legacy(cls,p,cap,max_components=8,*,version=LEGACY_COMPONENTS,hidden_width=64):
         if not 1<=cap<=max_components: raise ValueError("invalid group cap")
         frames=[];columns=[]
         for q,m in zip(p.q,p.mask):
@@ -128,6 +156,11 @@ class ComponentPlugin(Plugin):
         meta={k:copy.deepcopy(p.meta[k]) for k in ("columns","targets","target_indices","scale","checkpoint_hash","L","H","splits","scaler_mean","scaler_scale") if k in p.meta}
         meta.update(source_columns=columns,source_dependency=p.dependency_id(),source_selection=p.selection["id"])
         spec=ComponentSpec(max_components,p.cfg.rank_cap,p.h if p.h<=p.cfg.full_horizon else min(p.cfg.dct_dim,p.h),version=version)
+        if version in FIXED_READOUTS:
+            slots=tuple(range(min(cap,max(v.shape[1] for v in frames))))
+            spec=FixedReadoutSpec(**asdict(spec),active_slots=slots,hidden_width=hidden_width)
+        elif hidden_width!=64:
+            raise ValueError("legacy versions use hidden width 64")
         obj=cls(p.h,p.indices,meta,p.cfg,spec,[v.shape[1] for v in frames]).to(p.q.device)
         st=p.experts.state_dict()
         obj.experts.load_state_dict({k:st[k] for k in obj.experts.state_dict()},strict=True)
@@ -143,12 +176,17 @@ class ComponentPlugin(Plugin):
         return obj.eval()
 
     def validate(self):
-        coords=getattr(self.predictor,"time_coordinates",None)
-        if self.spec.version==COORDINATE_READOUT:
-            if coords is None or not torch.equal(coords,torch.eye(self.h,device=self.union.device,dtype=self.union.dtype)):
-                raise ValueError("invalid coordinate readout basis")
-        elif coords is not None:
-            raise ValueError("unexpected coordinate basis on legacy readout")
+        if self.spec.version in FIXED_READOUTS:
+            occupied=tuple(torch.unique(self.owner[self.owner>=0],sorted=True).tolist())
+            if occupied!=tuple(self.spec.active_slots) or any(a.any() for a in self.rotations):
+                raise ValueError("fixed readout bank or rotations changed")
+        for net in self._readouts():
+            coords=getattr(net,"time_coordinates",None)
+            if self.spec.version!=LEGACY_COMPONENTS:
+                if coords is None or not torch.equal(coords,torch.eye(self.h,device=self.union.device,dtype=self.union.dtype)):
+                    raise ValueError("invalid coordinate readout basis")
+            elif coords is not None:
+                raise ValueError("unexpected coordinate basis on legacy readout")
         if self.frame_policy not in ("global","routed"): raise ValueError("frame policy")
         for j,r in enumerate(self.ranks):
             u=self.union[j,:,:r]
@@ -161,22 +199,37 @@ class ComponentPlugin(Plugin):
         self.validate()
         return super().select(*args,**kwargs)
 
+    def _readouts(self):
+        if self.spec.version==PRIVATE_READOUT:
+            if type(self.predictor) is not nn.ModuleDict or tuple(self.predictor)!=tuple(map(str,self.spec.active_slots)):
+                raise ValueError("private bank schema mismatch")
+            return list(self.predictor.values())
+        return [self.predictor]
+
     def check_architecture(self):
-        net=self.predictor
+        nets=self._readouts()
+        if self.spec.version==PRIVATE_READOUT:
+            storage=[v.untyped_storage().data_ptr() for net in nets for v in net.parameters()]
+            if len(storage)!=len(set(storage)):
+                raise ValueError("private parameter storage is aliased")
+        for net in nets:
+            self._check_readout(net,getattr(self.spec,"hidden_width",64))
+
+    def _check_readout(self,net,width):
         if type(net) is not ConditionalReadout or self.experts.cfg!=self.cfg:
             raise ValueError("unregistered component architecture")
-        for layers,expected in [(net.features,(100,64,64)),(net.readout,(160,64,64))]:
+        for layers,expected in [(net.features,(100,width,64)),(net.readout,(160,width,64))]:
             if len(layers)!=3 or type(layers[1]) is not nn.GELU or layers[1].approximate!="none":
                 raise ValueError("component activation differs from schema")
             for layer,cin,cout in zip((layers[0],layers[2]),expected,expected[1:]):
                 if type(layer) is not nn.Linear or (layer.in_features,layer.out_features)!=(cin,cout):
                     raise ValueError("component affine map differs from schema")
-        if len(net.temporal)!=4 or type(net.embedding) is not nn.Linear or (net.embedding.in_features,net.embedding.out_features)!=(128,64):
+        if len(net.temporal)!=4 or type(net.embedding) is not nn.Linear or (net.embedding.in_features,net.embedding.out_features)!=(2*width,64):
             raise ValueError("component encoder differs from schema")
-        for i,cin in ((0,67),(2,64)):
+        for i,cin in ((0,67),(2,width)):
             conv,act=net.temporal[i],net.temporal[i+1]
             if (type(conv) is not nn.Conv1d or type(act) is not nn.GELU or act.approximate!="none"
-                or (conv.in_channels,conv.out_channels,conv.groups)!=(cin,64,1) or conv.kernel_size!=(3,)
+                or (conv.in_channels,conv.out_channels,conv.groups)!=(cin,width,1) or conv.kernel_size!=(3,)
                 or conv.padding!=(1,) or conv.stride!=(1,) or conv.dilation!=(1,) or conv.padding_mode!="zeros"):
                 raise ValueError("component temporal encoder differs from schema")
 
@@ -206,6 +259,8 @@ class ComponentPlugin(Plugin):
         return ctx,queries,state,ood,low,dist
 
     def rotated(self):
+        if self.spec.version in FIXED_READOUTS:
+            return self.union
         mats=[]
         for j,(r,a) in enumerate(zip(self.ranks,self.rotations)):
             u=self.union[j,:,:r]
@@ -220,16 +275,26 @@ class ComponentPlugin(Plugin):
         # Only globally occupied slots are evaluated; public tensors retain K_max slots.
         if slots is None: slots=torch.unique(self.owner[self.owner>=0],sorted=True)
         n,h,c=queries.shape[:3]
-        z=self.predictor.features(torch.cat((ctx[:,None].expand(-1,h,-1,-1),queries),-1))
+        inputs=torch.cat((ctx[:,None].expand(-1,h,-1,-1),queries),-1)
         mask=self.owner[state,None,:]==slots[None,:,None]
         q=self.rotated()[state,None]*mask[:,:,None,:]
         if len(slots):
-            m,cz=self.predictor(z,ctx,queries[:,:,0,3],q,mask)
+            if self.spec.version==PRIVATE_READOUT:
+                candidates=[]
+                descriptors=[]
+                for i,k in enumerate(slots.tolist()):
+                    net=self.predictor[str(k)]
+                    candidate,descriptor=net(net.features(inputs),ctx,queries[:,:,0,3],q[:,i:i+1],mask[:,i:i+1])
+                    candidates.append(candidate)
+                    descriptors.append(descriptor)
+                m,cz=torch.cat(candidates,1),torch.cat(descriptors,1)
+            else:
+                m,cz=self.predictor(self.predictor.features(inputs),ctx,queries[:,:,0,3],q,mask)
             coef,v=project_candidates(q,m)
         else:
-            m=v=z.new_empty(n,0,h,c)
-            coef=z.new_empty(n,0,q.shape[-1],c)
-            cz=z.new_empty(n,0,q.shape[-1],c,64)
+            m=v=ctx.new_empty(n,0,h,c)
+            coef=ctx.new_empty(n,0,q.shape[-1],c)
+            cz=ctx.new_empty(n,0,q.shape[-1],c,64)
         return slots,q,mask,m,coef,v,cz
 
     def _predict(self,gate,x,base_pred,x_time=None,future_time=None,known_future_cov=None,target_indices=None,
@@ -266,7 +331,8 @@ class ComponentPlugin(Plugin):
     @classmethod
     def restore(cls,data):
         if data["version"]!=data["spec"]["version"]: raise ValueError("inconsistent component schema")
-        obj=cls(data["h"],data["indices"],data["meta"],Config(**data["config"]),ComponentSpec(**data["spec"]),data["ranks"])
+        spec_type=FixedReadoutSpec if data["version"] in FIXED_READOUTS else ComponentSpec
+        obj=cls(data["h"],data["indices"],data["meta"],Config(**data["config"]),spec_type(**data["spec"]),data["ranks"])
         obj.load_state_dict(data["state"],strict=True)
         obj.stage,obj.discovery,obj.selection,obj.frame_policy=(data[k] for k in ("stage","discovery","selection","frame_policy"))
         if obj.stage not in ("GEOMETRY_READY_UNSELECTED","SELECTED_ON","SELECTED_OFF") or obj.dependency_id()!=data["dependency"]:
