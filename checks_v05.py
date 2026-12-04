@@ -125,6 +125,11 @@ def analyze(out,mu,mode):
                 candidate_mean_signal_error=float((m-mu[:,None]).square().mean()),
                 active_heads_histogram=torch.bincount(count,minlength=4).tolist(),n=n,
                 rank_id=digest(rank),route_id=digest(out["state_id"]),zero_energy_n=int((parts.flatten(1).norm(dim=1)==0).sum()))
+    system["active_heads_fraction"]=[v/n for v in system["active_heads_histogram"]]
+    for key in ("ood","low_support","zero_rank"):
+        system["trigger_"+key+"_fraction"]=float(out["trigger_"+key].double().mean())
+    system["local_execution_fraction"]=float(((out["state_id"]>0)&(count>0)).double().mean())
+    system["global_execution_fraction"]=float(((out["state_id"]==0)&(count>0)).double().mean())
     branches=[]
     for i,name in enumerate(HEAD_NAMES):
         v=active[:,i]
