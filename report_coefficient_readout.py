@@ -18,11 +18,17 @@ def main():
     records=[]
     traces=[]
     for seed in SEEDS:
-        old=torch.load(legacy_folder(seed,6)/"best.pt",weights_only=True,map_location="cpu")["training"]
+        original=torch.load(legacy_folder(seed,6)/"best.pt",weights_only=True,map_location="cpu")
+        old=original["training"]
         for arm in ARMS:
             root=folder(seed,arm)
             saved=torch.load(root/"best.pt",weights_only=True,map_location="cpu")
             rec=saved["training"]
+            for name,tensor in original["model"]["state"].items():
+                if not name.startswith(("predictor.","rotations.")):
+                    assert torch.equal(tensor,saved["model"]["state"][name]),name
+            assert saved["model"]["frame_policy"]==original["model"]["frame_policy"]
+            assert saved["model"]["config"]==original["model"]["config"]
             assert rec["union_hash"]==old["union_hash"] and rec["owner"]==old["owner"]
             assert rec["sources"]["old_cap6_initial"]==old["initial_shared"]
             assert rec["batch_order"]==old["batch_order"] and rec["steps"]==old["steps"]
@@ -64,6 +70,11 @@ def main():
         f"在相同可学习旋转协议下，原 CAP6 与坐标读出的新样本 raw 系数误差为 {old.coefficient_error:.6f} 和 {rot.coefficient_error:.6f}；对应联合空间遗漏为 {old.omission:.6f} 和 {rot.omission:.6f}。读出变更也会改变与之共同优化的旋转。对新读出单独比较，固定分组到可学习旋转的 gated MSE 净降幅为 {rot_effect:+.6f}。固定臂从头训练，并未事后把已适应旋转的模型强行归零。","",
         "所有方法在同一 origin 的路由与联合总秩一致。原样与修正 CAP6 的执行槽数仍为六；独立评估不涉及强制各槽预测特定生成机制。每槽的有符号收益和误差在 branch_metrics.csv。historical v05 采用较早的预训练输出头，列为真实可用的强参考，不作等预算架构消融。","",
         f"六个新作业共 14,400 步，保存 {len(traces)} 条选轮记录。新增样本上 {int(results[results.split=='fresh'].gate.sum())} / 12 个系统的 gate 为 ON。prediction-only / full-aux / prepared 一致性、投影归属、正交、加法与无噪声误差恒等式均通过。未训练真实基模，未重估联合空间，未据新样本再选结构、阈值或 seed。此结果适用于同一合成机制；对真实时序或分布变化仍缺少验证。"]
+    relative=100*(old.gated_mse-rot.gated_mse)/old.gated_mse
+    hist=by_arm.loc["v05_space"]
+    report+=["","## 本轮决定","",
+        f"保留坐标读出作为可选的 CAP6 修正。在预留合成样本上，可旋转修正版相对原 CAP6 的平均 MSE 下降 {relative:.2f}%，对应三份训练制品的配对方向一致。空间遗漏没有变化。匹配训练后，旋转相对固定分组的净增量为 {rot_effect:.6f} MSE；这比事后强行还原已训练旋转得到的风险差更适合判断其价值。",
+        "",f"相同新样本上的历史 DCT SPACE 仍低 {rot.gated_mse-hist.gated_mse:.6f} MSE，继续保留该强参考。六个槽仍表示可预测的正交修正分量，没有新增机制识别证据。"]
     (OUT/"validation_report.md").write_text("\n".join(report)+"\n",encoding="utf8")
     write(OUT/"manifest.json",dict(reference="103e76c",protocol_commit="ea0b51b",training_commit="58651f0",
           evaluation_head=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),completed_jobs=6,
