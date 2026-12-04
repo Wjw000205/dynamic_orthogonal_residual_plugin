@@ -2,6 +2,25 @@
 
 在冻结的官方预测后叠加三个可带符号的修正。候选网络只读合法历史与基模预测。对每个状态，三个时间子空间互相正交，在所有输出通道间共享。总时间秩上限为 8，允许零秩，也允许一个候选占用全部方向。平方误差贡献在完整预测窗口的标准化坐标上核算。
 
+
+## v0.6 共享组件预测
+
+v0.6 在已有联合时间空间内学习 Cayley 旋转，以共享网络按组件投影预测修正。组件槽位独立于三个输入视图。三个合成开发 seed 的 CAP1 / CAP6 平均 MSE 为 0.183393 / 0.046523；旧 v0.5 DCT SPACE 回放为 0.029201。
+
+已选择的 v0.6 制品可沿用 Plugin.load。以下示例假定 X 和 B 已按制品的通道、目标和尺度准备。
+
+~~~python
+from plugin import Plugin
+
+model = Plugin.load("reports_v06/runs/2027/GROUP_CAP6/selected.pt").eval()
+predictor = model.prepare_inference()
+out = predictor(X, B, return_aux=True)
+prediction = out["prediction"]
+executed_components = out["components"]
+~~~
+
+[开发结果](reports_v06/validation_report.md) · [接口与理论条件](reports_v06/architecture.md) · [训练与评分复现](reports_v06/reproduce.md) · [后续 token encoder 设计](reports_v06/token_encoder_design.md)
+
 ## v0.3 机制证据
 
 [验证报告](reports_v03/validation_report.md) · [预注册协议和追加记录](reports_v03/protocol.md) · [决策表](reports_v03/decision_table.csv) · [理论与证据边界](reports_v03/theory_v03.md)

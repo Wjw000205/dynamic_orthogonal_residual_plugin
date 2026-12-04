@@ -1,0 +1,151 @@
+{
+  "optimizer_steps": 14400,
+  "v05": [
+    {
+      "decoder": "scalar",
+      "group": "FULL_MATCHED",
+      "mean_mse": 0.167117296051866,
+      "mses_by_seed": {
+        "2027": 0.16345622849504715,
+        "2028": 0.16632632771858125,
+        "2029": 0.17156933194196963
+      }
+    },
+    {
+      "decoder": "scalar",
+      "group": "SPACE_MATCHED",
+      "mean_mse": 0.1321470846147272,
+      "mses_by_seed": {
+        "2027": 0.12850839312607848,
+        "2028": 0.1342958077858352,
+        "2029": 0.13363705293226796
+      }
+    },
+    {
+      "decoder": "dct",
+      "group": "FULL_MATCHED",
+      "mean_mse": 0.02941525420444081,
+      "mses_by_seed": {
+        "2027": 0.03263992592001666,
+        "2028": 0.02682871325515483,
+        "2029": 0.028777123438150934
+      }
+    },
+    {
+      "decoder": "dct",
+      "group": "SPACE_MATCHED",
+      "mean_mse": 0.02920106948441094,
+      "mses_by_seed": {
+        "2027": 0.03212993367603458,
+        "2028": 0.026809712059327268,
+        "2029": 0.028663562717870978
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "seed": 2027,
+      "source_sha": "fe61e98ee3e4eeed19deee9bb9487fdc3b576671fea404047b4a21009708672e",
+      "union_hash": "859fac85d5d77d03533cd8fb22f75fa7fcf93a45f8e3b01a4d893623368a7893",
+      "initial_shared": "da67fa29e149d24cf47c293b985e5f602e34ad6959f04f4dd9fc245836fe5c11",
+      "order": "4946fced1aa75871d2dfe9cb5a7342a4ef3f06dc2050f449bdd344ac1d404998",
+      "same_encoder_router": true,
+      "same_union": true,
+      "state_rotation_updates": [
+        [
+          1069,
+          2160,
+          2160,
+          2160,
+          2160
+        ],
+        [
+          1069,
+          2160,
+          2160,
+          2160,
+          2160
+        ]
+      ]
+    },
+    {
+      "seed": 2028,
+      "source_sha": "4d1c4aa7afea4f573b1bdc8159149187f4f245a05466da2a2e55d5397685979e",
+      "union_hash": "3896641eb0a000a03365cce276a75e4ec666d3faef33354440190377725986fa",
+      "initial_shared": "2bf38b307ea1a4af1df3af824fd433fb9286cb51ad0bf4e6c6a1d755091c62fd",
+      "order": "49d59847ec6c3b11870e396e2db255e6c6b88e84ed8e2fe3cbd9c0451b945c2c",
+      "same_encoder_router": true,
+      "same_union": true,
+      "state_rotation_updates": [
+        [
+          1081,
+          2160,
+          2160,
+          2160,
+          2160
+        ],
+        [
+          1081,
+          2160,
+          2160,
+          2160,
+          2160
+        ]
+      ]
+    },
+    {
+      "seed": 2029,
+      "source_sha": "13c5837dcaea20e4cd34c30647e6b98761cf7a7325b8fb3dacbae971328d6967",
+      "union_hash": "34b641bf2a1eb659dc279ba76003f9397d5eb18c3ea8817ead67f59ac9d0087e",
+      "initial_shared": "78c20814cf3abd79e6203db18540fd63980aabbd3a13e3152894cc35c6dfcb4b",
+      "order": "e426884daf6822e9bdacc81f2d8c9dad498f28f3e21e52175fb1f7fca03c4acf",
+      "same_encoder_router": true,
+      "same_union": true,
+      "state_rotation_updates": [
+        [
+          1094,
+          2160,
+          2160,
+          2160,
+          2160
+        ],
+        [
+          1094,
+          2160,
+          2160,
+          2160,
+          2160
+        ]
+      ]
+    }
+  ],
+  "cache_profile": [
+    {
+      "seed": 2027,
+      "scope": "post_run_measurement_fit_and_select",
+      "device": "cuda",
+      "total_wall_seconds": 0.2734161000698805,
+      "encoding_seconds": 0.24778049951419234,
+      "payload_bytes": 1589248,
+      "original_disk_cache_writes": 0
+    },
+    {
+      "seed": 2028,
+      "scope": "post_run_measurement_fit_and_select",
+      "device": "cuda",
+      "total_wall_seconds": 0.23254400002770126,
+      "encoding_seconds": 0.18332950049079955,
+      "payload_bytes": 1589248,
+      "original_disk_cache_writes": 0
+    },
+    {
+      "seed": 2029,
+      "scope": "post_run_measurement_fit_and_select",
+      "device": "cuda",
+      "total_wall_seconds": 0.22101780003868043,
+      "encoding_seconds": 0.174136700341478,
+      "payload_bytes": 1589248,
+      "original_disk_cache_writes": 0
+    }
+  ]
+}

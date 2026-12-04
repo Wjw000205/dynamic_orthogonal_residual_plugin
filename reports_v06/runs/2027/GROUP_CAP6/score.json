@@ -1,0 +1,502 @@
+{
+  "status": "OK",
+  "base_mse": 0.26593782751584044,
+  "base_mae": 0.40623207516407717,
+  "raw_mse": 0.04782179557905508,
+  "raw_mae": 0.17038715235826185,
+  "gated_mse": 0.04782179557905508,
+  "gated_mae": 0.17038715235826185,
+  "raw_union_omission": 0.011810785823921048,
+  "raw_signal_error": 0.025325171803989254,
+  "gated_union_omission": 0.011810785823921048,
+  "gated_signal_error": 0.025325171803989254,
+  "gate": true,
+  "selection": {
+    "policy": "strict_positive_per_origin_S_select_v1",
+    "origin_hash": "61f3f6fd3aa109e05aa31cc4d74f333d17c8f73ced22284db2209e96a39884af",
+    "loss_hash": "f5dbe1a19b1c6839b1d531d499b77691c1be07af6b2dd28fd7d55bd7085d5e70",
+    "n": 512,
+    "base": 0.2713625279062446,
+    "raw": 0.05166221878988301,
+    "dependencies": "30e2bd7aaf4016a4353a1210f3bf48484f8b6cd31329d583ab887416ab409957",
+    "enabled": true,
+    "id": "c976c4e5be87a26ecda9ef140b2251ba17f546aff6b243527d56fa5f5f120969"
+  },
+  "dependency": "30e2bd7aaf4016a4353a1210f3bf48484f8b6cd31329d583ab887416ab409957",
+  "snapshot": "638e0a2f9331a9545c745fe4f0042bbdd0cf9c3c9e3d27ed5a04382a4f7b129c",
+  "origin_hash": "617852694512ab7162b6ea2fecf3b609d0ac973332b62372f6d231a9eb686998",
+  "fallback_counts": {
+    "0.0": 758,
+    "1.0": 10
+  },
+  "ood_n": 10,
+  "low_support_n": 0,
+  "score_seconds": 3.1700577000156045,
+  "prepare_seconds": 0.015518100000917912,
+  "latency": {
+    "strict_fast": {
+      "median_ms": 5.261099897325039,
+      "range_ms": [
+        5.074199987575412,
+        6.081199971958995
+      ],
+      "samples_ms": [
+        5.215399898588657,
+        5.1367999985814095,
+        5.074199987575412,
+        6.081199971958995,
+        5.516699980944395,
+        5.4802000522613525,
+        5.16210007481277,
+        5.1726000383496284,
+        5.1975001115351915,
+        5.442899884656072,
+        5.30679989606142,
+        5.644200136885047
+      ]
+    },
+    "prepared_fast": {
+      "median_ms": 4.116699914447963,
+      "range_ms": [
+        4.01080003939569,
+        4.641899839043617
+      ],
+      "samples_ms": [
+        4.299500025808811,
+        4.296799888834357,
+        4.422000143676996,
+        4.123399965465069,
+        4.063199972733855,
+        4.040900152176619,
+        4.059100057929754,
+        4.109999863430858,
+        4.01080003939569,
+        4.037000006064773,
+        4.501299932599068,
+        4.641899839043617
+      ]
+    },
+    "prepared_aux": {
+      "median_ms": 4.514849977567792,
+      "range_ms": [
+        4.3635000474751,
+        5.35030011087656
+      ],
+      "samples_ms": [
+        4.417800111696124,
+        4.61519998498261,
+        4.379400052130222,
+        4.3635000474751,
+        5.0171001348644495,
+        4.728999920189381,
+        4.820899805054069,
+        4.411600064486265,
+        4.565899958834052,
+        4.463799996301532,
+        4.423300037160516,
+        5.35030011087656
+      ]
+    }
+  },
+  "max_errors": {
+    "prepared_fast": 0.0,
+    "strict_fast": 0.0,
+    "prepared_prediction": 0.0,
+    "prepared_base_prediction": 0.0,
+    "prepared_raw_prediction": 0.0,
+    "prepared_candidate_predictions": 0.0,
+    "prepared_components": 0.0,
+    "prepared_raw_components": 0.0,
+    "prepared_coefficients": 0.0,
+    "prepared_raw_coefficients": 0.0,
+    "prepared_raw_geometry_columns": 0.0,
+    "prepared_geometry_columns": 0.0,
+    "prepared_routing_distance": 0.0,
+    "raw_delete": 1.054780346954054e-07,
+    "raw_add": 7.295679982366465e-08,
+    "raw_sum": 2.682209014892578e-07,
+    "raw_membership": 3.4235154000583634e-07,
+    "raw_coeff": 8.238155579931572e-08,
+    "raw_orthogonal": 5.870236146066077e-07,
+    "raw_risk_identity": 5.885429066598835e-07,
+    "gated_delete": 1.054780346954054e-07,
+    "gated_add": 7.295679982366465e-08,
+    "gated_sum": 2.682209014892578e-07,
+    "gated_membership": 3.4235154000583634e-07,
+    "gated_coeff": 8.238155579931572e-08,
+    "gated_orthogonal": 5.870236146066077e-07,
+    "gated_risk_identity": 5.885429066598835e-07
+  },
+  "components": [
+    {
+      "mode": "gated",
+      "slot": 0,
+      "n": 768,
+      "active_n": 768,
+      "output_nonzero_n": 768,
+      "gain_sum": 33.30579392298806,
+      "negative_n": 114,
+      "positive_n": 654,
+      "deleted_sum": 33.30579333367086,
+      "energy_sum": 34.77273250435993,
+      "gain_mean": 0.04336691917055737,
+      "deleted_mean": 0.04336691840321727,
+      "energy_mean": 0.04527699544838532
+    },
+    {
+      "mode": "gated",
+      "slot": 1,
+      "n": 768,
+      "active_n": 768,
+      "output_nonzero_n": 768,
+      "gain_sum": 32.965567765419024,
+      "negative_n": 92,
+      "positive_n": 676,
+      "deleted_sum": 32.96556650736083,
+      "energy_sum": 35.12609698673544,
+      "gain_mean": 0.04292391636122269,
+      "deleted_mean": 0.04292391472312609,
+      "energy_mean": 0.04573710545147844
+    },
+    {
+      "mode": "gated",
+      "slot": 2,
+      "n": 768,
+      "active_n": 768,
+      "output_nonzero_n": 768,
+      "gain_sum": 22.958646023743533,
+      "negative_n": 182,
+      "positive_n": 586,
+      "deleted_sum": 22.958645316251374,
+      "energy_sum": 21.57304650558078,
+      "gain_mean": 0.029894070343416058,
+      "deleted_mean": 0.02989406942220231,
+      "energy_mean": 0.02808990430414164
+    },
+    {
+      "mode": "gated",
+      "slot": 3,
+      "n": 768,
+      "active_n": 768,
+      "output_nonzero_n": 768,
+      "gain_sum": 23.53542065238279,
+      "negative_n": 145,
+      "positive_n": 623,
+      "deleted_sum": 23.535420061017895,
+      "energy_sum": 23.77568634920017,
+      "gain_mean": 0.030645078974456758,
+      "deleted_mean": 0.030645078204450383,
+      "energy_mean": 0.03095792493385439
+    },
+    {
+      "mode": "gated",
+      "slot": 4,
+      "n": 768,
+      "active_n": 768,
+      "output_nonzero_n": 768,
+      "gain_sum": 23.55491721392862,
+      "negative_n": 136,
+      "positive_n": 632,
+      "deleted_sum": 23.554917340328405,
+      "energy_sum": 24.01829429931876,
+      "gain_mean": 0.030670465122302887,
+      "deleted_mean": 0.030670465286885943,
+      "energy_mean": 0.03127382070223797
+    },
+    {
+      "mode": "gated",
+      "slot": 5,
+      "n": 768,
+      "active_n": 768,
+      "output_nonzero_n": 768,
+      "gain_sum": 31.192768543695813,
+      "negative_n": 124,
+      "positive_n": 644,
+      "deleted_sum": 31.192767976183813,
+      "energy_sum": 32.51088617839071,
+      "gain_mean": 0.04061558404127059,
+      "deleted_mean": 0.04061558330232267,
+      "energy_mean": 0.04233188304477958
+    },
+    {
+      "mode": "gated",
+      "slot": 6,
+      "n": 768,
+      "active_n": 0,
+      "output_nonzero_n": 0,
+      "gain_sum": 0.0,
+      "negative_n": 0,
+      "positive_n": 0,
+      "deleted_sum": 0.0,
+      "energy_sum": 0.0,
+      "gain_mean": 0.0,
+      "deleted_mean": 0.0,
+      "energy_mean": 0.0
+    },
+    {
+      "mode": "gated",
+      "slot": 7,
+      "n": 768,
+      "active_n": 0,
+      "output_nonzero_n": 0,
+      "gain_sum": 0.0,
+      "negative_n": 0,
+      "positive_n": 0,
+      "deleted_sum": 0.0,
+      "energy_sum": 0.0,
+      "gain_mean": 0.0,
+      "deleted_mean": 0.0,
+      "energy_mean": 0.0
+    },
+    {
+      "mode": "raw",
+      "slot": 0,
+      "n": 768,
+      "active_n": 768,
+      "output_nonzero_n": 768,
+      "gain_sum": 33.30579392298806,
+      "negative_n": 114,
+      "positive_n": 654,
+      "deleted_sum": 33.30579333367086,
+      "energy_sum": 34.77273250435993,
+      "gain_mean": 0.04336691917055737,
+      "deleted_mean": 0.04336691840321727,
+      "energy_mean": 0.04527699544838532
+    },
+    {
+      "mode": "raw",
+      "slot": 1,
+      "n": 768,
+      "active_n": 768,
+      "output_nonzero_n": 768,
+      "gain_sum": 32.965567765419024,
+      "negative_n": 92,
+      "positive_n": 676,
+      "deleted_sum": 32.96556650736083,
+      "energy_sum": 35.12609698673544,
+      "gain_mean": 0.04292391636122269,
+      "deleted_mean": 0.04292391472312609,
+      "energy_mean": 0.04573710545147844
+    },
+    {
+      "mode": "raw",
+      "slot": 2,
+      "n": 768,
+      "active_n": 768,
+      "output_nonzero_n": 768,
+      "gain_sum": 22.958646023743533,
+      "negative_n": 182,
+      "positive_n": 586,
+      "deleted_sum": 22.958645316251374,
+      "energy_sum": 21.57304650558078,
+      "gain_mean": 0.029894070343416058,
+      "deleted_mean": 0.02989406942220231,
+      "energy_mean": 0.02808990430414164
+    },
+    {
+      "mode": "raw",
+      "slot": 3,
+      "n": 768,
+      "active_n": 768,
+      "output_nonzero_n": 768,
+      "gain_sum": 23.53542065238279,
+      "negative_n": 145,
+      "positive_n": 623,
+      "deleted_sum": 23.535420061017895,
+      "energy_sum": 23.77568634920017,
+      "gain_mean": 0.030645078974456758,
+      "deleted_mean": 0.030645078204450383,
+      "energy_mean": 0.03095792493385439
+    },
+    {
+      "mode": "raw",
+      "slot": 4,
+      "n": 768,
+      "active_n": 768,
+      "output_nonzero_n": 768,
+      "gain_sum": 23.55491721392862,
+      "negative_n": 136,
+      "positive_n": 632,
+      "deleted_sum": 23.554917340328405,
+      "energy_sum": 24.01829429931876,
+      "gain_mean": 0.030670465122302887,
+      "deleted_mean": 0.030670465286885943,
+      "energy_mean": 0.03127382070223797
+    },
+    {
+      "mode": "raw",
+      "slot": 5,
+      "n": 768,
+      "active_n": 768,
+      "output_nonzero_n": 768,
+      "gain_sum": 31.192768543695813,
+      "negative_n": 124,
+      "positive_n": 644,
+      "deleted_sum": 31.192767976183813,
+      "energy_sum": 32.51088617839071,
+      "gain_mean": 0.04061558404127059,
+      "deleted_mean": 0.04061558330232267,
+      "energy_mean": 0.04233188304477958
+    },
+    {
+      "mode": "raw",
+      "slot": 6,
+      "n": 768,
+      "active_n": 0,
+      "output_nonzero_n": 0,
+      "gain_sum": 0.0,
+      "negative_n": 0,
+      "positive_n": 0,
+      "deleted_sum": 0.0,
+      "energy_sum": 0.0,
+      "gain_mean": 0.0,
+      "deleted_mean": 0.0,
+      "energy_mean": 0.0
+    },
+    {
+      "mode": "raw",
+      "slot": 7,
+      "n": 768,
+      "active_n": 0,
+      "output_nonzero_n": 0,
+      "gain_sum": 0.0,
+      "negative_n": 0,
+      "positive_n": 0,
+      "deleted_sum": 0.0,
+      "energy_sum": 0.0,
+      "gain_mean": 0.0,
+      "deleted_mean": 0.0,
+      "energy_mean": 0.0
+    }
+  ],
+  "usage": [
+    {
+      "mode": "gated",
+      "state": 0,
+      "ranks": "[2, 2, 1, 1, 1, 1, 0, 0]",
+      "structural_K": 6,
+      "total_R": 8,
+      "nonzero_K": 6,
+      "n": 10
+    },
+    {
+      "mode": "gated",
+      "state": 1,
+      "ranks": "[2, 2, 1, 1, 1, 1, 0, 0]",
+      "structural_K": 6,
+      "total_R": 8,
+      "nonzero_K": 6,
+      "n": 114
+    },
+    {
+      "mode": "gated",
+      "state": 2,
+      "ranks": "[2, 2, 1, 1, 1, 1, 0, 0]",
+      "structural_K": 6,
+      "total_R": 8,
+      "nonzero_K": 6,
+      "n": 142
+    },
+    {
+      "mode": "gated",
+      "state": 3,
+      "ranks": "[2, 2, 1, 1, 1, 1, 0, 0]",
+      "structural_K": 6,
+      "total_R": 8,
+      "nonzero_K": 6,
+      "n": 156
+    },
+    {
+      "mode": "gated",
+      "state": 4,
+      "ranks": "[2, 2, 1, 1, 1, 1, 0, 0]",
+      "structural_K": 6,
+      "total_R": 8,
+      "nonzero_K": 6,
+      "n": 346
+    },
+    {
+      "mode": "raw",
+      "state": 0,
+      "ranks": "[2, 2, 1, 1, 1, 1, 0, 0]",
+      "structural_K": 6,
+      "total_R": 8,
+      "nonzero_K": 6,
+      "n": 10
+    },
+    {
+      "mode": "raw",
+      "state": 1,
+      "ranks": "[2, 2, 1, 1, 1, 1, 0, 0]",
+      "structural_K": 6,
+      "total_R": 8,
+      "nonzero_K": 6,
+      "n": 114
+    },
+    {
+      "mode": "raw",
+      "state": 2,
+      "ranks": "[2, 2, 1, 1, 1, 1, 0, 0]",
+      "structural_K": 6,
+      "total_R": 8,
+      "nonzero_K": 6,
+      "n": 142
+    },
+    {
+      "mode": "raw",
+      "state": 3,
+      "ranks": "[2, 2, 1, 1, 1, 1, 0, 0]",
+      "structural_K": 6,
+      "total_R": 8,
+      "nonzero_K": 6,
+      "n": 156
+    },
+    {
+      "mode": "raw",
+      "state": 4,
+      "ranks": "[2, 2, 1, 1, 1, 1, 0, 0]",
+      "structural_K": 6,
+      "total_R": 8,
+      "nonzero_K": 6,
+      "n": 346
+    }
+  ],
+  "feature_rank": [
+    {
+      "slot": 0,
+      "component_rank": 2,
+      "feature_rank": 2,
+      "n": 768
+    },
+    {
+      "slot": 1,
+      "component_rank": 2,
+      "feature_rank": 2,
+      "n": 768
+    },
+    {
+      "slot": 2,
+      "component_rank": 1,
+      "feature_rank": 1,
+      "n": 768
+    },
+    {
+      "slot": 3,
+      "component_rank": 1,
+      "feature_rank": 1,
+      "n": 768
+    },
+    {
+      "slot": 4,
+      "component_rank": 1,
+      "feature_rank": 1,
+      "n": 768
+    },
+    {
+      "slot": 5,
+      "component_rank": 1,
+      "feature_rank": 1,
+      "n": 768
+    }
+  ]
+}
