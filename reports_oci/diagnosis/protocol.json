@@ -1,0 +1,15 @@
+{
+  "version": "oci-diagnostic-1",
+  "confirmation_seed": 593170281,
+  "training_seeds": [
+    2027,
+    2028,
+    2029
+  ],
+  "sample": "factorial_v02.generate(4, seed, core); original fit/select; one common 768-origin confirmation",
+  "intervention": "Only the component of the memory made by pooled cross-channel tokens changes. Multiply each channel-feature pair by a fixed Walsh sign at the original einsum. Target skip and the rest of the encoder are unchanged. No added parameters.",
+  "arms": "reuse original A24/full/local and old cap1/v05/mlp/aligned_mlp/ridge; train role A24 then full/local B24. Continue original and role selected A24 by 48 extra epochs at same AdamW settings with restarted optimizer, selecting epoch zero or best on select. A continuation is not uninterrupted 72-epoch training.",
+  "probes": "Fit centered ridge on fit only, predict four observable history factors plus their role contrast on select. Fixed lambda 1e-3 in standardized mean-square feature covariance. Inspect raw factors, per-channel tokens, pooled memory, Z, projected anchor.",
+  "evaluation": "new independent origins; signed state B, active four DCT coordinates and complement, total signal and observed risk, fit/select gaps; paired conditional origin intervals averaging seeds first; hold fitted model fixed for message/birth/radial knockouts. Do not select among arms on confirmation.",
+  "optimizer": "AdamW 0.002 weight_decay 0.0001; batch128; identical legacy minibatch sequence at A/B. No mu in training/selection."
+}

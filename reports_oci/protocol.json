@@ -1,0 +1,51 @@
+{
+  "version": "oci-v1",
+  "generator": "factorial_v02.generate(4, seed, 'core')",
+  "test_seed": 827461503,
+  "development_seed": 619872019,
+  "replicates": {
+    "2027": 2027,
+    "2028": 2028,
+    "2029": 2029,
+    "3101": 2027,
+    "3102": 2028
+  },
+  "primary": [
+    2027,
+    2028,
+    2029
+  ],
+  "dimensions": {
+    "patch": 8,
+    "width": 32,
+    "vector_features": 16,
+    "descriptor": 24,
+    "blocks": 2
+  },
+  "owner": "archived shared fixed CAP6 owner, rank 8",
+  "scale": "generator units, no rescaling",
+  "tau": 0.0001,
+  "batch": 128,
+  "epochs_A": 24,
+  "epochs_B": 24,
+  "epochs_mlp": 48,
+  "optimizer": "AdamW lr=0.002 weight_decay=0.0001",
+  "selection": "minimum select observed output MSE including epoch zero; identity gate if select base MSE <= selected raw MSE",
+  "arms": [
+    "initial",
+    "full",
+    "local",
+    "mlp",
+    "aligned_mlp",
+    "ridge",
+    "cap1",
+    "v05",
+    "shared",
+    "private",
+    "wide"
+  ],
+  "additional": "Predeclare no_birth, plain, frozen_mlp and K=1 on three primary fits if full beats initial on select for all three; no test-based changes. Reuse same A. No stage C in primary scores.",
+  "ridge": "lambda=0.001, fit observed time residuals by the sign of known B with four history aggregates matching the generator, then project to the routed U.",
+  "comparison": "768 independent common origins; average three matched geometry pairs per origin before paired interval. Extra initializations separately. Posthoc G in original owner grouping.",
+  "scope": "small first-round equal 576 optimizer updates for new full and direct. Historical training 2400 updates plus upstream training; report boundary trends without extending after test."
+}

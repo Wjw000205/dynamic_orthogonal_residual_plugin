@@ -1,0 +1,46 @@
+{
+  "checkpoint": "91b4b86da6f293694ce5ecffcdcfdfba4ea37ae6595dc1a417b1b0d663185635",
+  "sources": {
+    "samples": {
+      "fit": "dd1c0d5c9a35a43b49bf743bdcd3bde5c784725546d4430545bd0aab4e669591",
+      "select": "cc9af9dd6e8e29d87f09f2c575d0f6f0e5094acb24ad8885166304a962c47d3e"
+    },
+    "geometry": "d1ce9bafac14ba73f7214de0e651f6815db1e674b04ec49cc8c0101a43e8c18e",
+    "geometry_seed": 2027,
+    "plan": "e906158c6243b13ed0e7714c5a8795c7d1d5c472e5d760ed399c94cf0274e8ed",
+    "model_code": "5b7fdfc0b92662eb9029458a9f28644533a0b56f4ab0619292df9c65a5e2c4c2",
+    "trainer_code": "3c9663194703fdfd08f01f6177259645aa980892c46c767c5b7da91ba61b7df7",
+    "torch": "2.5.1+cu121",
+    "device": "NVIDIA GeForce RTX 4070 Ti SUPER"
+  },
+  "arm": "mlp",
+  "seed": 2027,
+  "best_select": 0.2240082323551178,
+  "enabled": true,
+  "best_epoch": 2,
+  "curve": [
+    {
+      "epoch": 0,
+      "fit": null,
+      "select": 0.2713625133037567
+    },
+    {
+      "epoch": 1,
+      "fit": 0.24617783725261688,
+      "select": 0.24985271692276
+    },
+    {
+      "epoch": 2,
+      "fit": 0.2257891148328781,
+      "select": 0.2240082323551178
+    }
+  ],
+  "steps": 24,
+  "seconds": 0.05230650003068149,
+  "preceding_seconds": 0.0,
+  "fit_parameters": 31754,
+  "frozen_parameters": 0,
+  "total_parameters": 31754,
+  "geometry_parameters": 0,
+  "anchor_sha": null
+}

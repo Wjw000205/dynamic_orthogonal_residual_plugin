@@ -1,0 +1,16 @@
+{
+  "version": "oci-budget-check-1",
+  "confirmation_seed": 741083629,
+  "training_seeds": [
+    2027,
+    2028,
+    2029
+  ],
+  "purpose": "After seeing the first diagnostic holdout, compare equal 576-update paths from the same selected A24, on another untouched common 768-origin confirmation.",
+  "new_arms": [
+    "plain_A48",
+    "role_A48",
+    "role_frozen_mlp"
+  ],
+  "procedure": "A48 continues the selected A24 encoder and initial head for 24 epochs with a fresh AdamW; curriculum, batch order and 25 validation candidates match B. Replay the first 24 epochs of previously saved 48-extra-epoch curves and assert validation parity. Frozen MLP uses the same selected role encoder and anchor, historical frozen_mlp control width and initialization. No new capacity search. Reuse initial, full, frozen_mlp, role_A, role_full, role_local, aligned_mlp, ridge, CAP1, v05. Lock all checkpoints before generating confirmation; conditional intervals over origins. No further model selection."
+}
