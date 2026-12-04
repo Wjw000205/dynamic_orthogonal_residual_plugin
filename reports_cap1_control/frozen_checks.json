@@ -1,0 +1,1463 @@
+[
+  {
+    "seed": 2027,
+    "selected_sha": "31f83d8567a73db0025b4b49fa29cdab3f8f4c5c624ed8a26dc5c49ae1bd58d9",
+    "before": {
+      "encoder": "fd8d6174eac5ea84b098fec0d349154a3bc0957c1e0feedf18f78596a26f4a07",
+      "router": "98bbcc4716fcbfc7b32e99aa04760b9faa868a1afeba45e03202d6cad80df6dd",
+      "union": "859fac85d5d77d03533cd8fb22f75fa7fcf93a45f8e3b01a4d893623368a7893",
+      "support": "670e06f798013af0d69aa38832e20909066e2610f2359a9ad963c6674d3f72ab",
+      "owner": "b109ea5eb8db6521392598ae1b0db7e97abcde65cb129c26d6340734905cd5c1",
+      "fallback": [
+        64,
+        "routed"
+      ],
+      "ranks": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "meta": {
+        "columns": [
+          "target",
+          "role2",
+          "role3",
+          "other"
+        ],
+        "targets": [
+          "target"
+        ],
+        "target_indices": [
+          0
+        ],
+        "scale": "generator_native",
+        "source_columns": [
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ]
+          ]
+        ],
+        "source_dependency": "4d57def2c985a533a651c17c6525db74baca1db9242d5f097ff8e2e0620c5696",
+        "source_selection": "edbf9d54ea9e5fe2448a35357e7b888e65b5ec0c4876fa247dd56b1637376586"
+      },
+      "config": {
+        "version": "0.2",
+        "seed": 2027,
+        "hidden_dim": 32,
+        "dropout": 0.1,
+        "local_length": 96,
+        "bins": 16,
+        "prototypes": 4,
+        "context_window": null,
+        "min_support": 64,
+        "ood_quantile": 0.99,
+        "filter_geometry_ood": true,
+        "rank_cap": 8,
+        "pseudocount": 128.0,
+        "penalty": 0.001,
+        "refine_steps": 20,
+        "full_horizon": 192,
+        "dct_dim": 64,
+        "geometry_dtype": "float64",
+        "cross_view": "identity",
+        "identity_dim": 8,
+        "random_control_stream": "spawned",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 64,
+        "epochs": 100,
+        "patience": 10,
+        "block_length": null,
+        "min_blocks": 8,
+        "bootstrap": 200,
+        "stability_quantile": 0.95
+      }
+    },
+    "after": {
+      "encoder": "fd8d6174eac5ea84b098fec0d349154a3bc0957c1e0feedf18f78596a26f4a07",
+      "router": "98bbcc4716fcbfc7b32e99aa04760b9faa868a1afeba45e03202d6cad80df6dd",
+      "union": "859fac85d5d77d03533cd8fb22f75fa7fcf93a45f8e3b01a4d893623368a7893",
+      "support": "670e06f798013af0d69aa38832e20909066e2610f2359a9ad963c6674d3f72ab",
+      "owner": "b109ea5eb8db6521392598ae1b0db7e97abcde65cb129c26d6340734905cd5c1",
+      "fallback": [
+        64,
+        "routed"
+      ],
+      "ranks": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "meta": {
+        "columns": [
+          "target",
+          "role2",
+          "role3",
+          "other"
+        ],
+        "targets": [
+          "target"
+        ],
+        "target_indices": [
+          0
+        ],
+        "scale": "generator_native",
+        "source_columns": [
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ]
+          ]
+        ],
+        "source_dependency": "4d57def2c985a533a651c17c6525db74baca1db9242d5f097ff8e2e0620c5696",
+        "source_selection": "edbf9d54ea9e5fe2448a35357e7b888e65b5ec0c4876fa247dd56b1637376586"
+      },
+      "config": {
+        "version": "0.2",
+        "seed": 2027,
+        "hidden_dim": 32,
+        "dropout": 0.1,
+        "local_length": 96,
+        "bins": 16,
+        "prototypes": 4,
+        "context_window": null,
+        "min_support": 64,
+        "ood_quantile": 0.99,
+        "filter_geometry_ood": true,
+        "rank_cap": 8,
+        "pseudocount": 128.0,
+        "penalty": 0.001,
+        "refine_steps": 20,
+        "full_horizon": 192,
+        "dct_dim": 64,
+        "geometry_dtype": "float64",
+        "cross_view": "identity",
+        "identity_dim": 8,
+        "random_control_stream": "spawned",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 64,
+        "epochs": 100,
+        "patience": 10,
+        "block_length": null,
+        "min_blocks": 8,
+        "bootstrap": 200,
+        "stability_quantile": 0.95
+      }
+    },
+    "rotations_max_abs": 0.0,
+    "risk_identity": 0.0,
+    "shared_gradient_max": 2.7299392968416214e-08,
+    "membership": 1.1920928955078125e-07,
+    "within_component_basis": 1.1146068572998047e-05
+  },
+  {
+    "seed": 2028,
+    "selected_sha": "ac6a2b93c29b55f7da7f3922594e652edc998bf5cdb1d5dcd9aa6c129f87cf38",
+    "before": {
+      "encoder": "49376a6636a1f95b48ce444e9ccd0793d62cb4f3e632cfb79cd53c2a91bb8152",
+      "router": "213c51a4501351486f7642f1419fac795d7960f4a0610da5fbca36c338204cc8",
+      "union": "3896641eb0a000a03365cce276a75e4ec666d3faef33354440190377725986fa",
+      "support": "2098bef72ee839b7e1f7b9b557c335ea4d975136a7e18ffcdd40afa3d05b04af",
+      "owner": "b109ea5eb8db6521392598ae1b0db7e97abcde65cb129c26d6340734905cd5c1",
+      "fallback": [
+        64,
+        "routed"
+      ],
+      "ranks": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "meta": {
+        "columns": [
+          "target",
+          "role2",
+          "role3",
+          "other"
+        ],
+        "targets": [
+          "target"
+        ],
+        "target_indices": [
+          0
+        ],
+        "scale": "generator_native",
+        "source_columns": [
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ]
+          ]
+        ],
+        "source_dependency": "e4ed34f4c1933d94b558c4a7ec454a47fbb236c3b60254d6170ca742fd74dcd6",
+        "source_selection": "f251a11e2da36f82accdec8294e58d5867cf7725335c9aa55441aa72863d3718"
+      },
+      "config": {
+        "version": "0.2",
+        "seed": 2028,
+        "hidden_dim": 32,
+        "dropout": 0.1,
+        "local_length": 96,
+        "bins": 16,
+        "prototypes": 4,
+        "context_window": null,
+        "min_support": 64,
+        "ood_quantile": 0.99,
+        "filter_geometry_ood": true,
+        "rank_cap": 8,
+        "pseudocount": 128.0,
+        "penalty": 0.001,
+        "refine_steps": 20,
+        "full_horizon": 192,
+        "dct_dim": 64,
+        "geometry_dtype": "float64",
+        "cross_view": "identity",
+        "identity_dim": 8,
+        "random_control_stream": "spawned",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 64,
+        "epochs": 100,
+        "patience": 10,
+        "block_length": null,
+        "min_blocks": 8,
+        "bootstrap": 200,
+        "stability_quantile": 0.95
+      }
+    },
+    "after": {
+      "encoder": "49376a6636a1f95b48ce444e9ccd0793d62cb4f3e632cfb79cd53c2a91bb8152",
+      "router": "213c51a4501351486f7642f1419fac795d7960f4a0610da5fbca36c338204cc8",
+      "union": "3896641eb0a000a03365cce276a75e4ec666d3faef33354440190377725986fa",
+      "support": "2098bef72ee839b7e1f7b9b557c335ea4d975136a7e18ffcdd40afa3d05b04af",
+      "owner": "b109ea5eb8db6521392598ae1b0db7e97abcde65cb129c26d6340734905cd5c1",
+      "fallback": [
+        64,
+        "routed"
+      ],
+      "ranks": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "meta": {
+        "columns": [
+          "target",
+          "role2",
+          "role3",
+          "other"
+        ],
+        "targets": [
+          "target"
+        ],
+        "target_indices": [
+          0
+        ],
+        "scale": "generator_native",
+        "source_columns": [
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ]
+          ]
+        ],
+        "source_dependency": "e4ed34f4c1933d94b558c4a7ec454a47fbb236c3b60254d6170ca742fd74dcd6",
+        "source_selection": "f251a11e2da36f82accdec8294e58d5867cf7725335c9aa55441aa72863d3718"
+      },
+      "config": {
+        "version": "0.2",
+        "seed": 2028,
+        "hidden_dim": 32,
+        "dropout": 0.1,
+        "local_length": 96,
+        "bins": 16,
+        "prototypes": 4,
+        "context_window": null,
+        "min_support": 64,
+        "ood_quantile": 0.99,
+        "filter_geometry_ood": true,
+        "rank_cap": 8,
+        "pseudocount": 128.0,
+        "penalty": 0.001,
+        "refine_steps": 20,
+        "full_horizon": 192,
+        "dct_dim": 64,
+        "geometry_dtype": "float64",
+        "cross_view": "identity",
+        "identity_dim": 8,
+        "random_control_stream": "spawned",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 64,
+        "epochs": 100,
+        "patience": 10,
+        "block_length": null,
+        "min_blocks": 8,
+        "bootstrap": 200,
+        "stability_quantile": 0.95
+      }
+    },
+    "rotations_max_abs": 0.0,
+    "risk_identity": 3.725290298461914e-09,
+    "shared_gradient_max": 1.30385160446167e-08,
+    "membership": 2.384185791015625e-07,
+    "within_component_basis": 4.5299530029296875e-06
+  },
+  {
+    "seed": 2029,
+    "selected_sha": "464be6098ce492add3d40a67cd4adce7bef84c6d682b5068a6c5b5363755c475",
+    "before": {
+      "encoder": "7e5a53eadc6ef57ab1aa03bd540b662ca2360c25398719255d9913c7f9941000",
+      "router": "55323cecaa5cf274c9530ba148ae3ac4210bd1c7d9eb00ed55b8e76585511451",
+      "union": "34b641bf2a1eb659dc279ba76003f9397d5eb18c3ea8817ead67f59ac9d0087e",
+      "support": "b13fc87d1e7dddbbb0600bbdbc3a6d5ae7ea6e9bbb50a6f0353c9669067a4f7b",
+      "owner": "b109ea5eb8db6521392598ae1b0db7e97abcde65cb129c26d6340734905cd5c1",
+      "fallback": [
+        64,
+        "routed"
+      ],
+      "ranks": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "meta": {
+        "columns": [
+          "target",
+          "role2",
+          "role3",
+          "other"
+        ],
+        "targets": [
+          "target"
+        ],
+        "target_indices": [
+          0
+        ],
+        "scale": "generator_native",
+        "source_columns": [
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ]
+          ]
+        ],
+        "source_dependency": "affc142129d05dd0d374b6ab7bce4ef1a72f3202c91e9df2aa83d2ee6cc32219",
+        "source_selection": "2f5d016adac0d7be010ec9b74decaa1d108ed20d8db5c9855bb42745c530739a"
+      },
+      "config": {
+        "version": "0.2",
+        "seed": 2029,
+        "hidden_dim": 32,
+        "dropout": 0.1,
+        "local_length": 96,
+        "bins": 16,
+        "prototypes": 4,
+        "context_window": null,
+        "min_support": 64,
+        "ood_quantile": 0.99,
+        "filter_geometry_ood": true,
+        "rank_cap": 8,
+        "pseudocount": 128.0,
+        "penalty": 0.001,
+        "refine_steps": 20,
+        "full_horizon": 192,
+        "dct_dim": 64,
+        "geometry_dtype": "float64",
+        "cross_view": "identity",
+        "identity_dim": 8,
+        "random_control_stream": "spawned",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 64,
+        "epochs": 100,
+        "patience": 10,
+        "block_length": null,
+        "min_blocks": 8,
+        "bootstrap": 200,
+        "stability_quantile": 0.95
+      }
+    },
+    "after": {
+      "encoder": "7e5a53eadc6ef57ab1aa03bd540b662ca2360c25398719255d9913c7f9941000",
+      "router": "55323cecaa5cf274c9530ba148ae3ac4210bd1c7d9eb00ed55b8e76585511451",
+      "union": "34b641bf2a1eb659dc279ba76003f9397d5eb18c3ea8817ead67f59ac9d0087e",
+      "support": "b13fc87d1e7dddbbb0600bbdbc3a6d5ae7ea6e9bbb50a6f0353c9669067a4f7b",
+      "owner": "b109ea5eb8db6521392598ae1b0db7e97abcde65cb129c26d6340734905cd5c1",
+      "fallback": [
+        64,
+        "routed"
+      ],
+      "ranks": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "meta": {
+        "columns": [
+          "target",
+          "role2",
+          "role3",
+          "other"
+        ],
+        "targets": [
+          "target"
+        ],
+        "target_indices": [
+          0
+        ],
+        "scale": "generator_native",
+        "source_columns": [
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ]
+          ]
+        ],
+        "source_dependency": "affc142129d05dd0d374b6ab7bce4ef1a72f3202c91e9df2aa83d2ee6cc32219",
+        "source_selection": "2f5d016adac0d7be010ec9b74decaa1d108ed20d8db5c9855bb42745c530739a"
+      },
+      "config": {
+        "version": "0.2",
+        "seed": 2029,
+        "hidden_dim": 32,
+        "dropout": 0.1,
+        "local_length": 96,
+        "bins": 16,
+        "prototypes": 4,
+        "context_window": null,
+        "min_support": 64,
+        "ood_quantile": 0.99,
+        "filter_geometry_ood": true,
+        "rank_cap": 8,
+        "pseudocount": 128.0,
+        "penalty": 0.001,
+        "refine_steps": 20,
+        "full_horizon": 192,
+        "dct_dim": 64,
+        "geometry_dtype": "float64",
+        "cross_view": "identity",
+        "identity_dim": 8,
+        "random_control_stream": "spawned",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 64,
+        "epochs": 100,
+        "patience": 10,
+        "block_length": null,
+        "min_blocks": 8,
+        "bootstrap": 200,
+        "stability_quantile": 0.95
+      }
+    },
+    "rotations_max_abs": 0.0,
+    "risk_identity": 0.0,
+    "shared_gradient_max": 2.9045622795820236e-08,
+    "membership": 1.7881393432617188e-07,
+    "within_component_basis": 2.759695053100586e-05
+  }
+]

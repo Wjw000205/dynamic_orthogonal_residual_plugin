@@ -1,0 +1,41 @@
+{
+  "protocol_sha": "ad874e47349941db8e0c97c9be7c10bf371ec7fd0cc6718944304b162a791636",
+  "baseline": "8235a7842df59bf7732713b3c3a2191047e1df09",
+  "seeds": [
+    2027,
+    2028,
+    2029
+  ],
+  "fresh_seed": 319872019,
+  "arms": [
+    "cap1_fixed",
+    "cap6_fixed",
+    "cap6_rotated",
+    "v05_space"
+  ],
+  "horizon": 16,
+  "rank": 8,
+  "max_components": 8,
+  "cap": 1,
+  "optimizer": "AdamW",
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "eps": 1e-08,
+  "batch": 64,
+  "epochs": 100,
+  "init_offset": 6000,
+  "order_offset": 6100,
+  "train_rotations": false,
+  "dtype": "float32",
+  "python": "3.10.19",
+  "os": "Windows-10-10.0.26300-SP0",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "device": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "history_hardware": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "history_torch": "2.5.1+cu121"
+}
