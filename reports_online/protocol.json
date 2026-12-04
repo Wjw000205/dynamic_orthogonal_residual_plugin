@@ -1,0 +1,69 @@
+{
+  "version": "gain-online-v4",
+  "parent": "5c73e93cf3daab7dd29260aae0279d6edabcf53b plus local reports_cal gain-cal-v3",
+  "months": [
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12"
+  ],
+  "warm": [
+    "2024-10",
+    "2024-11",
+    "2024-12"
+  ],
+  "seeds": [
+    2027,
+    2028,
+    2029
+  ],
+  "data": "2025 WS Beutenberg Weather DLinear. L336 H96 C21. Month starts at first label tick, first new label Jan 1 00:10. Complete histories and labels within evaluation rules of v3. Missing windows cannot settle. All times integer 10-minute ticks. Past observed labels allowed for subsequent months.",
+  "training": "Same 384 pre-month fit windows, frozen DLinear and scaler, shared newly fitted expert pool, 6 epochs batch16, 4 ridge penalties, MLP, TCN. Same 4 calibration periods, v2 geometry and v3 attenuation frozen from 2023. No 2025 tuning. Lock all monthly initial decisions before scoring.",
+  "primary": "Online dynamic vs cal, cal_ridge, ridge_constant and base. Also compare online_ridge vs cal_ridge. MSE primary, MAE secondary. Report all seeds and months. Stable improvement requires positive annual difference for all seeds, majority of months, and positive gain after dropping any one month. Also show month-block sensitivity and months losing. Test stability against each comparator separately.",
+  "static": [
+    "cal",
+    "cal_ridge",
+    "ridge_constant",
+    "soft",
+    "soft_ridge",
+    "cal_fixed"
+  ],
+  "constant": "Use the single 2023 multiplier already fitted for soft_ridge in reports_cal/attenuation.json, all bands, no 2025 fitting.",
+  "online": {
+    "online": [
+      "cal",
+      "family"
+    ],
+    "online_ridge": [
+      "cal_ridge",
+      "family"
+    ],
+    "pooled": [
+      "cal",
+      "pooled"
+    ],
+    "slow": [
+      "cal",
+      "slow"
+    ],
+    "fast": [
+      "cal",
+      "fast"
+    ],
+    "online_constant": [
+      "ridge_constant",
+      "family"
+    ]
+  },
+  "policy": "Monthly reset. Only update low DCT 0:8 groups. Keep static high. Group alpha blends static prior and clipped live cross/power. All fully settled same-month forecasts at s+96<=t, weight 2^(-(t-s-96)/288)/96. Blend weight mass/(mass+prior horizons). Family ridge 4, neural 1. Pooled 2 both, slow 4 both, fast 1 both. Zero power uses prior, off action remains off. No future labels in current forecast.",
+  "statistics": "Paired by origin, seeds averaged before resampling. Within-month 96-step moving blocks on continuous runs >=192, 2000 draws. Additional paired resampling of whole months, 10000 draws, exploratory given only 12 months. Leave each month out of aggregation. No-rain sensitivity.",
+  "ceiling": "Recompute the same full-pool monthly hindsight oracle for comparable capture ratios. It does not bound online. Also report capture relative to valid relaxed online bound (full low observed energy plus high pointwise best per coordinate) and diagnostic attainable per-origin scale oracle with the exact same actions and high coefficients fixed. Ratios of aggregate gains. No known signal mean."
+}

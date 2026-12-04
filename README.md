@@ -6,6 +6,22 @@
 
 ## 固定联合空间的系数读出
 
+**2025 年低频在线校准** · [滚动实训与稳定性诊断](reports_online/README.md)。在 46,961 个新起点上，在线限岭相对原限岭在 9 个月改善，三个 seed 全年均改善。按旧月度参照多兑现约 2.89 个百分点。另列适用于在线方案的上界、[逐 seed 结果](reports_online/tables.md)和[带延迟结算的推理入口](reports_online/runtime.md)。
+
+**2024 年分频校准实训** · [不确定性、跨时段稳定性与修正过大诊断](reports_cal/README.md)。在 47,039 个新起点上，动态方案多兑现约 5.93 个百分点，校准后的限岭方案达到约 68.8%。改善集中在 9 月，复杂校准尚未稳定胜过常数收缩。见[逐月和逐 seed 结果](reports_cal/tables.md)、[推理入口](reports_cal/runtime.md)和[复现说明](reports_cal/reproduce.md)。
+
+**2023 年连续收缩实训** · [跨月校准、专家重选与连续收缩](reports_soft/README.md)在 50,985 个新起点上将旧动态 MSE 从 0.304807 降至 0.300908。统一连续上界下的兑现率从约 42.27% 提高到 52.19%。同规则固定分组均值略好，限岭重选取得最低 MSE。另附[真实缺段回顾](reports_soft/historical_missing/README.md)、[逐 seed 评分](reports_soft/tables.md)和[推理入口](reports_soft/runtime.md)。
+
+**2022 新月份实训** · [多时段收益矩阵动态正交分解](reports_gain/README.md)按月和目标自适应选择分组、秩、专家与开关，保留全部高频候选。Weather DLinear 全年 44,338 个起点上，主模型 MSE 改善 2.51%，兑现同池事后最优收益约 23.83%。去掉额外开关的固定分组取得更低的平均 MSE。[逐 seed 和月度对照](reports_gain/tables.md) · [推理接口](reports_gain/runtime.md) · [复算步骤](reports_gain/reproduce.md)
+
+[正交分组收益与上界](reports_adaptive/ceiling/README.md)枚举 128 种连续切分，复算原双 TCN 的最优正交开关，并给出固定八维空间内多候选任意旋转的数值上下界。分别报告仅使用历史信息的结果和读取评价标签的事后参照。
+
+[低频细分与高频保留实验](reports_adaptive/frequency/README.md)核算真实残差频谱。固定原秩时，三头 TCN 未稳定胜过双头。在另一套 8 维低频空间中，分别选择正则和开关改善了岭回归。附逐频带收益、六折权重及推理入口。
+
+后续[独立训练和残差拆分审计](reports_adaptive/split_audit/README.md)复核了逐头梯度、独立选轮和按路由隔离权重。保持联合空间和秩不变时，重新分配水平与形状方向改善了原双 TCN。按目标通道选择预测器也显示收益。异构时间子空间匹配仍需新时段验证。
+
+Weather 2021 年 7–12 月已完成自适应 K、异构预测器与逐子空间开关的六折实训。相对固定两组的改善主要来自合并为一组。异构匹配未显示稳定增益，逐组开关改善 MAE 但牺牲部分 MSE 收益。[实验与归因](reports_adaptive/README.md) · [逐 seed 结果](reports_adaptive/tables.md) · [单组补充对照](reports_adaptive/posthoc_k1.md) · [复现与推理](reports_adaptive/reproduce.md)
+
 Weather 同站 2021 年 2–6 月的五折滚动实训已比较仅径向、仅切向、联合和同预算 MLP。三 seed 均未出现五个月持续正收益的分支；仅切向的平均 MSE 在插件中最低，冻结 DLinear 的全期平均 MSE 更低。[逐 seed 结果与方向分解](reports_weather_split/README.md) · [复现命令](reports_weather_split/reproduce.md)
 
 Weather 的独立有界交互版本在原失败批次上通过了同权重复核。三个种子均完成原学习率重训，但验证仍选回初始头；多时段门控在后续评价时全部关闭。[修复、同预算对照与时间校准](reports_weather_stability/README.md)

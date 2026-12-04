@@ -1,0 +1,117 @@
+{
+  "inputs": {
+    "fold": "2025-12",
+    "seed": 2029,
+    "code": {
+      "train_online.py": "74fbb9f81f52919469b45583016725eb68b6e0b6dee5ad7f25e50fb85e988bfb",
+      "online_data.py": "47f6d6dfbaecd2fde78d988ca7d4891fae74973154105dcdb6a24a3ad7665060",
+      "gain_data.py": "a9d360f3350d97b386a72fad07b2d2b4c881f32810db59dde28c5f3512683892",
+      "gain_heads.py": "450d73dc748eb490db90aa6c36e30a263d201c58dbd02a4a5c03f7bfab7523ed",
+      "orthogonal_bands.py": "364da6d01dc7ce6c989ead80abd6b3641bca7dac3fea7cbc29369fd684a41379"
+    },
+    "windows": "7930c1c09bf2e67f333e8fb3fa6af20e07aea848b4c71f9e4df2408219f91079",
+    "timeline": "452fb6c3e67b8e52a6e6c731313eacd5381e23b88724284bbe34c6533ecc28f2"
+  },
+  "stats": {
+    "version": "gain-heads-1",
+    "seed": 2029,
+    "n_fit": 384,
+    "device": "cuda:0",
+    "torch": "2.5.1+cu121",
+    "lambdas": [
+      100.0,
+      10.0,
+      1.0,
+      0.1
+    ],
+    "params": {
+      "off": 0,
+      "ridge100": 872928,
+      "ridge10": 872928,
+      "ridge1": 872928,
+      "ridge0.1": 872928,
+      "mlp": 17024,
+      "tcn": 14722
+    },
+    "ridge_seconds": 0.061642799992114305,
+    "mlp": {
+      "init_seed": 2029,
+      "order_seed": 11220,
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "clip_norm": 1.0,
+      "batch": 16,
+      "selected_epoch": 6,
+      "steps": 144,
+      "curve": [
+        {
+          "epoch": 1,
+          "fit_mse": 0.1583585493887464
+        },
+        {
+          "epoch": 2,
+          "fit_mse": 0.1560359625145793
+        },
+        {
+          "epoch": 3,
+          "fit_mse": 0.153206806940337
+        },
+        {
+          "epoch": 4,
+          "fit_mse": 0.15138551065077382
+        },
+        {
+          "epoch": 5,
+          "fit_mse": 0.149815973204871
+        },
+        {
+          "epoch": 6,
+          "fit_mse": 0.14858044528712827
+        }
+      ],
+      "seconds": 0.3196979002095759
+    },
+    "tcn": {
+      "init_seed": 2030,
+      "order_seed": 11220,
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "clip_norm": 1.0,
+      "batch": 16,
+      "selected_epoch": 6,
+      "steps": 144,
+      "curve": [
+        {
+          "epoch": 1,
+          "fit_mse": 0.16204078899075586
+        },
+        {
+          "epoch": 2,
+          "fit_mse": 0.16139466129243374
+        },
+        {
+          "epoch": 3,
+          "fit_mse": 0.15981310109297434
+        },
+        {
+          "epoch": 4,
+          "fit_mse": 0.1584938745945692
+        },
+        {
+          "epoch": 5,
+          "fit_mse": 0.15642868479092914
+        },
+        {
+          "epoch": 6,
+          "fit_mse": 0.15446618478745222
+        }
+      ],
+      "seconds": 0.8861737998668104
+    },
+    "seconds": 1.2679677999112755
+  },
+  "heads_sha": "a5cdb1d7a369c9a496207e9554c397ecb982e472e6486a443c26e0c2e26e218f",
+  "ridge_sha": "ec29610550dc2407d166f77db15f6e956a3b93dce35d5487d5408d463f0175db"
+}

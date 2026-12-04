@@ -1,0 +1,564 @@
+{
+  "status": "passed",
+  "torch": "2.5.1+cu121",
+  "base_device": "cuda:0",
+  "plugin_device": "cpu",
+  "restore_before_index": 96,
+  "tolerance_atol_rtol": {
+    "alpha": [
+      2e-05,
+      0.0
+    ],
+    "mass": [
+      1e-12,
+      0.0
+    ],
+    "risk": [
+      1e-07,
+      2e-05
+    ],
+    "reconstruction": [
+      1e-10,
+      0.0
+    ]
+  },
+  "files": {
+    "reports_online\\policy_lock.json": "2a1ab6b5a10aaabcc54d6d32434cc8ed2c21899b98f4ff232e9561b08b038737",
+    "reports_online/2025-01/origins.csv.gz": "807f1a214c9bc767fde2e012577ac0ae93e21f59f106b5d9495002e00c0c117d",
+    "reports_online/2025-01/2027/trace.npz": "662ef896bb8dbe264f15134d3a9d48e0574944591cc4565a1669e5fc90906547",
+    "reports_online/2025-01/2028/trace.npz": "c99bf4850413f28397113ab1091132c7a8f5a2e2562a994e4f2c3c0b31ae1bbf",
+    "reports_online/2025-01/2029/trace.npz": "c1f2b2fd6c47175de05a4c1fff6102c22ea5f9d9983a0e404a5168639ce8b804",
+    "reports_online/2025-06/origins.csv.gz": "66d594288d6eeca7009a2ea638f961a35990218fcc3c5945cf31acbbd9932af3",
+    "reports_online/2025-06/2027/trace.npz": "4279026721a6e5dfb176f7bd3c9c552fb4165ab46219bb158a5c068a7a7b9c14",
+    "reports_online/2025-06/2028/trace.npz": "ad4166e66633594c21961bd9c6b31523bb85593acdd8c9aae56e728268c5ba65",
+    "reports_online/2025-06/2029/trace.npz": "778fee2d2a5dcfbc75c926dd3b637e65baccc0397be8771a8203878deba6a1f4"
+  },
+  "sources": {
+    "check_online_runtime.py": "e32933b67ab67ccbd35d17dedb7a71f0fb0231dfced0f31e06adaaf2baff1171",
+    "online_runtime.py": "0295418e8200ce80bef8244713af3ec7659d2f574b1150d1dc677377d50191b9",
+    "online_policy.py": "ba066f94e9ac99f89aa6c517b594f4357432363f93a1dd3390f311d43be0a796",
+    "score_online.py": "09af945b02b8f01b997130e21e542381e56604a4c76fe4c103dcf238aa8e6543",
+    "online_data.py": "47f6d6dfbaecd2fde78d988ca7d4891fae74973154105dcdb6a24a3ad7665060",
+    "gain_heads.py": "450d73dc748eb490db90aa6c36e30a263d201c58dbd02a4a5c03f7bfab7523ed",
+    "gain_runtime.py": "21d556dce99a82445d6538578d614e4afc9d46d44925d8d900839d41419ed237",
+    "cal_runtime.py": "c6fbd5ccadf8832c2b5ce20be468698e70b82e53abc7f17274d9ea46cd628541",
+    "soft_runtime.py": "02a493046dfb4b14d8490556f08257df68aac5f5dbccaa57470da0457a591419",
+    "orthogonal_bands.py": "364da6d01dc7ce6c989ead80abd6b3641bca7dac3fea7cbc29369fd684a41379"
+  },
+  "rows": [
+    {
+      "month": "2025-01",
+      "seed": 2027,
+      "arm": "online",
+      "origins": 193,
+      "first": 2892817,
+      "last": 2893009,
+      "settled": 97,
+      "missing_ticks": 0,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 2.990625817544945e-07,
+        "reconstruction": 1.2212453270876722e-15,
+        "mse": 7.57997531408705e-09,
+        "mae": 1.7118321204989684e-09,
+        "no_rain_mse": 7.936121648732808e-09,
+        "no_rain_mae": 1.7735824475728634e-09
+      }
+    },
+    {
+      "month": "2025-01",
+      "seed": 2027,
+      "arm": "online_ridge",
+      "origins": 193,
+      "first": 2892817,
+      "last": 2893009,
+      "settled": 97,
+      "missing_ticks": 0,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 6.661338147750939e-16,
+        "reconstruction": 1.3322676295501878e-15,
+        "mse": 3.3306690738754696e-16,
+        "mae": 1.6653345369377348e-16,
+        "no_rain_mse": 3.3306690738754696e-16,
+        "no_rain_mae": 1.6653345369377348e-16
+      }
+    },
+    {
+      "month": "2025-01",
+      "seed": 2027,
+      "arm": "pooled",
+      "origins": 193,
+      "first": 2892817,
+      "last": 2893009,
+      "settled": 97,
+      "missing_ticks": 0,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 1.7857234690943358e-07,
+        "reconstruction": 1.7763568394002505e-15,
+        "mse": 7.57997531408705e-09,
+        "mae": 1.6694333693223484e-09,
+        "no_rain_mse": 7.936121648732808e-09,
+        "no_rain_mae": 1.7294067289341797e-09
+      }
+    },
+    {
+      "month": "2025-01",
+      "seed": 2027,
+      "arm": "slow",
+      "origins": 193,
+      "first": 2892817,
+      "last": 2893009,
+      "settled": 97,
+      "missing_ticks": 0,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 9.888898111487521e-08,
+        "reconstruction": 1.2212453270876722e-15,
+        "mse": 7.57997531408705e-09,
+        "mae": 1.6325869545141813e-09,
+        "no_rain_mse": 7.936121648732808e-09,
+        "no_rain_mae": 1.6909096900441511e-09
+      }
+    },
+    {
+      "month": "2025-01",
+      "seed": 2027,
+      "arm": "fast",
+      "origins": 193,
+      "first": 2892817,
+      "last": 2893009,
+      "settled": 97,
+      "missing_ticks": 0,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 2.990625817544945e-07,
+        "reconstruction": 1.7763568394002505e-15,
+        "mse": 7.57997531408705e-09,
+        "mae": 1.7196409851649719e-09,
+        "no_rain_mse": 7.936121648732808e-09,
+        "no_rain_mae": 1.7817816666543251e-09
+      }
+    },
+    {
+      "month": "2025-01",
+      "seed": 2027,
+      "arm": "online_constant",
+      "origins": 193,
+      "first": 2892817,
+      "last": 2893009,
+      "settled": 97,
+      "missing_ticks": 0,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 6.661338147750939e-16,
+        "reconstruction": 1.3322676295501878e-15,
+        "mse": 3.3306690738754696e-16,
+        "mae": 1.6653345369377348e-16,
+        "no_rain_mse": 2.220446049250313e-16,
+        "no_rain_mae": 1.6653345369377348e-16
+      }
+    },
+    {
+      "month": "2025-01",
+      "seed": 2028,
+      "arm": "online",
+      "origins": 193,
+      "first": 2892817,
+      "last": 2893009,
+      "settled": 97,
+      "missing_ticks": 0,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 8.315809929548834e-08,
+        "reconstruction": 1.3322676295501878e-15,
+        "mse": 8.000704765365185e-09,
+        "mae": 3.17369108771004e-09,
+        "no_rain_mse": 8.374467563854182e-09,
+        "no_rain_mae": 3.3349656924919202e-09
+      }
+    },
+    {
+      "month": "2025-01",
+      "seed": 2028,
+      "arm": "online_ridge",
+      "origins": 193,
+      "first": 2892817,
+      "last": 2893009,
+      "settled": 97,
+      "missing_ticks": 0,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 6.661338147750939e-16,
+        "reconstruction": 1.4432899320127035e-15,
+        "mse": 3.3306690738754696e-16,
+        "mae": 1.6653345369377348e-16,
+        "no_rain_mse": 2.220446049250313e-16,
+        "no_rain_mae": 1.6653345369377348e-16
+      }
+    },
+    {
+      "month": "2025-01",
+      "seed": 2028,
+      "arm": "pooled",
+      "origins": 193,
+      "first": 2892817,
+      "last": 2893009,
+      "settled": 97,
+      "missing_ticks": 0,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 4.965427927161592e-08,
+        "reconstruction": 2.6645352591003757e-15,
+        "mse": 8.000704765365185e-09,
+        "mae": 3.0043734722262627e-09,
+        "no_rain_mse": 8.374467563854182e-09,
+        "no_rain_mae": 3.156634620360421e-09
+      }
+    },
+    {
+      "month": "2025-01",
+      "seed": 2028,
+      "arm": "slow",
+      "origins": 193,
+      "first": 2892817,
+      "last": 2893009,
+      "settled": 97,
+      "missing_ticks": 0,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 2.74973206704221e-08,
+        "reconstruction": 1.3322676295501878e-15,
+        "mse": 8.000704765365185e-09,
+        "mae": 2.9382975497149744e-09,
+        "no_rain_mse": 8.374467563854182e-09,
+        "no_rain_mae": 3.0869489187068666e-09
+      }
+    },
+    {
+      "month": "2025-01",
+      "seed": 2028,
+      "arm": "fast",
+      "origins": 193,
+      "first": 2892817,
+      "last": 2893009,
+      "settled": 97,
+      "missing_ticks": 0,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 8.315809929548834e-08,
+        "reconstruction": 1.9984014443252818e-15,
+        "mse": 8.000704765365185e-09,
+        "mae": 3.1282824108913587e-09,
+        "no_rain_mse": 8.374467563854182e-09,
+        "no_rain_mae": 3.2872865540767293e-09
+      }
+    },
+    {
+      "month": "2025-01",
+      "seed": 2028,
+      "arm": "online_constant",
+      "origins": 193,
+      "first": 2892817,
+      "last": 2893009,
+      "settled": 97,
+      "missing_ticks": 0,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 7.771561172376096e-16,
+        "reconstruction": 1.4432899320127035e-15,
+        "mse": 2.220446049250313e-16,
+        "mae": 1.6653345369377348e-16,
+        "no_rain_mse": 2.220446049250313e-16,
+        "no_rain_mae": 1.6653345369377348e-16
+      }
+    },
+    {
+      "month": "2025-01",
+      "seed": 2029,
+      "arm": "online",
+      "origins": 193,
+      "first": 2892817,
+      "last": 2893009,
+      "settled": 97,
+      "missing_ticks": 0,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 7.382239160524939e-07,
+        "reconstruction": 1.3322676295501878e-15,
+        "mse": 8.192292177966465e-09,
+        "mae": 2.047766733959122e-09,
+        "no_rain_mse": 8.587799138481955e-09,
+        "no_rain_mae": 2.1475387579350524e-09
+      }
+    },
+    {
+      "month": "2025-01",
+      "seed": 2029,
+      "arm": "online_ridge",
+      "origins": 193,
+      "first": 2892817,
+      "last": 2893009,
+      "settled": 97,
+      "missing_ticks": 0,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 8.881784197001252e-16,
+        "reconstruction": 1.4432899320127035e-15,
+        "mse": 3.3306690738754696e-16,
+        "mae": 2.220446049250313e-16,
+        "no_rain_mse": 3.3306690738754696e-16,
+        "no_rain_mae": 1.6653345369377348e-16
+      }
+    },
+    {
+      "month": "2025-01",
+      "seed": 2029,
+      "arm": "pooled",
+      "origins": 193,
+      "first": 2892817,
+      "last": 2893009,
+      "settled": 97,
+      "missing_ticks": 0,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 4.831323510701147e-07,
+        "reconstruction": 1.4432899320127035e-15,
+        "mse": 7.917545952196292e-09,
+        "mae": 2.279956723416632e-09,
+        "no_rain_mse": 8.296403009033781e-09,
+        "no_rain_mae": 2.3979591090572683e-09
+      }
+    },
+    {
+      "month": "2025-01",
+      "seed": 2029,
+      "arm": "slow",
+      "origins": 193,
+      "first": 2892817,
+      "last": 2893009,
+      "settled": 97,
+      "missing_ticks": 0,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 2.85691960227874e-07,
+        "reconstruction": 1.3322676295501878e-15,
+        "mse": 7.717237293647372e-09,
+        "mae": 2.19516455013391e-09,
+        "no_rain_mse": 8.084051983381357e-09,
+        "no_rain_mae": 2.3091092926641466e-09
+      }
+    },
+    {
+      "month": "2025-01",
+      "seed": 2029,
+      "arm": "fast",
+      "origins": 193,
+      "first": 2892817,
+      "last": 2893009,
+      "settled": 97,
+      "missing_ticks": 0,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 7.382239160524939e-07,
+        "reconstruction": 1.3322676295501878e-15,
+        "mse": 8.192292288988767e-09,
+        "mae": 2.0909727838080983e-09,
+        "no_rain_mse": 8.587799249504258e-09,
+        "no_rain_mae": 2.199269211189403e-09
+      }
+    },
+    {
+      "month": "2025-01",
+      "seed": 2029,
+      "arm": "online_constant",
+      "origins": 193,
+      "first": 2892817,
+      "last": 2893009,
+      "settled": 97,
+      "missing_ticks": 0,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 8.881784197001252e-16,
+        "reconstruction": 1.4432899320127035e-15,
+        "mse": 2.220446049250313e-16,
+        "mae": 2.220446049250313e-16,
+        "no_rain_mse": 2.220446049250313e-16,
+        "no_rain_mae": 2.220446049250313e-16
+      }
+    },
+    {
+      "month": "2025-06",
+      "seed": 2027,
+      "arm": "online",
+      "origins": 721,
+      "first": 2914560,
+      "last": 2915713,
+      "settled": 701,
+      "missing_ticks": 433,
+      "trace_points": 10,
+      "max_abs": {
+        "mass": 3.2862601528904634e-14,
+        "trace_mass": 1.9984014443252818e-14,
+        "alpha": 1.7538491037250026e-07,
+        "reconstruction": 3.1086244689504383e-15,
+        "mse": 6.269162106109505e-09,
+        "mae": 2.641714874629386e-09,
+        "no_rain_mse": 6.584376793794533e-09,
+        "no_rain_mae": 2.715206559589234e-09
+      }
+    },
+    {
+      "month": "2025-06",
+      "seed": 2027,
+      "arm": "online_ridge",
+      "origins": 721,
+      "first": 2914560,
+      "last": 2915713,
+      "settled": 701,
+      "missing_ticks": 433,
+      "trace_points": 10,
+      "max_abs": {
+        "mass": 3.2862601528904634e-14,
+        "trace_mass": 1.9984014443252818e-14,
+        "alpha": 1.9984014443252818e-15,
+        "reconstruction": 5.329070518200751e-15,
+        "mse": 2.220446049250313e-16,
+        "mae": 2.220446049250313e-16,
+        "no_rain_mse": 2.220446049250313e-16,
+        "no_rain_mae": 2.220446049250313e-16
+      }
+    },
+    {
+      "month": "2025-06",
+      "seed": 2028,
+      "arm": "online",
+      "origins": 721,
+      "first": 2914560,
+      "last": 2915713,
+      "settled": 701,
+      "missing_ticks": 433,
+      "trace_points": 10,
+      "max_abs": {
+        "mass": 3.2862601528904634e-14,
+        "trace_mass": 1.9984014443252818e-14,
+        "alpha": 2.0991721547125586e-07,
+        "reconstruction": 3.9968028886505635e-15,
+        "mse": 4.589349206218785e-09,
+        "mae": 3.2908112901353093e-09,
+        "no_rain_mse": 4.816084059333647e-09,
+        "no_rain_mae": 3.415356941705028e-09
+      }
+    },
+    {
+      "month": "2025-06",
+      "seed": 2028,
+      "arm": "online_ridge",
+      "origins": 721,
+      "first": 2914560,
+      "last": 2915713,
+      "settled": 701,
+      "missing_ticks": 433,
+      "trace_points": 10,
+      "max_abs": {
+        "mass": 3.2862601528904634e-14,
+        "trace_mass": 1.9984014443252818e-14,
+        "alpha": 3.885780586188048e-15,
+        "reconstruction": 3.552713678800501e-15,
+        "mse": 3.3306690738754696e-16,
+        "mae": 2.220446049250313e-16,
+        "no_rain_mse": 2.220446049250313e-16,
+        "no_rain_mae": 1.6653345369377348e-16
+      }
+    },
+    {
+      "month": "2025-06",
+      "seed": 2029,
+      "arm": "online",
+      "origins": 721,
+      "first": 2914560,
+      "last": 2915713,
+      "settled": 701,
+      "missing_ticks": 433,
+      "trace_points": 10,
+      "max_abs": {
+        "mass": 3.2862601528904634e-14,
+        "trace_mass": 1.9984014443252818e-14,
+        "alpha": 4.926683159767187e-07,
+        "reconstruction": 3.1086244689504383e-15,
+        "mse": 4.049250268423066e-09,
+        "mae": 2.7714230910191873e-09,
+        "no_rain_mse": 4.325102997970731e-09,
+        "no_rain_mae": 2.814083410740409e-09
+      }
+    },
+    {
+      "month": "2025-06",
+      "seed": 2029,
+      "arm": "online_ridge",
+      "origins": 721,
+      "first": 2914560,
+      "last": 2915713,
+      "settled": 701,
+      "missing_ticks": 433,
+      "trace_points": 10,
+      "max_abs": {
+        "mass": 3.2862601528904634e-14,
+        "trace_mass": 1.9984014443252818e-14,
+        "alpha": 5.10702591327572e-15,
+        "reconstruction": 3.1086244689504383e-15,
+        "mse": 2.220446049250313e-16,
+        "mae": 2.220446049250313e-16,
+        "no_rain_mse": 2.220446049250313e-16,
+        "no_rain_mae": 1.6653345369377348e-16
+      }
+    }
+  ],
+  "max_abs": {
+    "mass": 3.2862601528904634e-14,
+    "trace_mass": 1.9984014443252818e-14,
+    "alpha": 7.382239160524939e-07,
+    "reconstruction": 5.329070518200751e-15,
+    "mse": 8.192292288988767e-09,
+    "mae": 3.2908112901353093e-09,
+    "no_rain_mse": 8.587799249504258e-09,
+    "no_rain_mae": 3.415356941705028e-09
+  }
+}
