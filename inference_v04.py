@@ -46,9 +46,11 @@ def semantics(p):
 
 
 class PreparedPlugin(nn.Module):
+    _semantics = staticmethod(semantics)
+
     def __init__(self, source):
         super().__init__()
-        info = semantics(source)
+        info = self._semantics(source)
         gate = source.gate()
         # Offline control and calibration reports are unnecessary for prediction.
         memo = {id(source.calibration): None} if source.calibration is not None else {}
@@ -62,7 +64,7 @@ class PreparedPlugin(nn.Module):
         self._sealed = True
 
     def audit_validate(self):
-        if self._model.gate() != self._gate or fingerprint(semantics(self._model)) != self.snapshot_id:
+        if self._model.gate() != self._gate or fingerprint(self._semantics(self._model)) != self.snapshot_id:
             raise ValueError("snapshot binding mismatch")
         return True
 
