@@ -1,0 +1,63 @@
+{
+  "fold": "2021-03",
+  "seed": 2029,
+  "arm": "radial",
+  "source": {
+    "plan": "8a38e73ee0641b16a94f1e3c870f1ed422d17612ae14071e47dae97231624014",
+    "timeline": "6576a1042ce0a7887d76010b5391b4ccab2ae18a5479cb5d16b16339a3454466",
+    "windows": "2abf4271717b3e43a4521cb5931169ea296daa4df12fc4f300c14ae9a190d0cd",
+    "anchor": "e907102354689da98b34336705d1868bc873ebe66ec8742b201f94c7cc146ca8",
+    "code": {
+      "oci_stable.py": "c7c8a9088bf3c63cd7f2c17c6ab0586dd921c462f34a17ec19e6f8daa8eb3a17",
+      "oci_runtime.py": "360bec9b972212a4d3bca30b51d879a5d3de80525b1c238b2365d9fc2dc60dca",
+      "weather_split_model.py": "840dc57e2cdc126398e886e909c2e8ec4e0d3da83382bb25e2d62ba34c98036d",
+      "train_weather_split.py": "440da2112814016f3f6bbc428318828ae123ae80ee4c116b433e4c7ed6901ab4",
+      "weather_roll_data.py": "6648ec04bc35e0395017e0e86951f031de5d326836add28055f95e80fc28688b",
+      "train_weather_stability.py": "183150b46aba32a017d081114243f2a2bd8f03d727107bee14ae80adb44b3113"
+    }
+  },
+  "steps": 144,
+  "epoch": 5,
+  "trace": [
+    {
+      "epoch": 0,
+      "fit": null,
+      "select": 0.22121232422972575
+    },
+    {
+      "epoch": 1,
+      "fit": 0.22723203897476196,
+      "select": 0.22028528295489147
+    },
+    {
+      "epoch": 2,
+      "fit": 0.22625884413719177,
+      "select": 0.21784477719179476
+    },
+    {
+      "epoch": 3,
+      "fit": 0.22386223077774048,
+      "select": 0.213583407116547
+    },
+    {
+      "epoch": 4,
+      "fit": 0.22200553119182587,
+      "select": 0.21318484601549936
+    },
+    {
+      "epoch": 5,
+      "fit": 0.2214738130569458,
+      "select": 0.21269216866287732
+    },
+    {
+      "epoch": 6,
+      "fit": 0.22117066383361816,
+      "select": 0.21284954839004644
+    }
+  ],
+  "parameters": 32175,
+  "trainable": 15445,
+  "seconds": 4.389838199829683,
+  "chosen_sha": "540be4d5a71d79405b51c989cb6ada2b582376d9e79e5502c3bd0d825512b26e",
+  "final_sha": "70c8da5a896a72637131f1d034bb164fecdd5926e9ce7fecb9bc0db91f2be834"
+}

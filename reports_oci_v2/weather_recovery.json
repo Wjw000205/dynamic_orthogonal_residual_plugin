@@ -1,0 +1,8 @@
+{
+  "case": "weather_DLinear_96",
+  "stage": "after seeded initial A, before opening test",
+  "failure": "original role_full epoch 1 select NaN; identical training replay zero-based minibatch 4 max coefficient 1.2847608e12, minibatch 22 loss and gradient Inf",
+  "retained": "original initial and initial-protocol MLP receipts; failed stage not selected",
+  "retry": "all post-A Weather arms from same A; fresh AdamW lr=0.00001; clip joint gradient norm at 1 using FP64 norm; same seeds, 6 epochs, batches, select and epoch 0. Distinct results path. Retain before-test cohort.",
+  "prior_protocol": "protocol.json"
+}

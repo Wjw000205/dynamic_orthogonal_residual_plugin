@@ -1,0 +1,257 @@
+{
+  "case": "weather_DLinear_96",
+  "seed": 2027,
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "torch": "2.5.1+cu121",
+  "dtype": "float32",
+  "batch_size": 16,
+  "train_count": 384,
+  "optimizer": "legacy AdamW(lr=0.001, weight_decay=0.0001); no gradient clipping",
+  "batch_numbering": "one-based, measured immediately before update; only original arm updates",
+  "reduction": "both losses use FP32 forward and target; second casts to double before subtraction and square; divisor N*H*C",
+  "source": {
+    "archive": "56fc386186159fd474d48c5c2a7b81efb8e2435553cc49d4bd3c064ad7ff0c90",
+    "bank": "5662248dc4c3811c182b74f56a4dcc59fac45aeb7e8c076b1070b0d7e72bb3ee",
+    "fit": "bb6fdde1a846bbd51953c2ddcd68c03f5442ade224bcaeb694001dd518b9347e",
+    "trainer": "ff5c95b22097075b204afa235b33a71fb1ee0e7d71617a0eb240edd91a3e0c7a",
+    "legacy_model": "360bec9b972212a4d3bca30b51d879a5d3de80525b1c238b2365d9fc2dc60dca",
+    "legacy_block": "5b7fdfc0b92662eb9029458a9f28644533a0b56f4ab0619292df9c65a5e2c4c2",
+    "stable_model": "c7c8a9088bf3c63cd7f2c17c6ab0586dd921c462f34a17ec19e6f8daa8eb3a17",
+    "replay": "3d60f5e6ee57e3f0522a78980cb52535e57446491e76586d69e79a8e30e463d3",
+    "recovery_record": "6bded64e4fd6391003a7b3ba03cef2eab1b95d5ff4fffffb1345e44ea61b0273",
+    "order_sha": "81aac93c577ff7c026f820b129f397631e7457c7ad1d6935427170591906ccef"
+  },
+  "early_original_peaks": [
+    3.255244731903076,
+    3.2351436614990234,
+    16.23868751525879,
+    4.266566753387451,
+    1284760797184.0,
+    2272563456.0,
+    6.336362838745117,
+    14.137712478637695,
+    544368247177216.0,
+    18.642419815063477,
+    12.921061515808105,
+    10.50091552734375,
+    1689004416.0,
+    10.502094268798828,
+    596.6256103515625,
+    889338560.0,
+    22.57653045654297,
+    2.3095996379852295,
+    2.647761106491089,
+    15.87714672088623,
+    716.8794555664062,
+    547181.625
+  ],
+  "snapshots": [
+    {
+      "batch": 5,
+      "origin_ids": [
+        39392,
+        38716,
+        38060,
+        37046,
+        39366,
+        38544,
+        37536,
+        38126,
+        39200,
+        37079,
+        38259,
+        37152,
+        38590,
+        37728,
+        38776,
+        37264
+      ],
+      "x_max": 67.50471496582031,
+      "b_max": 30.997577667236328,
+      "state_sha": "2910b07a6ff4df00a1ed61e0439c54e978098a6b562cd8b7ca92901ef0faac1c",
+      "minibatch_sha": "c6c153756c5ada61b350ff0e9fbc5d88fb089c7f74ba26819342e6487a16ab10",
+      "old": {
+        "blocks": [
+          {
+            "input_max": 26.579225540161133,
+            "message_max": 1579.9416295289993,
+            "birth_max": 0.7849348783493042,
+            "updated_max": 1554.1473388671875
+          },
+          {
+            "input_max": 1554.1473388671875,
+            "message_max": 119641461.09851074,
+            "birth_max": 3258.951171875,
+            "updated_max": 119636648.0
+          }
+        ],
+        "initial_max": 26.579225540161133,
+        "radial_max": 1284759748608.0,
+        "tangential_max": 1070728.0,
+        "final_coeff_max": 1284760797184.0,
+        "prediction_max": 266232365056.0,
+        "observed_mse_fp64": 1.0095557924239833e+20,
+        "coefficient_mse_fp32": 1.0095559195783437e+20,
+        "coefficient_mse_accumulated_fp64": 1.0095557943796901e+20,
+        "gradients_fp32": {
+          "finite": true,
+          "tensors_nonfinite": [],
+          "trainable_tensors_with_gradient": 44,
+          "l2": 2.8079791307297604e+23,
+          "max_abs": 9.297773304138787e+22
+        }
+      },
+      "stable_same_weights": {
+        "blocks": [
+          {
+            "input_max": 26.579225540161133,
+            "message_max": 0.02616214007139206,
+            "birth_max": 0.04669468104839325,
+            "updated_max": 26.508155822753906
+          },
+          {
+            "input_max": 26.508155822753906,
+            "message_max": 0.024345217272639275,
+            "birth_max": 0.031192157417535782,
+            "updated_max": 26.47528076171875
+          }
+        ],
+        "initial_max": 26.579225540161133,
+        "radial_max": 0.003996864892542362,
+        "tangential_max": 0.06996755301952362,
+        "final_coeff_max": 26.58333396911621,
+        "prediction_max": 28.51515007019043,
+        "observed_mse_fp64": 0.9883130811799311,
+        "coefficient_mse_fp32": 0.4949253797531128,
+        "coefficient_mse_accumulated_fp64": 0.49492538692823185,
+        "gradients_fp32": {
+          "finite": true,
+          "tensors_nonfinite": [],
+          "trainable_tensors_with_gradient": 44,
+          "l2": 0.01060471294521348,
+          "max_abs": 0.006046708673238754
+        }
+      },
+      "legacy_same_weights_interventions": {
+        "self_edges_only": {
+          "final_coeff_max": 2636536348672.0,
+          "coefficient_mse_accumulated_fp64": 4.251413081981956e+20
+        },
+        "no_vector_messages": {
+          "final_coeff_max": 26.5517578125,
+          "coefficient_mse_accumulated_fp64": 0.4944015912435386
+        },
+        "no_radial": {
+          "final_coeff_max": 1070701.75,
+          "coefficient_mse_accumulated_fp64": 70122706.95340566
+        }
+      }
+    },
+    {
+      "batch": 23,
+      "origin_ids": [
+        38995,
+        38603,
+        37602,
+        39220,
+        38365,
+        38895,
+        38120,
+        38743,
+        38325,
+        38955,
+        38676,
+        38736,
+        38889,
+        38338,
+        37755,
+        37861
+      ],
+      "x_max": 67.50471496582031,
+      "b_max": 7.230931282043457,
+      "state_sha": "9155272f2513e9bf670f4fe79f7d85bf4adfa4bcb37cfc4febe36733a14c923e",
+      "minibatch_sha": "05117ccf9ad33f1e793d8daf55f279e2ca9d4c701fd65211a3aa5e52520787cb",
+      "old": {
+        "blocks": [
+          {
+            "input_max": 43.81929016113281,
+            "message_max": 17198.881179749966,
+            "birth_max": 0.8333739638328552,
+            "updated_max": 17154.228515625
+          },
+          {
+            "input_max": 17154.228515625,
+            "message_max": 1271680517089.4785,
+            "birth_max": 1277728.75,
+            "updated_max": 1271681777664.0
+          }
+        ],
+        "initial_max": 43.81929016113281,
+        "radial_max": 1.208219902609562e+20,
+        "tangential_max": 111567306752.0,
+        "final_coeff_max": 1.208219902609562e+20,
+        "prediction_max": 2.4324827793800036e+19,
+        "observed_mse_fp64": 8.257952789073029e+35,
+        "coefficient_mse_fp32": "inf",
+        "coefficient_mse_accumulated_fp64": 8.257952889365267e+35,
+        "gradients_fp32": {
+          "finite": false,
+          "tensors_nonfinite": [
+            "structured.blocks.0.gate.2.weight",
+            "structured.radial.2.weight"
+          ],
+          "trainable_tensors_with_gradient": 44,
+          "l2": null,
+          "max_abs": null
+        }
+      },
+      "stable_same_weights": {
+        "blocks": [
+          {
+            "input_max": 43.81929016113281,
+            "message_max": 0.03372569382190704,
+            "birth_max": 0.06522364914417267,
+            "updated_max": 43.85078811645508
+          },
+          {
+            "input_max": 43.85078811645508,
+            "message_max": 0.04690631479024887,
+            "birth_max": 0.21529580652713776,
+            "updated_max": 43.876197814941406
+          }
+        ],
+        "initial_max": 43.81929016113281,
+        "radial_max": 0.00297678355127573,
+        "tangential_max": 0.08047007024288177,
+        "final_coeff_max": 43.824195861816406,
+        "prediction_max": 8.297578811645508,
+        "observed_mse_fp64": 0.4143300794543126,
+        "coefficient_mse_fp32": 0.28176945447921753,
+        "coefficient_mse_accumulated_fp64": 0.28176944080849226,
+        "gradients_fp32": {
+          "finite": true,
+          "tensors_nonfinite": [],
+          "trainable_tensors_with_gradient": 44,
+          "l2": 0.05772315752707057,
+          "max_abs": 0.039341822266578674
+        }
+      },
+      "legacy_same_weights_interventions": {
+        "self_edges_only": {
+          "final_coeff_max": 7.724430528627752e+20,
+          "coefficient_mse_accumulated_fp64": 3.375307741346226e+37
+        },
+        "no_vector_messages": {
+          "final_coeff_max": 44.65992736816406,
+          "coefficient_mse_accumulated_fp64": 0.2821307806996891
+        },
+        "no_radial": {
+          "final_coeff_max": 111567306752.0,
+          "coefficient_mse_accumulated_fp64": 7.041315844273295e+17
+        }
+      }
+    }
+  ],
+  "command": "python replay_weather_stability.py"
+}

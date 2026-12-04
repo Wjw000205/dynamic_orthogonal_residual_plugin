@@ -1,0 +1,63 @@
+{
+  "fold": "2021-05",
+  "seed": 2029,
+  "arm": "joint",
+  "source": {
+    "plan": "8a38e73ee0641b16a94f1e3c870f1ed422d17612ae14071e47dae97231624014",
+    "timeline": "6576a1042ce0a7887d76010b5391b4ccab2ae18a5479cb5d16b16339a3454466",
+    "windows": "613c7a6f3e115803ee7fbd837ec73b42211aa8a6cd0af2a5d4cdb0f9e8d0ae69",
+    "anchor": "e907102354689da98b34336705d1868bc873ebe66ec8742b201f94c7cc146ca8",
+    "code": {
+      "oci_stable.py": "c7c8a9088bf3c63cd7f2c17c6ab0586dd921c462f34a17ec19e6f8daa8eb3a17",
+      "oci_runtime.py": "360bec9b972212a4d3bca30b51d879a5d3de80525b1c238b2365d9fc2dc60dca",
+      "weather_split_model.py": "840dc57e2cdc126398e886e909c2e8ec4e0d3da83382bb25e2d62ba34c98036d",
+      "train_weather_split.py": "440da2112814016f3f6bbc428318828ae123ae80ee4c116b433e4c7ed6901ab4",
+      "weather_roll_data.py": "6648ec04bc35e0395017e0e86951f031de5d326836add28055f95e80fc28688b",
+      "train_weather_stability.py": "183150b46aba32a017d081114243f2a2bd8f03d727107bee14ae80adb44b3113"
+    }
+  },
+  "steps": 144,
+  "epoch": 6,
+  "trace": [
+    {
+      "epoch": 0,
+      "fit": null,
+      "select": 0.22296792180650343
+    },
+    {
+      "epoch": 1,
+      "fit": 0.182939812541008,
+      "select": 0.2213574394898665
+    },
+    {
+      "epoch": 2,
+      "fit": 0.18189802765846252,
+      "select": 0.22091366441956825
+    },
+    {
+      "epoch": 3,
+      "fit": 0.18107184767723083,
+      "select": 0.2214332380199306
+    },
+    {
+      "epoch": 4,
+      "fit": 0.1810351312160492,
+      "select": 0.22134685193104883
+    },
+    {
+      "epoch": 5,
+      "fit": 0.18080328404903412,
+      "select": 0.22105404350833577
+    },
+    {
+      "epoch": 6,
+      "fit": 0.1805686056613922,
+      "select": 0.2208501762827707
+    }
+  ],
+  "parameters": 32175,
+  "trainable": 15445,
+  "seconds": 4.439281900180504,
+  "chosen_sha": "dc71cadfd1f2dcbacbffe47021b0dc1d81e461fc33d8f28395f58d7dd1b26182",
+  "final_sha": "c8e5592d17126d3aac1f2182b0ec89f04645ad4a4afb1035943ba89edc355216"
+}

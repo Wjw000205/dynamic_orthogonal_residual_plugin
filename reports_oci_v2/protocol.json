@@ -1,0 +1,66 @@
+{
+  "version": "oci-v2-study1",
+  "primary": "cross_refine must beat direct_refine and self_refine on paired signal MSE; intervals averaged over matched seeds per origin",
+  "arms": [
+    "base_only",
+    "continue_base",
+    "direct_refine",
+    "self_refine",
+    "cross_refine"
+  ],
+  "common": "selected role_frozen_mlp; complete H-by-d Z per target and route one-hot; all refiners start from same raw anchor; gate on raw select MSE vs B; epoch 0 included",
+  "synthetic": {
+    "tasks": [
+      "core",
+      "sparse_coupled",
+      "dense_coupled"
+    ],
+    "gamma": [
+      0,
+      0.75,
+      0.75
+    ],
+    "recipe": "same core x,b, observed noise, state-specific 4 DCT axes; replace f_i with f_i + gamma*tanh(f_i)*sum_{l in neighbors} f_l/sqrt(degree), next cyclic neighbor or all three others",
+    "seeds": [
+      2027,
+      2028,
+      2029
+    ],
+    "fit": 1536,
+    "select": 512,
+    "confirm": 768,
+    "confirmation_seed": 915704363,
+    "epochs": 16,
+    "batch": 128,
+    "anchor_epochs": 24,
+    "lr": 0.001,
+    "optimizer": "fresh AdamW weight_decay=0.0001; minibatches seed+9191 for all refinements"
+  },
+  "native": {
+    "cases": [
+      "ETTh1_DLinear_96",
+      "ETTh1_PatchTST_96",
+      "ETTh1_OLinear_96",
+      "weather_DLinear_96"
+    ],
+    "seeds": [
+      2027
+    ],
+    "fit": "384 uniformly spaced existing fit origins",
+    "select": "256 uniformly spaced existing select origins",
+    "test": "all archived test origins in order; observed development; paired moving blocks length H",
+    "epochs": 6,
+    "batch": 16,
+    "lr": 0.001,
+    "arms": [
+      "base",
+      "legacy_dynamic_orth",
+      "initial",
+      "role_frozen_mlp",
+      "role_full",
+      "cross_refine"
+    ],
+    "geometry": "seed 2027 original dynamic_orth frozen native bank, original owner"
+  },
+  "extensions": "No budget or model changes based on confirmation. High-channel encoder deferred; Walsh reject collisions."
+}

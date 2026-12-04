@@ -1,0 +1,63 @@
+{
+  "fold": "2021-02",
+  "seed": 2027,
+  "arm": "radial",
+  "source": {
+    "plan": "8a38e73ee0641b16a94f1e3c870f1ed422d17612ae14071e47dae97231624014",
+    "timeline": "6576a1042ce0a7887d76010b5391b4ccab2ae18a5479cb5d16b16339a3454466",
+    "windows": "db627467314412c55ed76d3293b51eb97ac987ffe25f99c1ccb7c40ca9227631",
+    "anchor": "56fc386186159fd474d48c5c2a7b81efb8e2435553cc49d4bd3c064ad7ff0c90",
+    "code": {
+      "oci_stable.py": "c7c8a9088bf3c63cd7f2c17c6ab0586dd921c462f34a17ec19e6f8daa8eb3a17",
+      "oci_runtime.py": "360bec9b972212a4d3bca30b51d879a5d3de80525b1c238b2365d9fc2dc60dca",
+      "weather_split_model.py": "840dc57e2cdc126398e886e909c2e8ec4e0d3da83382bb25e2d62ba34c98036d",
+      "train_weather_split.py": "440da2112814016f3f6bbc428318828ae123ae80ee4c116b433e4c7ed6901ab4",
+      "weather_roll_data.py": "6648ec04bc35e0395017e0e86951f031de5d326836add28055f95e80fc28688b",
+      "train_weather_stability.py": "183150b46aba32a017d081114243f2a2bd8f03d727107bee14ae80adb44b3113"
+    }
+  },
+  "steps": 144,
+  "epoch": 3,
+  "trace": [
+    {
+      "epoch": 0,
+      "fit": null,
+      "select": 0.4069094419510644
+    },
+    {
+      "epoch": 1,
+      "fit": 0.17204198241233826,
+      "select": 0.40345686295455996
+    },
+    {
+      "epoch": 2,
+      "fit": 0.1668090671300888,
+      "select": 0.3907727394320193
+    },
+    {
+      "epoch": 3,
+      "fit": 0.15517735481262207,
+      "select": 0.3733790345370591
+    },
+    {
+      "epoch": 4,
+      "fit": 0.15102729201316833,
+      "select": 0.3746448233038243
+    },
+    {
+      "epoch": 5,
+      "fit": 0.15037810802459717,
+      "select": 0.3745917947090027
+    },
+    {
+      "epoch": 6,
+      "fit": 0.14962975680828094,
+      "select": 0.37394869729908725
+    }
+  ],
+  "parameters": 32175,
+  "trainable": 15445,
+  "seconds": 4.364200100069866,
+  "chosen_sha": "9e099cb67bc0e63899910de4d02523f9b3073868e9138d59fb8dd7b8abb1162c",
+  "final_sha": "c09af89251fa0c8c1ca31eccca0b963115b8c748223ab17c4e503fd09271a0e1"
+}

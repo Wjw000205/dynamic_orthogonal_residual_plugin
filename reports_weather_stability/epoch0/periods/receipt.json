@@ -1,0 +1,21 @@
+{
+  "code": "93a11e0377cb8f902604d275e5b1b51040f08d1531a8683037a8248d1432e6a0",
+  "origins": "3e795fd324ead4f8172149885aae0dfa107b2e805512063c094461629e1fe5f9",
+  "channels": "e0b503dce2bd4ff6875b1f99eca1ecff342195ec9814859464de46f0e8a079df",
+  "manifest": "d3a0927dec247475cdd037c98adeef3b9c40698d4e01106104355a26c6320f74",
+  "epochs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "split_ids": [
+    "fit",
+    "select"
+  ],
+  "periods": "four equal-duration subperiods within each original raw split; exclude windows straddling boundaries",
+  "tails": "post-hoc rank harmful origin contributions within each split; fixed_mean averages seeds first",
+  "channel_normalization": "mean per target channel; simple channel mean equals overall gain"
+}

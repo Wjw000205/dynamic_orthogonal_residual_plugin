@@ -1,0 +1,63 @@
+{
+  "fold": "2021-04",
+  "seed": 2029,
+  "arm": "joint",
+  "source": {
+    "plan": "8a38e73ee0641b16a94f1e3c870f1ed422d17612ae14071e47dae97231624014",
+    "timeline": "6576a1042ce0a7887d76010b5391b4ccab2ae18a5479cb5d16b16339a3454466",
+    "windows": "83bf93dcc504a63a53c173e0022deffa42477079f07337d7a3a89d12bbb4d60d",
+    "anchor": "e907102354689da98b34336705d1868bc873ebe66ec8742b201f94c7cc146ca8",
+    "code": {
+      "oci_stable.py": "c7c8a9088bf3c63cd7f2c17c6ab0586dd921c462f34a17ec19e6f8daa8eb3a17",
+      "oci_runtime.py": "360bec9b972212a4d3bca30b51d879a5d3de80525b1c238b2365d9fc2dc60dca",
+      "weather_split_model.py": "840dc57e2cdc126398e886e909c2e8ec4e0d3da83382bb25e2d62ba34c98036d",
+      "train_weather_split.py": "440da2112814016f3f6bbc428318828ae123ae80ee4c116b433e4c7ed6901ab4",
+      "weather_roll_data.py": "6648ec04bc35e0395017e0e86951f031de5d326836add28055f95e80fc28688b",
+      "train_weather_stability.py": "183150b46aba32a017d081114243f2a2bd8f03d727107bee14ae80adb44b3113"
+    }
+  },
+  "steps": 144,
+  "epoch": 1,
+  "trace": [
+    {
+      "epoch": 0,
+      "fit": null,
+      "select": 0.22864442723551173
+    },
+    {
+      "epoch": 1,
+      "fit": 0.14403510093688965,
+      "select": 0.2281068213544305
+    },
+    {
+      "epoch": 2,
+      "fit": 0.1424337923526764,
+      "select": 0.23087320217300122
+    },
+    {
+      "epoch": 3,
+      "fit": 0.14086496829986572,
+      "select": 0.23444170300585326
+    },
+    {
+      "epoch": 4,
+      "fit": 0.14054076373577118,
+      "select": 0.2338094484660237
+    },
+    {
+      "epoch": 5,
+      "fit": 0.14043080806732178,
+      "select": 0.23385136320132516
+    },
+    {
+      "epoch": 6,
+      "fit": 0.14032229781150818,
+      "select": 0.23398493501933726
+    }
+  ],
+  "parameters": 32175,
+  "trainable": 15445,
+  "seconds": 4.3093393999151886,
+  "chosen_sha": "2e64f9fe657c3931e8fe2973a5857cbc4d4c81ac5f3a03f827358c3f855fca37",
+  "final_sha": "8e04296a82da7b5f6c21c48e29b08351b74bc8026d8e3fea7c7e1e8ce672b8e0"
+}

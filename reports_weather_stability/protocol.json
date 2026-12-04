@@ -1,0 +1,22 @@
+{
+  "case": "weather_DLinear_96",
+  "base_seed_and_bank": 2027,
+  "seeds": [
+    2027,
+    2028,
+    2029
+  ],
+  "arms": [
+    "unstable_full",
+    "stable_full",
+    "mlp_matched",
+    "role_frozen_mlp"
+  ],
+  "base": "frozen native DLinear and common bank from reports_oci_v2; report base unchanged",
+  "budget": "for each seed select common A with original 384 fit / 256 select origins, 6 epochs batch16; reuse exact archived A for 2027. Then train all four readouts from the same frozen A; 144 updates, same seed+9191 orders, AdamW .001, decay .0001, no backward clipping. Strong MLP hidden 27; second MLP nearest active parameter count to stable. Match complete epoch/step selection budgets; failure stops at first nonfinite float32 loss, grad or update, preserve best completed selection only as explicit fallback.",
+  "selection": "original select segment only, include epoch 0, lowest observed raw MSE strictly wins",
+  "calibration": "original archived select labels informed old upstream artifacts. Reserve first 8 equal time segments of length floor(0.40 * original dev-test raw timeline length / 8) as separate post-selection calibration. Within this prefix use rolling previous 4 periods to predict ON/OFF for next, compare with its realized benefit. Last four consecutive periods set deployment gate for entire later untouched-by-current-selection suffix. At every boundary purge origins whose future label window crosses it. Compare pooled legacy rule, always-on and always-base.",
+  "period_rule": "3/4 positive full-window period gains, pooled retained gain > 0, latest positive. Fixed before scoring; not a label-free per-origin classifier.",
+  "statistics": "chronological suffix paired MSE/MAE; average fixed-seed pair at each origin before 95% moving block bootstrap length 96, 2000 replications. Previously observed Weather timeline, all results development. No new seed, cap or rule selection based on suffix.",
+  "diagnosis": "original batches 5 and 23: unchanged original fit stream, intervene in forward only with identical old weights. Also test behavior after real retraining."
+}

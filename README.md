@@ -6,6 +6,12 @@
 
 ## 固定联合空间的系数读出
 
+Weather 同站 2021 年 2–6 月的五折滚动实训已比较仅径向、仅切向、联合和同预算 MLP。三 seed 均未出现五个月持续正收益的分支；仅切向的平均 MSE 在插件中最低，冻结 DLinear 的全期平均 MSE 更低。[逐 seed 结果与方向分解](reports_weather_split/README.md) · [复现命令](reports_weather_split/reproduce.md)
+
+Weather 的独立有界交互版本在原失败批次上通过了同权重复核。三个种子均完成原学习率重训，但验证仍选回初始头；多时段门控在后续评价时全部关闭。[修复、同预算对照与时间校准](reports_weather_stability/README.md)
+
+正式版本 `oci-v2.0` 提供按实体通道 ID 加载的角色编码器、冻结特征 MLP 和完整交互模型。在共同强锚点上，跨组件细化未能稳定超过普通残差读出；四个真实任务现有正式拟合和开发集测试结果，含负收益与 Weather 的数值恢复记录。[本轮报告](reports_oci_v2/README.md) · [正式 API 和复现](reports_oci_v2/reproduce.md) · [迁移误差](reports_oci_v2/migration.csv)
+
 [OCI-Net 完整诊断与两轮独立确认](reports_oci/diagnosis/README.md) 定位了跨通道混合对角色信息的损失。保留通道角色的诊断变体在两个新合成确认集上分别消除 CAP1 信号系数误差的 78.79% 和 77.38%；第二个确认集上，同一冻结特征的简单 MLP 进一步降低了误差。
 
 独立的 **OCI-Net（正交系数交互网络）** 使用自己的历史编码器和两层跨组件系数交互，版本为 `oci-v1`。固定几何的首轮合成实验中，完整模型未达到相对 CAP1 的系数误差减半目标，近等参数的时间场 MLP 表现更好。[完整对照与消融](reports_oci/README.md) · [训练及推理命令](reports_oci/reproduce.md) · [实际网络图](reports_oci/architecture.md)

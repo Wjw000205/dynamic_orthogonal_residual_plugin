@@ -1,0 +1,16 @@
+{
+  "case": "MPI Jena rooftop Weather, same-site continuation under verification; DLinear L336 H96 C21, original native checkpoint, train scaler, route/bank",
+  "data_requirement": "Match archived 2020 overlapping rows/columns/units to official source before scoring. Never relabel old development dates as new. No interpolation or bridging clock gaps; exclude nonfinite and invalid contiguous spans under documented source processing. Report coverage.",
+  "period": "2021-01-01 through 2021-07-01. Five calendar evaluation folds February through June 2021. At each month start M, train from scratch on available windows fully inside [M-28d,M-7d), select epoch on [M-7d,M), assess [M,next_month). Origin inputs require 336 preceding 10min readings and label span is 96 readings; origin can read earlier history. Use at most 384,256 evenly spaced eligible origins for train, selection. Use ALL eligible origins in evaluation. Training labels from preceding previously-scored months become legal only for later folds.",
+  "anchor": "Use archived 2027/2028/2029 seed-specific initial models trained/selected in 2020, identical frozen paths across arms and months. No new backbone or geometry optimization.",
+  "arms": [
+    "radial",
+    "tangent",
+    "joint",
+    "mlp_matched"
+  ],
+  "mlp": "ordinary per-target MLP width5 fitted on full frozen Z and route, same as prior nearest joint param match. Report actual parameter sizes; identical updates and selection budget",
+  "training": "original scale-controlled layer math, same initialization for shared modules; AdamW lr=.001 wd=.0001, 6 epochs x 24 minibatches=144 steps, batch16, seed+9191. Strict select MSE incl epoch0; unconditionally score selected raw system and final epoch6 system. No held-forward gate tuning, nonfinite fit reported explicitly.",
+  "comparison": "per-seed and monthly MSE/MAE, incremental gain versus frozen A and absolute gain versus DLinear, MLP. Signed MSE gain is reference minus model. Consistent (strict) persistent gain requires positive mean gain in each of five future months for each seed; report counts as well. Decompose actual coefficient change relative to same initial predictor via joint R-dimensional radial/tangent projection. 95% paired moving-block intervals with seed averaging and calendar-aware blocks; development claims conditional on station and fold/seed selection.",
+  "registration": "before inspection of branch scores or new temporal risks"
+}

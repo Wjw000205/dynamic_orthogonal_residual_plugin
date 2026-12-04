@@ -1,0 +1,17 @@
+{
+  "diagnostic": "paired Weather forward-limit sensitivity",
+  "seeds": [
+    2027,
+    2028,
+    2029
+  ],
+  "multipliers": [
+    1,
+    0.5,
+    2
+  ],
+  "windows": "existing fit 384/select 256; same exact index hashes and bank/initial snapshots",
+  "changes": "multiply coefficient norm cap sqrt(H), carrier Frobenius cap 1, signed gate amplitude 1, scalar birth amplitude 1, and radial amplitude sqrt(H) by the same factor. Each tanh uses factor*tanh(raw/factor) in original units so its small-signal slope is unchanged. Energy remains bounded norm squared divided by H. Under this simultaneous intervention the worst-case vector message cap scales as factor^4.",
+  "optimization": "stable_full archived stage B, fresh AdamW .001 weight_decay .0001, 144 steps, six epochs, batch size 16, same batch stream (seed+9191); include epoch 0, choose lowest select observed final MSE of completed epochs. No model promotion or downstream suffix use.",
+  "endpoints": "select epoch, epochwise frozen snapshot observed fit and select MSE change vs shared anchor; squared update and alignment vs anchor error; failures and parameter gradient/update norms. Assert factor1 replays recorded training/selection; no retuning in response to results."
+}
