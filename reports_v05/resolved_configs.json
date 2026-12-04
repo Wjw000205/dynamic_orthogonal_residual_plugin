@@ -1,0 +1,806 @@
+{
+  "2027/scalar": {
+    "source": {
+      "version": "0.2",
+      "seed": 2027,
+      "hidden_dim": 32,
+      "dropout": 0.1,
+      "local_length": 96,
+      "bins": 16,
+      "prototypes": 4,
+      "context_window": null,
+      "min_support": 64,
+      "ood_quantile": 0.99,
+      "filter_geometry_ood": true,
+      "rank_cap": 8,
+      "pseudocount": 128.0,
+      "penalty": 0.001,
+      "refine_steps": 20,
+      "full_horizon": 192,
+      "dct_dim": 64,
+      "geometry_dtype": "float64",
+      "cross_view": "identity",
+      "identity_dim": 8,
+      "random_control_stream": "spawned",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 64,
+      "epochs": 100,
+      "patience": 10,
+      "block_length": null,
+      "min_blocks": 8,
+      "bootstrap": 200,
+      "stability_quantile": 0.95
+    },
+    "adapter": {
+      "method": "fixed_geometry_head_adaptation",
+      "objectives": [
+        "FULL_MATCHED",
+        "SPACE_MATCHED"
+      ],
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "batch": 64,
+      "epochs": 100,
+      "patience": null,
+      "K": 3,
+      "H": 16,
+      "C": 1,
+      "normalization": "N*K*H*C",
+      "ordering_seed": 7127,
+      "head_dropout_seed": 7227,
+      "encoder_mode": "frozen eval",
+      "space_loss": "squared masked transposed basis coefficient error",
+      "select": "strict lower full raw S_select MSE over epochs 0..100; earliest tie",
+      "gate": "strict lower S_select raw vs base"
+    },
+    "groups": {
+      "FULL_MATCHED": {
+        "status": "OK",
+        "trainable": {
+          "experts.heads.0.0.weight": 1152,
+          "experts.heads.0.0.bias": 32,
+          "experts.heads.0.3.weight": 32,
+          "experts.heads.0.3.bias": 1,
+          "experts.heads.1.0.weight": 1152,
+          "experts.heads.1.0.bias": 32,
+          "experts.heads.1.3.weight": 32,
+          "experts.heads.1.3.bias": 1,
+          "experts.heads.2.0.weight": 1152,
+          "experts.heads.2.0.bias": 32,
+          "experts.heads.2.3.weight": 32,
+          "experts.heads.2.3.bias": 1
+        },
+        "allowed": [
+          true,
+          true,
+          true
+        ],
+        "steps": 2400,
+        "skipped": 0,
+        "per_head_updates": [
+          2400,
+          2400,
+          2400
+        ],
+        "per_epoch_supervised": [
+          238,
+          1536,
+          1536
+        ],
+        "best_epoch": 96,
+        "batch_order_id": "dbb94d3df35b56b7fa35361741d73cc5169440398776bc1824591693abaef292",
+        "dropout_end_id": "bef576cafba1f19240c938aab6abd47cab617ca6de039aa20529bbc9958150cb"
+      },
+      "SPACE_MATCHED": {
+        "status": "OK",
+        "trainable": {
+          "experts.heads.0.0.weight": 1152,
+          "experts.heads.0.0.bias": 32,
+          "experts.heads.0.3.weight": 32,
+          "experts.heads.0.3.bias": 1,
+          "experts.heads.1.0.weight": 1152,
+          "experts.heads.1.0.bias": 32,
+          "experts.heads.1.3.weight": 32,
+          "experts.heads.1.3.bias": 1,
+          "experts.heads.2.0.weight": 1152,
+          "experts.heads.2.0.bias": 32,
+          "experts.heads.2.3.weight": 32,
+          "experts.heads.2.3.bias": 1
+        },
+        "allowed": [
+          true,
+          true,
+          true
+        ],
+        "steps": 2400,
+        "skipped": 0,
+        "per_head_updates": [
+          2400,
+          2400,
+          2400
+        ],
+        "per_epoch_supervised": [
+          238,
+          1536,
+          1536
+        ],
+        "best_epoch": 98,
+        "batch_order_id": "dbb94d3df35b56b7fa35361741d73cc5169440398776bc1824591693abaef292",
+        "dropout_end_id": "bef576cafba1f19240c938aab6abd47cab617ca6de039aa20529bbc9958150cb"
+      }
+    }
+  },
+  "2027/dct": {
+    "source": {
+      "version": "0.2",
+      "seed": 2027,
+      "hidden_dim": 32,
+      "dropout": 0.1,
+      "local_length": 96,
+      "bins": 16,
+      "prototypes": 4,
+      "context_window": null,
+      "min_support": 64,
+      "ood_quantile": 0.99,
+      "filter_geometry_ood": true,
+      "rank_cap": 8,
+      "pseudocount": 128.0,
+      "penalty": 0.001,
+      "refine_steps": 20,
+      "full_horizon": 192,
+      "dct_dim": 64,
+      "geometry_dtype": "float64",
+      "cross_view": "identity",
+      "identity_dim": 8,
+      "random_control_stream": "spawned",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 64,
+      "epochs": 100,
+      "patience": 10,
+      "block_length": null,
+      "min_blocks": 8,
+      "bootstrap": 200,
+      "stability_quantile": 0.95
+    },
+    "adapter": {
+      "method": "fixed_geometry_head_adaptation",
+      "objectives": [
+        "FULL_MATCHED",
+        "SPACE_MATCHED"
+      ],
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "batch": 64,
+      "epochs": 100,
+      "patience": null,
+      "K": 3,
+      "H": 16,
+      "C": 1,
+      "normalization": "N*K*H*C",
+      "ordering_seed": 7127,
+      "head_dropout_seed": 7227,
+      "encoder_mode": "frozen eval",
+      "space_loss": "squared masked transposed basis coefficient error",
+      "select": "strict lower full raw S_select MSE over epochs 0..100; earliest tie",
+      "gate": "strict lower S_select raw vs base"
+    },
+    "groups": {
+      "FULL_MATCHED": {
+        "status": "OK",
+        "trainable": {
+          "experts.heads.1.0.weight": 1152,
+          "experts.heads.1.0.bias": 32,
+          "experts.heads.1.3.weight": 512,
+          "experts.heads.1.3.bias": 16,
+          "experts.heads.2.0.weight": 1152,
+          "experts.heads.2.0.bias": 32,
+          "experts.heads.2.3.weight": 512,
+          "experts.heads.2.3.bias": 16
+        },
+        "allowed": [
+          false,
+          true,
+          true
+        ],
+        "steps": 2400,
+        "skipped": 0,
+        "per_head_updates": [
+          0,
+          2400,
+          2400
+        ],
+        "per_epoch_supervised": [
+          0,
+          678,
+          1536
+        ],
+        "best_epoch": 99,
+        "batch_order_id": "dbb94d3df35b56b7fa35361741d73cc5169440398776bc1824591693abaef292",
+        "dropout_end_id": "fbd921ebc6a390c1f1e8257183afeb85a7c27930ea3a6f23fb5031ef159368ca"
+      },
+      "SPACE_MATCHED": {
+        "status": "OK",
+        "trainable": {
+          "experts.heads.1.0.weight": 1152,
+          "experts.heads.1.0.bias": 32,
+          "experts.heads.1.3.weight": 512,
+          "experts.heads.1.3.bias": 16,
+          "experts.heads.2.0.weight": 1152,
+          "experts.heads.2.0.bias": 32,
+          "experts.heads.2.3.weight": 512,
+          "experts.heads.2.3.bias": 16
+        },
+        "allowed": [
+          false,
+          true,
+          true
+        ],
+        "steps": 2400,
+        "skipped": 0,
+        "per_head_updates": [
+          0,
+          2400,
+          2400
+        ],
+        "per_epoch_supervised": [
+          0,
+          678,
+          1536
+        ],
+        "best_epoch": 96,
+        "batch_order_id": "dbb94d3df35b56b7fa35361741d73cc5169440398776bc1824591693abaef292",
+        "dropout_end_id": "fbd921ebc6a390c1f1e8257183afeb85a7c27930ea3a6f23fb5031ef159368ca"
+      }
+    }
+  },
+  "2028/scalar": {
+    "source": {
+      "version": "0.2",
+      "seed": 2028,
+      "hidden_dim": 32,
+      "dropout": 0.1,
+      "local_length": 96,
+      "bins": 16,
+      "prototypes": 4,
+      "context_window": null,
+      "min_support": 64,
+      "ood_quantile": 0.99,
+      "filter_geometry_ood": true,
+      "rank_cap": 8,
+      "pseudocount": 128.0,
+      "penalty": 0.001,
+      "refine_steps": 20,
+      "full_horizon": 192,
+      "dct_dim": 64,
+      "geometry_dtype": "float64",
+      "cross_view": "identity",
+      "identity_dim": 8,
+      "random_control_stream": "spawned",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 64,
+      "epochs": 100,
+      "patience": 10,
+      "block_length": null,
+      "min_blocks": 8,
+      "bootstrap": 200,
+      "stability_quantile": 0.95
+    },
+    "adapter": {
+      "method": "fixed_geometry_head_adaptation",
+      "objectives": [
+        "FULL_MATCHED",
+        "SPACE_MATCHED"
+      ],
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "batch": 64,
+      "epochs": 100,
+      "patience": null,
+      "K": 3,
+      "H": 16,
+      "C": 1,
+      "normalization": "N*K*H*C",
+      "ordering_seed": 7128,
+      "head_dropout_seed": 7228,
+      "encoder_mode": "frozen eval",
+      "space_loss": "squared masked transposed basis coefficient error",
+      "select": "strict lower full raw S_select MSE over epochs 0..100; earliest tie",
+      "gate": "strict lower S_select raw vs base"
+    },
+    "groups": {
+      "FULL_MATCHED": {
+        "status": "OK",
+        "trainable": {
+          "experts.heads.0.0.weight": 1152,
+          "experts.heads.0.0.bias": 32,
+          "experts.heads.0.3.weight": 32,
+          "experts.heads.0.3.bias": 1,
+          "experts.heads.1.0.weight": 1152,
+          "experts.heads.1.0.bias": 32,
+          "experts.heads.1.3.weight": 32,
+          "experts.heads.1.3.bias": 1,
+          "experts.heads.2.0.weight": 1152,
+          "experts.heads.2.0.bias": 32,
+          "experts.heads.2.3.weight": 32,
+          "experts.heads.2.3.bias": 1
+        },
+        "allowed": [
+          true,
+          true,
+          true
+        ],
+        "steps": 2400,
+        "skipped": 0,
+        "per_head_updates": [
+          2400,
+          2400,
+          2400
+        ],
+        "per_epoch_supervised": [
+          303,
+          1536,
+          1536
+        ],
+        "best_epoch": 100,
+        "batch_order_id": "254782f91220b2c9fea5079c5ff2a46786ab0904bfa01bd7a6805f44bafb4c1b",
+        "dropout_end_id": "6719e8f77fe558a83c32f48c6366b5b42cb6b811655c3c4ddf68c87e3a5b0809"
+      },
+      "SPACE_MATCHED": {
+        "status": "OK",
+        "trainable": {
+          "experts.heads.0.0.weight": 1152,
+          "experts.heads.0.0.bias": 32,
+          "experts.heads.0.3.weight": 32,
+          "experts.heads.0.3.bias": 1,
+          "experts.heads.1.0.weight": 1152,
+          "experts.heads.1.0.bias": 32,
+          "experts.heads.1.3.weight": 32,
+          "experts.heads.1.3.bias": 1,
+          "experts.heads.2.0.weight": 1152,
+          "experts.heads.2.0.bias": 32,
+          "experts.heads.2.3.weight": 32,
+          "experts.heads.2.3.bias": 1
+        },
+        "allowed": [
+          true,
+          true,
+          true
+        ],
+        "steps": 2400,
+        "skipped": 0,
+        "per_head_updates": [
+          2400,
+          2400,
+          2400
+        ],
+        "per_epoch_supervised": [
+          303,
+          1536,
+          1536
+        ],
+        "best_epoch": 99,
+        "batch_order_id": "254782f91220b2c9fea5079c5ff2a46786ab0904bfa01bd7a6805f44bafb4c1b",
+        "dropout_end_id": "6719e8f77fe558a83c32f48c6366b5b42cb6b811655c3c4ddf68c87e3a5b0809"
+      }
+    }
+  },
+  "2028/dct": {
+    "source": {
+      "version": "0.2",
+      "seed": 2028,
+      "hidden_dim": 32,
+      "dropout": 0.1,
+      "local_length": 96,
+      "bins": 16,
+      "prototypes": 4,
+      "context_window": null,
+      "min_support": 64,
+      "ood_quantile": 0.99,
+      "filter_geometry_ood": true,
+      "rank_cap": 8,
+      "pseudocount": 128.0,
+      "penalty": 0.001,
+      "refine_steps": 20,
+      "full_horizon": 192,
+      "dct_dim": 64,
+      "geometry_dtype": "float64",
+      "cross_view": "identity",
+      "identity_dim": 8,
+      "random_control_stream": "spawned",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 64,
+      "epochs": 100,
+      "patience": 10,
+      "block_length": null,
+      "min_blocks": 8,
+      "bootstrap": 200,
+      "stability_quantile": 0.95
+    },
+    "adapter": {
+      "method": "fixed_geometry_head_adaptation",
+      "objectives": [
+        "FULL_MATCHED",
+        "SPACE_MATCHED"
+      ],
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "batch": 64,
+      "epochs": 100,
+      "patience": null,
+      "K": 3,
+      "H": 16,
+      "C": 1,
+      "normalization": "N*K*H*C",
+      "ordering_seed": 7128,
+      "head_dropout_seed": 7228,
+      "encoder_mode": "frozen eval",
+      "space_loss": "squared masked transposed basis coefficient error",
+      "select": "strict lower full raw S_select MSE over epochs 0..100; earliest tie",
+      "gate": "strict lower S_select raw vs base"
+    },
+    "groups": {
+      "FULL_MATCHED": {
+        "status": "OK",
+        "trainable": {
+          "experts.heads.1.0.weight": 1152,
+          "experts.heads.1.0.bias": 32,
+          "experts.heads.1.3.weight": 512,
+          "experts.heads.1.3.bias": 16,
+          "experts.heads.2.0.weight": 1152,
+          "experts.heads.2.0.bias": 32,
+          "experts.heads.2.3.weight": 512,
+          "experts.heads.2.3.bias": 16
+        },
+        "allowed": [
+          false,
+          true,
+          true
+        ],
+        "steps": 2400,
+        "skipped": 0,
+        "per_head_updates": [
+          0,
+          2400,
+          2400
+        ],
+        "per_epoch_supervised": [
+          0,
+          916,
+          1536
+        ],
+        "best_epoch": 100,
+        "batch_order_id": "254782f91220b2c9fea5079c5ff2a46786ab0904bfa01bd7a6805f44bafb4c1b",
+        "dropout_end_id": "bc2ac6e8cbaddfea371f874e36a57e99b6b376bc0348f01fa612f53d6b76bbbc"
+      },
+      "SPACE_MATCHED": {
+        "status": "OK",
+        "trainable": {
+          "experts.heads.1.0.weight": 1152,
+          "experts.heads.1.0.bias": 32,
+          "experts.heads.1.3.weight": 512,
+          "experts.heads.1.3.bias": 16,
+          "experts.heads.2.0.weight": 1152,
+          "experts.heads.2.0.bias": 32,
+          "experts.heads.2.3.weight": 512,
+          "experts.heads.2.3.bias": 16
+        },
+        "allowed": [
+          false,
+          true,
+          true
+        ],
+        "steps": 2400,
+        "skipped": 0,
+        "per_head_updates": [
+          0,
+          2400,
+          2400
+        ],
+        "per_epoch_supervised": [
+          0,
+          916,
+          1536
+        ],
+        "best_epoch": 100,
+        "batch_order_id": "254782f91220b2c9fea5079c5ff2a46786ab0904bfa01bd7a6805f44bafb4c1b",
+        "dropout_end_id": "bc2ac6e8cbaddfea371f874e36a57e99b6b376bc0348f01fa612f53d6b76bbbc"
+      }
+    }
+  },
+  "2029/scalar": {
+    "source": {
+      "version": "0.2",
+      "seed": 2029,
+      "hidden_dim": 32,
+      "dropout": 0.1,
+      "local_length": 96,
+      "bins": 16,
+      "prototypes": 4,
+      "context_window": null,
+      "min_support": 64,
+      "ood_quantile": 0.99,
+      "filter_geometry_ood": true,
+      "rank_cap": 8,
+      "pseudocount": 128.0,
+      "penalty": 0.001,
+      "refine_steps": 20,
+      "full_horizon": 192,
+      "dct_dim": 64,
+      "geometry_dtype": "float64",
+      "cross_view": "identity",
+      "identity_dim": 8,
+      "random_control_stream": "spawned",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 64,
+      "epochs": 100,
+      "patience": 10,
+      "block_length": null,
+      "min_blocks": 8,
+      "bootstrap": 200,
+      "stability_quantile": 0.95
+    },
+    "adapter": {
+      "method": "fixed_geometry_head_adaptation",
+      "objectives": [
+        "FULL_MATCHED",
+        "SPACE_MATCHED"
+      ],
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "batch": 64,
+      "epochs": 100,
+      "patience": null,
+      "K": 3,
+      "H": 16,
+      "C": 1,
+      "normalization": "N*K*H*C",
+      "ordering_seed": 7129,
+      "head_dropout_seed": 7229,
+      "encoder_mode": "frozen eval",
+      "space_loss": "squared masked transposed basis coefficient error",
+      "select": "strict lower full raw S_select MSE over epochs 0..100; earliest tie",
+      "gate": "strict lower S_select raw vs base"
+    },
+    "groups": {
+      "FULL_MATCHED": {
+        "status": "OK",
+        "trainable": {
+          "experts.heads.0.0.weight": 1152,
+          "experts.heads.0.0.bias": 32,
+          "experts.heads.0.3.weight": 32,
+          "experts.heads.0.3.bias": 1,
+          "experts.heads.1.0.weight": 1152,
+          "experts.heads.1.0.bias": 32,
+          "experts.heads.1.3.weight": 32,
+          "experts.heads.1.3.bias": 1,
+          "experts.heads.2.0.weight": 1152,
+          "experts.heads.2.0.bias": 32,
+          "experts.heads.2.3.weight": 32,
+          "experts.heads.2.3.bias": 1
+        },
+        "allowed": [
+          true,
+          true,
+          true
+        ],
+        "steps": 2400,
+        "skipped": 0,
+        "per_head_updates": [
+          2400,
+          2400,
+          2400
+        ],
+        "per_epoch_supervised": [
+          251,
+          1536,
+          1536
+        ],
+        "best_epoch": 100,
+        "batch_order_id": "47fea54df02d29feb0031f2ee1c0d449c78da986ef94ef4172511cada5730f31",
+        "dropout_end_id": "00ed39c6ed72a7a57fd5bc67452463d95858db377fe77b9553469273e6ccc2ae"
+      },
+      "SPACE_MATCHED": {
+        "status": "OK",
+        "trainable": {
+          "experts.heads.0.0.weight": 1152,
+          "experts.heads.0.0.bias": 32,
+          "experts.heads.0.3.weight": 32,
+          "experts.heads.0.3.bias": 1,
+          "experts.heads.1.0.weight": 1152,
+          "experts.heads.1.0.bias": 32,
+          "experts.heads.1.3.weight": 32,
+          "experts.heads.1.3.bias": 1,
+          "experts.heads.2.0.weight": 1152,
+          "experts.heads.2.0.bias": 32,
+          "experts.heads.2.3.weight": 32,
+          "experts.heads.2.3.bias": 1
+        },
+        "allowed": [
+          true,
+          true,
+          true
+        ],
+        "steps": 2400,
+        "skipped": 0,
+        "per_head_updates": [
+          2400,
+          2400,
+          2400
+        ],
+        "per_epoch_supervised": [
+          251,
+          1536,
+          1536
+        ],
+        "best_epoch": 97,
+        "batch_order_id": "47fea54df02d29feb0031f2ee1c0d449c78da986ef94ef4172511cada5730f31",
+        "dropout_end_id": "00ed39c6ed72a7a57fd5bc67452463d95858db377fe77b9553469273e6ccc2ae"
+      }
+    }
+  },
+  "2029/dct": {
+    "source": {
+      "version": "0.2",
+      "seed": 2029,
+      "hidden_dim": 32,
+      "dropout": 0.1,
+      "local_length": 96,
+      "bins": 16,
+      "prototypes": 4,
+      "context_window": null,
+      "min_support": 64,
+      "ood_quantile": 0.99,
+      "filter_geometry_ood": true,
+      "rank_cap": 8,
+      "pseudocount": 128.0,
+      "penalty": 0.001,
+      "refine_steps": 20,
+      "full_horizon": 192,
+      "dct_dim": 64,
+      "geometry_dtype": "float64",
+      "cross_view": "identity",
+      "identity_dim": 8,
+      "random_control_stream": "spawned",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 64,
+      "epochs": 100,
+      "patience": 10,
+      "block_length": null,
+      "min_blocks": 8,
+      "bootstrap": 200,
+      "stability_quantile": 0.95
+    },
+    "adapter": {
+      "method": "fixed_geometry_head_adaptation",
+      "objectives": [
+        "FULL_MATCHED",
+        "SPACE_MATCHED"
+      ],
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "batch": 64,
+      "epochs": 100,
+      "patience": null,
+      "K": 3,
+      "H": 16,
+      "C": 1,
+      "normalization": "N*K*H*C",
+      "ordering_seed": 7129,
+      "head_dropout_seed": 7229,
+      "encoder_mode": "frozen eval",
+      "space_loss": "squared masked transposed basis coefficient error",
+      "select": "strict lower full raw S_select MSE over epochs 0..100; earliest tie",
+      "gate": "strict lower S_select raw vs base"
+    },
+    "groups": {
+      "FULL_MATCHED": {
+        "status": "OK",
+        "trainable": {
+          "experts.heads.1.0.weight": 1152,
+          "experts.heads.1.0.bias": 32,
+          "experts.heads.1.3.weight": 512,
+          "experts.heads.1.3.bias": 16,
+          "experts.heads.2.0.weight": 1152,
+          "experts.heads.2.0.bias": 32,
+          "experts.heads.2.3.weight": 512,
+          "experts.heads.2.3.bias": 16
+        },
+        "allowed": [
+          false,
+          true,
+          true
+        ],
+        "steps": 2400,
+        "skipped": 0,
+        "per_head_updates": [
+          0,
+          2400,
+          2400
+        ],
+        "per_epoch_supervised": [
+          0,
+          284,
+          1536
+        ],
+        "best_epoch": 99,
+        "batch_order_id": "47fea54df02d29feb0031f2ee1c0d449c78da986ef94ef4172511cada5730f31",
+        "dropout_end_id": "5fdd114bfc6c871b0ba2fa46147947c017cb97d42ed3640abc36aa374d526a1f"
+      },
+      "SPACE_MATCHED": {
+        "status": "OK",
+        "trainable": {
+          "experts.heads.1.0.weight": 1152,
+          "experts.heads.1.0.bias": 32,
+          "experts.heads.1.3.weight": 512,
+          "experts.heads.1.3.bias": 16,
+          "experts.heads.2.0.weight": 1152,
+          "experts.heads.2.0.bias": 32,
+          "experts.heads.2.3.weight": 512,
+          "experts.heads.2.3.bias": 16
+        },
+        "allowed": [
+          false,
+          true,
+          true
+        ],
+        "steps": 2400,
+        "skipped": 0,
+        "per_head_updates": [
+          0,
+          2400,
+          2400
+        ],
+        "per_epoch_supervised": [
+          0,
+          284,
+          1536
+        ],
+        "best_epoch": 99,
+        "batch_order_id": "47fea54df02d29feb0031f2ee1c0d449c78da986ef94ef4172511cada5730f31",
+        "dropout_end_id": "5fdd114bfc6c871b0ba2fa46147947c017cb97d42ed3640abc36aa374d526a1f"
+      }
+    }
+  }
+}
