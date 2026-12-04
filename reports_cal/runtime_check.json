@@ -1,0 +1,987 @@
+{
+  "status": "passed",
+  "policy_lock": "f764d5f526ecf6a4601a561d6cc14de5249ce098637918a46752658761a488ae",
+  "code": {
+    "check_cal_runtime.py": "082950b476c32e3b10b14d8f4d78429b636e96731b67a9fb9057ea345ea33e83",
+    "cal_runtime.py": "c6fbd5ccadf8832c2b5ce20be468698e70b82e53abc7f17274d9ea46cd628541",
+    "soft_runtime.py": "02a493046dfb4b14d8490556f08257df68aac5f5dbccaa57470da0457a591419",
+    "gain_runtime.py": "21d556dce99a82445d6538578d614e4afc9d46d44925d8d900839d41419ed237",
+    "gain_heads.py": "450d73dc748eb490db90aa6c36e30a263d201c58dbd02a4a5c03f7bfab7523ed",
+    "orthogonal_bands.py": "364da6d01dc7ce6c989ead80abd6b3641bca7dac3fea7cbc29369fd684a41379"
+  },
+  "torch": "2.5.1+cu121",
+  "device": "cpu",
+  "base_device": "cuda:0",
+  "sample": "Up to 12 historical fit inputs per fold; X,B only",
+  "calibrated_arms": [
+    "cal",
+    "cal_fixed",
+    "cal_ridge"
+  ],
+  "reference_arms": [
+    "soft",
+    "soft_fixed",
+    "soft_ridge"
+  ],
+  "atol": 1e-09,
+  "rtol": 0.0,
+  "dynamic_counts": {
+    "partial": 10589,
+    "attenuated": 10717,
+    "zero": 232,
+    "full": 278
+  },
+  "max_abs": {
+    "reconstruction": 2.220446049250313e-15,
+    "precalibration_alpha": 0.0,
+    "raw": 7.940870183631432e-14,
+    "scaled": 5.054073479171528e-14,
+    "padding": 0.0,
+    "reordered": 0.0,
+    "closed": 0.0,
+    "parts": 4.251032035065827e-14,
+    "basis_gram": 4.3520742565306136e-14,
+    "strength": 0.0,
+    "plain": 0.0,
+    "component_inner_product": 4.1563575576752454e-14,
+    "old_arm": 0.0
+  },
+  "rows": [
+    {
+      "fold": "2024-01",
+      "seed": 2027,
+      "inputs": 12,
+      "counts": {
+        "partial": 292,
+        "attenuated": 294,
+        "zero": 2,
+        "full": 7
+      },
+      "max_abs": {
+        "reconstruction": 1.5543122344752192e-15,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 4.3298697960381105e-14,
+        "component_inner_product": 1.8564469822229982e-14,
+        "raw": 7.940870183631432e-14,
+        "scaled": 4.228106580128621e-14,
+        "parts": 3.343202450989402e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-01",
+      "seed": 2028,
+      "inputs": 12,
+      "counts": {
+        "partial": 274,
+        "attenuated": 276,
+        "zero": 2,
+        "full": 11
+      },
+      "max_abs": {
+        "reconstruction": 1.5543122344752192e-15,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 2.5979218776228663e-14,
+        "component_inner_product": 3.160988616914924e-14,
+        "raw": 7.940870183631432e-14,
+        "scaled": 4.228106580128621e-14,
+        "parts": 3.343202450989402e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-01",
+      "seed": 2029,
+      "inputs": 12,
+      "counts": {
+        "partial": 289,
+        "attenuated": 292,
+        "zero": 3,
+        "full": 6
+      },
+      "max_abs": {
+        "reconstruction": 2.220446049250313e-15,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 4.3520742565306136e-14,
+        "component_inner_product": 4.507578930633496e-15,
+        "raw": 7.940870183631432e-14,
+        "scaled": 4.228106580128621e-14,
+        "parts": 3.343202450989402e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-02",
+      "seed": 2027,
+      "inputs": 12,
+      "counts": {
+        "partial": 275,
+        "attenuated": 277,
+        "zero": 3,
+        "full": 5
+      },
+      "max_abs": {
+        "reconstruction": 1.9984014443252818e-15,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 1.687538997430238e-14,
+        "component_inner_product": 4.1563575576752454e-14,
+        "raw": 6.69195601710193e-14,
+        "scaled": 5.054073479171528e-14,
+        "parts": 4.251032035065827e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-02",
+      "seed": 2028,
+      "inputs": 12,
+      "counts": {
+        "partial": 281,
+        "attenuated": 284,
+        "full": 7,
+        "zero": 4
+      },
+      "max_abs": {
+        "reconstruction": 1.7763568394002505e-15,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 3.3306690738754696e-14,
+        "component_inner_product": 5.682735666353489e-15,
+        "raw": 6.69195601710193e-14,
+        "scaled": 5.054073479171528e-14,
+        "parts": 4.251032035065827e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-02",
+      "seed": 2029,
+      "inputs": 12,
+      "counts": {
+        "partial": 278,
+        "attenuated": 280,
+        "full": 9,
+        "zero": 3
+      },
+      "max_abs": {
+        "reconstruction": 2.220446049250313e-15,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 2.55351295663786e-14,
+        "component_inner_product": 1.5081483814148367e-14,
+        "raw": 6.69195601710193e-14,
+        "scaled": 5.054073479171528e-14,
+        "parts": 4.251032035065827e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-03",
+      "seed": 2027,
+      "inputs": 12,
+      "counts": {
+        "partial": 287,
+        "attenuated": 290,
+        "zero": 4,
+        "full": 8
+      },
+      "max_abs": {
+        "reconstruction": 8.881784197001252e-16,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 2.6645352591003757e-14,
+        "component_inner_product": 1.3341072844628908e-15,
+        "raw": 5.234701561107613e-14,
+        "scaled": 3.778227730677486e-14,
+        "parts": 3.0743528382781715e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-03",
+      "seed": 2028,
+      "inputs": 12,
+      "counts": {
+        "partial": 297,
+        "attenuated": 300,
+        "full": 3,
+        "zero": 6
+      },
+      "max_abs": {
+        "reconstruction": 8.881784197001252e-16,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 3.730349362740526e-14,
+        "component_inner_product": 2.157998095124769e-15,
+        "raw": 5.234701561107613e-14,
+        "scaled": 3.778227730677486e-14,
+        "parts": 3.0743528382781715e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-03",
+      "seed": 2029,
+      "inputs": 12,
+      "counts": {
+        "partial": 291,
+        "attenuated": 294,
+        "full": 10,
+        "zero": 7
+      },
+      "max_abs": {
+        "reconstruction": 9.992007221626409e-16,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 2.886579864025407e-14,
+        "component_inner_product": 2.5360362231138647e-15,
+        "raw": 5.234701561107613e-14,
+        "scaled": 3.778227730677486e-14,
+        "parts": 3.0743528382781715e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-04",
+      "seed": 2027,
+      "inputs": 12,
+      "counts": {
+        "partial": 303,
+        "attenuated": 314,
+        "zero": 12,
+        "full": 4
+      },
+      "max_abs": {
+        "reconstruction": 8.881784197001252e-16,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 2.5979218776228663e-14,
+        "component_inner_product": 1.0556803726421193e-14,
+        "raw": 4.399692415946177e-14,
+        "scaled": 3.32502038055682e-14,
+        "parts": 2.759045162475937e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-04",
+      "seed": 2028,
+      "inputs": 12,
+      "counts": {
+        "partial": 318,
+        "attenuated": 327,
+        "zero": 10,
+        "full": 4
+      },
+      "max_abs": {
+        "reconstruction": 8.881784197001252e-16,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 3.930189507173054e-14,
+        "component_inner_product": 3.4047947826157142e-15,
+        "raw": 4.399692415946177e-14,
+        "scaled": 3.32502038055682e-14,
+        "parts": 2.759045162475937e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-04",
+      "seed": 2029,
+      "inputs": 12,
+      "counts": {
+        "partial": 300,
+        "attenuated": 311,
+        "full": 9,
+        "zero": 13
+      },
+      "max_abs": {
+        "reconstruction": 9.992007221626409e-16,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 2.2870594307278225e-14,
+        "component_inner_product": 1.2346034247933872e-14,
+        "raw": 4.399692415946177e-14,
+        "scaled": 3.32502038055682e-14,
+        "parts": 2.759045162475937e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-05",
+      "seed": 2027,
+      "inputs": 12,
+      "counts": {
+        "partial": 280,
+        "attenuated": 285,
+        "full": 9,
+        "zero": 6
+      },
+      "max_abs": {
+        "reconstruction": 1.1102230246251565e-15,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 1.9984014443252818e-14,
+        "component_inner_product": 1.1577511552016887e-14,
+        "raw": 6.37552077104031e-14,
+        "scaled": 2.6352943265084416e-14,
+        "parts": 2.1466118813040502e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-05",
+      "seed": 2028,
+      "inputs": 12,
+      "counts": {
+        "partial": 280,
+        "attenuated": 283,
+        "full": 8,
+        "zero": 7
+      },
+      "max_abs": {
+        "reconstruction": 1.3322676295501878e-15,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 2.3314683517128287e-14,
+        "component_inner_product": 4.998798343909052e-15,
+        "raw": 4.9682480351975755e-14,
+        "scaled": 2.6352943265084416e-14,
+        "parts": 2.1466118813040502e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-05",
+      "seed": 2029,
+      "inputs": 12,
+      "counts": {
+        "partial": 265,
+        "attenuated": 270,
+        "full": 19,
+        "zero": 8
+      },
+      "max_abs": {
+        "reconstruction": 1.3322676295501878e-15,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 2.3314683517128287e-14,
+        "component_inner_product": 3.9107559879272976e-15,
+        "raw": 6.37552077104031e-14,
+        "scaled": 2.6352943265084416e-14,
+        "parts": 2.1466118813040502e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-06",
+      "seed": 2027,
+      "inputs": 12,
+      "counts": {
+        "partial": 328,
+        "attenuated": 332,
+        "full": 4,
+        "zero": 7
+      },
+      "max_abs": {
+        "reconstruction": 9.992007221626409e-16,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 2.4868995751603507e-14,
+        "component_inner_product": 8.771838474775783e-15,
+        "raw": 3.8631424448265506e-14,
+        "scaled": 2.4624508161708025e-14,
+        "parts": 2.095318276523761e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-06",
+      "seed": 2028,
+      "inputs": 12,
+      "counts": {
+        "partial": 329,
+        "attenuated": 333,
+        "full": 3,
+        "zero": 8
+      },
+      "max_abs": {
+        "reconstruction": 9.992007221626409e-16,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 3.4861002973229915e-14,
+        "component_inner_product": 6.227513020221442e-15,
+        "raw": 3.8631424448265506e-14,
+        "scaled": 2.4624508161708025e-14,
+        "parts": 2.095318276523761e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-06",
+      "seed": 2029,
+      "inputs": 12,
+      "counts": {
+        "partial": 313,
+        "attenuated": 319,
+        "full": 13,
+        "zero": 11
+      },
+      "max_abs": {
+        "reconstruction": 9.992007221626409e-16,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 2.2648549702353193e-14,
+        "component_inner_product": 4.184916976299366e-15,
+        "raw": 3.8631424448265506e-14,
+        "scaled": 2.4624508161708025e-14,
+        "parts": 2.095318276523761e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-07",
+      "seed": 2027,
+      "inputs": 12,
+      "counts": {
+        "partial": 317,
+        "attenuated": 323,
+        "zero": 19,
+        "full": 7
+      },
+      "max_abs": {
+        "reconstruction": 1.1102230246251565e-15,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 3.3084646133829665e-14,
+        "component_inner_product": 7.017891926166449e-15,
+        "raw": 3.957945082788683e-14,
+        "scaled": 2.1714292690322434e-14,
+        "parts": 1.8174047336505517e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-07",
+      "seed": 2028,
+      "inputs": 12,
+      "counts": {
+        "partial": 319,
+        "attenuated": 324,
+        "zero": 20,
+        "full": 5
+      },
+      "max_abs": {
+        "reconstruction": 1.1102230246251565e-15,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 2.9976021664879227e-14,
+        "component_inner_product": 5.321727663984209e-15,
+        "raw": 3.957945082788683e-14,
+        "scaled": 2.1714292690322434e-14,
+        "parts": 1.8174047336505517e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-07",
+      "seed": 2029,
+      "inputs": 12,
+      "counts": {
+        "partial": 312,
+        "attenuated": 316,
+        "zero": 15,
+        "full": 10
+      },
+      "max_abs": {
+        "reconstruction": 1.2212453270876722e-15,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 3.064215547965432e-14,
+        "component_inner_product": 4.5430576026174465e-15,
+        "raw": 4.285460875053104e-14,
+        "scaled": 2.1714292690322434e-14,
+        "parts": 1.8174047336505517e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-08",
+      "seed": 2027,
+      "inputs": 12,
+      "counts": {
+        "partial": 320,
+        "attenuated": 324,
+        "full": 7,
+        "zero": 4
+      },
+      "max_abs": {
+        "reconstruction": 1.3322676295501878e-15,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 2.8199664825478976e-14,
+        "component_inner_product": 5.474630469227703e-15,
+        "raw": 7.793765632868599e-14,
+        "scaled": 1.9931972738973514e-14,
+        "parts": 1.9144408280880043e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-08",
+      "seed": 2028,
+      "inputs": 12,
+      "counts": {
+        "partial": 315,
+        "attenuated": 319,
+        "zero": 4,
+        "full": 4
+      },
+      "max_abs": {
+        "reconstruction": 1.3322676295501878e-15,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 2.2648549702353193e-14,
+        "component_inner_product": 9.872613642301323e-15,
+        "raw": 7.793765632868599e-14,
+        "scaled": 2.0567748892919013e-14,
+        "parts": 1.858452627900853e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-08",
+      "seed": 2029,
+      "inputs": 12,
+      "counts": {
+        "partial": 301,
+        "attenuated": 305,
+        "full": 13,
+        "zero": 4
+      },
+      "max_abs": {
+        "reconstruction": 1.1102230246251565e-15,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 3.397282455352979e-14,
+        "component_inner_product": 6.759452190192094e-15,
+        "raw": 7.793765632868599e-14,
+        "scaled": 2.4140411891693248e-14,
+        "parts": 1.9272777818102327e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-09",
+      "seed": 2027,
+      "inputs": 12,
+      "counts": {
+        "partial": 294,
+        "attenuated": 295,
+        "zero": 2,
+        "full": 9
+      },
+      "max_abs": {
+        "reconstruction": 8.881784197001252e-16,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 2.4868995751603507e-14,
+        "component_inner_product": 4.813889982355369e-15,
+        "raw": 4.5852210917018965e-14,
+        "scaled": 1.504287146236738e-14,
+        "parts": 1.0865819962541101e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-09",
+      "seed": 2028,
+      "inputs": 12,
+      "counts": {
+        "partial": 303,
+        "attenuated": 303,
+        "full": 11,
+        "zero": 1
+      },
+      "max_abs": {
+        "reconstruction": 1.1102230246251565e-15,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 4.063416270128073e-14,
+        "component_inner_product": 2.587675661712248e-15,
+        "raw": 4.5852210917018965e-14,
+        "scaled": 1.504287146236738e-14,
+        "parts": 1.0865819962541101e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-09",
+      "seed": 2029,
+      "inputs": 12,
+      "counts": {
+        "partial": 293,
+        "attenuated": 293,
+        "full": 15,
+        "zero": 2
+      },
+      "max_abs": {
+        "reconstruction": 9.992007221626409e-16,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 4.3076653355456074e-14,
+        "component_inner_product": 4.7211493372621146e-15,
+        "raw": 4.5852210917018965e-14,
+        "scaled": 1.504287146236738e-14,
+        "parts": 1.0865819962541101e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-10",
+      "seed": 2027,
+      "inputs": 12,
+      "counts": {
+        "partial": 290,
+        "attenuated": 291,
+        "full": 6,
+        "zero": 2
+      },
+      "max_abs": {
+        "reconstruction": 1.5543122344752192e-15,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 1.687538997430238e-14,
+        "component_inner_product": 9.612803963930944e-15,
+        "raw": 4.331257574818892e-14,
+        "scaled": 1.4474099002681484e-14,
+        "parts": 9.617306950815419e-15,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-10",
+      "seed": 2028,
+      "inputs": 12,
+      "counts": {
+        "partial": 289,
+        "attenuated": 289,
+        "full": 11,
+        "zero": 2
+      },
+      "max_abs": {
+        "reconstruction": 1.3322676295501878e-15,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 3.1530333899354446e-14,
+        "component_inner_product": 1.095761053042292e-14,
+        "raw": 4.331257574818892e-14,
+        "scaled": 1.1993878112903644e-14,
+        "parts": 9.5962734286692e-15,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-10",
+      "seed": 2029,
+      "inputs": 12,
+      "counts": {
+        "partial": 284,
+        "attenuated": 285,
+        "full": 10,
+        "zero": 2
+      },
+      "max_abs": {
+        "reconstruction": 1.3322676295501878e-15,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 2.1538326677728037e-14,
+        "component_inner_product": 3.0901789447986e-14,
+        "raw": 4.39648317751562e-14,
+        "scaled": 1.692916640205766e-14,
+        "parts": 1.1296519275560968e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-11",
+      "seed": 2027,
+      "inputs": 12,
+      "counts": {
+        "partial": 280,
+        "attenuated": 282,
+        "zero": 6,
+        "full": 2
+      },
+      "max_abs": {
+        "reconstruction": 9.992007221626409e-16,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 2.90878432451791e-14,
+        "component_inner_product": 7.473127606327913e-15,
+        "raw": 5.414592385566408e-14,
+        "scaled": 3.484885990889808e-14,
+        "parts": 2.8244767635854373e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-11",
+      "seed": 2028,
+      "inputs": 12,
+      "counts": {
+        "partial": 281,
+        "attenuated": 283,
+        "zero": 8,
+        "full": 4
+      },
+      "max_abs": {
+        "reconstruction": 1.2212453270876722e-15,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 3.552713678800501e-14,
+        "component_inner_product": 8.813847868103541e-15,
+        "raw": 5.414592385566408e-14,
+        "scaled": 3.484885990889808e-14,
+        "parts": 2.8244767635854373e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-11",
+      "seed": 2029,
+      "inputs": 12,
+      "counts": {
+        "partial": 282,
+        "attenuated": 284,
+        "full": 5,
+        "zero": 6
+      },
+      "max_abs": {
+        "reconstruction": 1.1102230246251565e-15,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 3.26405569239796e-14,
+        "component_inner_product": 2.561902123218513e-15,
+        "raw": 5.414592385566408e-14,
+        "scaled": 3.484885990889808e-14,
+        "parts": 2.8244767635854373e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-12",
+      "seed": 2027,
+      "inputs": 12,
+      "counts": {
+        "partial": 272,
+        "attenuated": 275,
+        "zero": 7,
+        "full": 5
+      },
+      "max_abs": {
+        "reconstruction": 1.9984014443252818e-15,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 2.886579864025407e-14,
+        "component_inner_product": 2.0998985016239666e-14,
+        "raw": 5.984102102729594e-14,
+        "scaled": 1.3076779242782166e-14,
+        "parts": 1.0620736061450753e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-12",
+      "seed": 2028,
+      "inputs": 12,
+      "counts": {
+        "partial": 279,
+        "attenuated": 284,
+        "zero": 6,
+        "full": 7
+      },
+      "max_abs": {
+        "reconstruction": 1.7763568394002505e-15,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 2.7533531010703882e-14,
+        "component_inner_product": 9.221748384793335e-15,
+        "raw": 5.984102102729594e-14,
+        "scaled": 1.3076779242782166e-14,
+        "parts": 1.0620736061450753e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    },
+    {
+      "fold": "2024-12",
+      "seed": 2029,
+      "inputs": 12,
+      "counts": {
+        "partial": 278,
+        "attenuated": 281,
+        "zero": 6,
+        "full": 8
+      },
+      "max_abs": {
+        "reconstruction": 1.7763568394002505e-15,
+        "plain": 0.0,
+        "strength": 0.0,
+        "precalibration_alpha": 0.0,
+        "old_arm": 0.0,
+        "basis_gram": 2.5757174171303632e-14,
+        "component_inner_product": 1.0778546557059526e-14,
+        "raw": 5.984102102729594e-14,
+        "scaled": 1.3076779242782166e-14,
+        "parts": 1.0620736061450753e-14,
+        "padding": 0.0,
+        "closed": 0.0,
+        "reordered": 0.0
+      }
+    }
+  ]
+}

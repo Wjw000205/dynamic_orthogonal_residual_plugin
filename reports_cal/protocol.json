@@ -1,0 +1,36 @@
+{
+  "version": "gain-cal-v3",
+  "parent": "5c73e93cf3daab7dd29260aae0279d6edabcf53b plus archived local gain-soft-v2 Weather experiments",
+  "months": [
+    "2024-01",
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12"
+  ],
+  "seeds": [
+    2027,
+    2028,
+    2029
+  ],
+  "warm": [
+    "2023-10",
+    "2023-11",
+    "2023-12"
+  ],
+  "data": "Previously unseen calendar 2024 Weather DLinear, first new target Jan 1 00:10. Frozen checkpoint, scaler, all 21 channels. Complete ten-minute histories L336 and labels H96. Missing or discontinuous windows excluded. Earlier observed windows may be used as past in later folds.",
+  "training": "As gain-soft-v2. Per month fit original ridge pool, MLP and TCN anew on 384 uniformly spaced valid windows within [M-35d,M-14d), all if fewer, extend left only if empty. 6 epochs, batch16, same seeds/order. Preserve high band. Rebuild v2 dynamic, fixed, restricted ridge choices and alpha exactly. All plans locked before new scoring.",
+  "history": "Four 84-hour intervals in final 14 days, complete labels inside each. Previous three folds contribute their own out-of-fit calibration matrices with decay 1,.7,.49 and total support cap 5. Use prior 2023 archive to initialize. Match and partition using v2, final pre-attenuation alpha from v2. Missing periods have zero support. Freeze assignments across direct v2/v3 contrasts.",
+  "features": "For each assigned direction group use the 16 period records with nonzero support. Estimate uncertainty from leave-one-period-out refits of alpha with the retained period weights, jackknife spread divided by max(alpha,.1), clipped at one. Single period has maximal uncertainty. Instability = weighted fraction with nonpositive gain at alpha. Reversal = clipped shortfall below break-even in most recent available current period, use instability if unavailable. Treat estimates as diagnostics, not confidence guarantees.",
+  "calibration": "2023 is now development data. Fit bounded monotone attenuation to the original 12 months of out-of-fit decisions and their later observed quadratic risks. Freeze before 2024 scoring, no 2024 evaluation labels for tuning. Features intercept, uncertainty, instability, reversal. Multiplier 1-X beta. beta>=0, sum<=1. Regularize toward [0,.15,.15,.1] with .005 times total prediction energy; fit separately low/high, then by expert within each band with penalty .05 times band energy toward band fit. Weight monthly risks by origin count; no extra seed selection. Apply same recipe separately to v2 dynamic, fixed, ridge-restricted. Optimize risk without changing underlying experts or geometry.",
+  "primary": "cal (dynamic) vs soft (current dynamic), soft_fixed, soft_ridge (previous best), base. MSE primary, MAE secondary. No-rain sensitivity. Report every seed, monthly regressions and component contributions. cal_fixed and cal_ridge are matched controls.",
+  "ablations": "Constant shrinkage, pooled frequency, band-only, no uncertainty, no stability, low-only and high-only recalibration (unchanged other band), compare hard dynamic and fixed as historical anchors. Measure over-correction by counterfactual optimal scale within same chosen expert. No test-dependent changes.",
+  "statistics": "Pair by origin, average matched seeds first. 2000 moving-block draws length 96 within each continuous run and month, intervals only on runs >=192. Ratios of aggregate gains. Recompute soft [0,1] and binary ceilings per month, seed and target on new evaluation after plan lock. Use common soft ceiling for all method deltas."
+}
