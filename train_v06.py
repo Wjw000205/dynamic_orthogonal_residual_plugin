@@ -124,7 +124,12 @@ def train(p,train_data,select,seed,cap,ident):
 def main():
     assert read(OUT/"structural_checks.json")["status"]=="OK"
     for seed in SEEDS:
-        orig,source_sha=source(seed)
+        try:
+            orig,source_sha=source(seed)
+        except (OSError,ValueError,RuntimeError) as exc:
+            for cap in (1,6):
+                write(folder(seed,cap)/"failure.json",dict(status="BLOCKED_SOURCE",reason=repr(exc)))
+            continue
         data=generate(4,seed,"core")[0]
         old=read(Path(f"reports_v05/runs/{seed}/dct/source.json"))["samples"]
         assert all(digest(*d[0].tensors)==old[s] for s,d in data.items())
@@ -133,7 +138,12 @@ def main():
             dest=folder(seed,cap)
             if (dest/"best.pt").exists():
                 saved=torch.load(dest/"best.pt",weights_only=True,map_location="cpu")
-                assert saved["training"]["sources"]["source_sha"]==source_sha and saved["training"]["cap"]==cap
+                if (dest/"receipt.json").exists():
+                    assert read(dest/"receipt.json")["best_sha"]==sha(dest/"best.pt")
+                record=saved["training"]
+                assert record["sources"]["source_sha"]==source_sha and record["cap"]==cap
+                assert record["sources"]["samples"]==old and record["epochs"]==100 and len(record["trace"])==101
+                ComponentPlugin.restore(saved["model"])
                 continue
             torch.manual_seed(seed+6000)
             p=ComponentPlugin.from_legacy(orig,cap).to(DEVICE)

@@ -1,5 +1,6 @@
 """Versioned component predictor on a frozen union of temporal directions."""
 import copy
+import tempfile
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -31,9 +32,13 @@ def balanced(rank, cap):
 def atomic_save(path,payload):
     path=Path(path)
     path.parent.mkdir(parents=True,exist_ok=True)
-    tmp=path.with_suffix(path.suffix+".tmp")
-    torch.save(payload,tmp)
-    tmp.replace(path)
+    with tempfile.NamedTemporaryFile(dir=path.parent,prefix=path.name,suffix=".tmp",delete=False) as f:
+        tmp=Path(f.name)
+    try:
+        torch.save(payload,tmp)
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 class ConditionalReadout(nn.Module):
@@ -69,6 +74,10 @@ class ComponentPlugin(Plugin):
         nn.Module.__init__(self)
         self.spec,self.cfg,self.ranks=spec,cfg,tuple(ranks)
         self.h,self.seed,self.indices,self.meta=h,cfg.seed,tuple(indices),copy.deepcopy(meta)
+        if len(set(indices))!=len(indices) or len(set(meta["columns"]))!=len(meta["columns"]):
+            raise ValueError("expected distinct target and channel identities")
+        if tuple(meta.get("target_indices",indices))!=self.indices or meta.get("H",h)!=h:
+            raise ValueError("source target order or horizon mismatch")
         if cfg.hidden_dim!=32 or len(ranks)!=cfg.prototypes+1 or not self.indices or min(indices)<0 or max(indices)>=len(meta["columns"]):
             raise ValueError("incompatible encoder or input schema")
         if any(r<0 or r>min(spec.rank_budget,spec.dictionary_dim,h) for r in ranks):
@@ -127,7 +136,36 @@ class ComponentPlugin(Plugin):
                 raise ValueError("invalid direction ownership or padding")
             torch.testing.assert_close(u.T@u,torch.eye(r,device=u.device,dtype=u.dtype),atol=3e-5,rtol=2e-5)
 
+    def select(self,*args,**kwargs):
+        self.validate()
+        return super().select(*args,**kwargs)
+
+    def check_architecture(self):
+        net=self.predictor
+        if type(net) is not ConditionalReadout or self.experts.cfg!=self.cfg:
+            raise ValueError("unregistered component architecture")
+        for layers,expected in [(net.features,(100,64,64)),(net.readout,(160,64,64))]:
+            if len(layers)!=3 or type(layers[1]) is not nn.GELU or layers[1].approximate!="none":
+                raise ValueError("component activation differs from schema")
+            for layer,cin,cout in zip((layers[0],layers[2]),expected,expected[1:]):
+                if type(layer) is not nn.Linear or (layer.in_features,layer.out_features)!=(cin,cout):
+                    raise ValueError("component affine map differs from schema")
+        if len(net.temporal)!=4 or type(net.embedding) is not nn.Linear or (net.embedding.in_features,net.embedding.out_features)!=(128,64):
+            raise ValueError("component encoder differs from schema")
+        for i,cin in ((0,67),(2,64)):
+            conv,act=net.temporal[i],net.temporal[i+1]
+            if (type(conv) is not nn.Conv1d or type(act) is not nn.GELU or act.approximate!="none"
+                or (conv.in_channels,conv.out_channels,conv.groups)!=(cin,64,1) or conv.kernel_size!=(3,)
+                or conv.padding!=(1,) or conv.stride!=(1,) or conv.dilation!=(1,) or conv.padding_mode!="zeros"):
+                raise ValueError("component temporal encoder differs from schema")
+
+    def gate(self):
+        if self.stage=="LEGACY_REPLAY_UNBOUND":
+            raise ValueError("component models require bound selection")
+        return super().gate()
+
     def dependency_id(self):
+        self.check_architecture()
         return fingerprint([super().dependency_id(),asdict(self.spec),self.ranks,self.meta,"shared-conv67x64-v1"])
 
     def train(self,mode=True):

@@ -168,7 +168,20 @@ def admission():
     axis=m.union[state[0],:,0]
     target=coeff[:,None]*axis
     close("collision_target",target@axis,coeff)
-    write(OUT/"collision.json",dict(history_stat=stats(x)[:,1].tolist(),state=state.tolist(),
+    # This grid has an exactly representable affine slope. Identical single-sample
+    # GEMM shapes also avoid small batch-lane rounding differences.
+    x65=torch.zeros(2,65,4)
+    x65[0,:3,1]=torch.tensor([1.,-2.,1.])
+    x65[1,:,1]=x65[0,:,1].flip(0)
+    ca,qa,sa,*_=m.encode(x65[:1],b[:1])
+    cb,qb,sb,*_=m.encode(x65[1:],b[1:])
+    assert torch.equal(stats(x65[:1]),stats(x65[1:])) and torch.equal(ca,cb)
+    assert torch.equal(qa,qb) and torch.equal(sa,sb)
+    axis65=m.union[sa[0],:,0]
+    exact_coeff=x65[:,-1,1]-x65[:,0,1]
+    close("collision_exact_input_coeff",(exact_coeff[:,None]*axis65)@axis65,exact_coeff)
+    write(OUT/"collision.json",dict(exact_fixture=dict(history_length=65,bit_equal_stats=True,
+            bit_equal_encoder=True,bit_equal_query=True,state=int(sa),coefficients=exact_coeff.tolist()),history_stat=stats(x)[:,1].tolist(),state=state.tolist(),
           coefficient=coeff.tolist(),projected_target_coeff=(target@axis).tolist(),encoder_max_error=ERR["collision_encoder"]))
     write(OUT/"structural_checks.json",dict(status="OK",**results,errors=ERR,legacy_replay=replay))
 

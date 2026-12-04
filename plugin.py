@@ -339,6 +339,16 @@ class Plugin(nn.Module):
     @classmethod
     def load(cls,path,expected=None,legacy_replay=False):
         data = torch.load(path,map_location="cpu",weights_only=True)
+        if str(data.get("version","")).startswith("component-"):
+            from component_v06 import ComponentPlugin
+            if legacy_replay:
+                raise ValueError("legacy replay cannot authorize a component bundle")
+            if expected is not None:
+                for key in ("columns","targets","target_indices","scale","scaler_mean","scaler_scale","checkpoint_hash","H","L"):
+                    value=data["h"] if key=="H" else list(data["indices"]) if key=="target_indices" else data["meta"].get(key)
+                    if key in expected and expected[key]!=value:
+                        raise ValueError("incompatible component input schema: "+key)
+            return ComponentPlugin.restore(data)
         cfg=Config(**data["config"]) if "config" in data else legacy_exact(data["seed"])
         if data.get("config_hash",cfg.digest)!=cfg.digest:
             raise ValueError("configuration digest mismatch")
