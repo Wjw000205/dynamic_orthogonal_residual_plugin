@@ -68,7 +68,7 @@ def active_rotations(rotations,participating,unfrozen):
     return updated
 
 
-def train(p,train_data,select,seed,cap,ident):
+def train(p,train_data,select,seed,cap,ident,*,train_rotations=True,destination=None):
     opt=torch.optim.AdamW([{"params":p.predictor.parameters()},{"params":p.rotations.parameters()}],
                           lr=.001,weight_decay=.0001)
     slots=torch.unique(p.owner[p.owner>=0],sorted=True)
@@ -86,7 +86,8 @@ def train(p,train_data,select,seed,cap,ident):
     for ep in range(1,101):
         running=torch.zeros((),device=DEVICE)
         seen=0
-        p.rotations.requires_grad_(ep>10)
+        rotate=train_rotations and ep>10
+        p.rotations.requires_grad_(rotate)
         order=torch.randperm(len(train_data[0]),generator=gen)
         schedule.update(order.numpy().tobytes())
         p.train()
@@ -99,7 +100,7 @@ def train(p,train_data,select,seed,cap,ident):
             loss=coeff_loss(q,m,r)
             opt.zero_grad(set_to_none=True)
             loss.backward()
-            for j,updated in enumerate(active_rotations(p.rotations,participating,ep>10)):
+            for j,updated in enumerate(active_rotations(p.rotations,participating,rotate)):
                 updates[j]+=int(updated)
             opt.step()
             steps+=1
@@ -123,7 +124,8 @@ def train(p,train_data,select,seed,cap,ident):
                 rotation_parameters=sum(a.numel() for a in p.rotations),
                 optimizer_participating_parameters=sum(v.numel() for v in opt.state),
                 union_hash=digest(p.union),source_columns=p.meta["source_columns"],owner=p.owner.tolist())
-    dest=folder(seed,cap)
+    dest=folder(seed,cap) if destination is None else Path(destination)
+    record["train_rotations"]=train_rotations
     then=clock()
     atomic_save(dest/"best.pt",dict(model=p.bundle(),training=record))
     write(dest/"receipt.json",dict(status="OK",best_sha=sha(dest/"best.pt"),atomic_export_seconds=clock()-then))

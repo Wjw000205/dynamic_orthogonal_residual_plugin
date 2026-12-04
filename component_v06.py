@@ -11,6 +11,10 @@ from inference_v04 import PreparedPlugin
 from settings import Config, fingerprint
 
 
+LEGACY_COMPONENTS="component-v06.1"
+COORDINATE_READOUT="component-coordinate-v1"
+
+
 @dataclass(frozen=True)
 class ComponentSpec:
     max_components: int
@@ -19,7 +23,7 @@ class ComponentSpec:
     version: str = "component-v06.1"
 
     def __post_init__(self):
-        if self.version!="component-v06.1" or any(type(x)!=int or x<1 for x in
+        if self.version not in (LEGACY_COMPONENTS,COORDINATE_READOUT) or any(type(x)!=int or x<1 for x in
                 (self.max_components,self.rank_budget,self.dictionary_dim)):
             raise ValueError("invalid component specification")
 
@@ -42,8 +46,12 @@ def atomic_save(path,payload):
 
 
 class ConditionalReadout(nn.Module):
-    def __init__(self):
+    def __init__(self,coordinate_horizon=None):
         super().__init__()
+        if coordinate_horizon is not None:
+            if not 1<=coordinate_horizon<=64:
+                raise ValueError("complete coordinate readout requires 1 <= H <= 64")
+            self.register_buffer("time_coordinates",torch.eye(coordinate_horizon))
         self.features=nn.Sequential(nn.Linear(100,64),nn.GELU(),nn.Linear(64,64))
         self.temporal=nn.Sequential(nn.Conv1d(67,64,3,padding=1),nn.GELU(),
                                     nn.Conv1d(64,64,3,padding=1),nn.GELU())
@@ -65,7 +73,14 @@ class ConditionalReadout(nn.Module):
         pooled=torch.cat((hidden.mean(-1),(hidden.square().mean(-1)+1e-8).sqrt()),-1)
         e=self.embedding(pooled).reshape(n,k,c,64)
         w=self.readout(torch.cat((e,ctx[:,None].expand(-1,k,-1,-1)),-1))
-        m=torch.einsum("nhcd,nkcd->nkhc",z,w)
+        read_basis=z
+        coords=getattr(self,"time_coordinates",None)
+        if coords is not None:
+            # The descriptor still sees all learned features; only the final synthesis map changes.
+            fixed=coords[None,:,None,:].expand(n,-1,c,-1)
+            read_basis=torch.cat((fixed,z[...,h:]),dim=-1)
+            coeff_z=q.transpose(-1,-2)@read_basis.reshape(n,1,h,c*64)
+        m=torch.einsum("nhcd,nkcd->nkhc",read_basis,w)
         return m,coeff_z.reshape(n,k,r,c,64)
 
 
@@ -85,7 +100,7 @@ class ComponentPlugin(Plugin):
         self.experts=Candidates(cfg,len(meta["columns"]))
         del self.experts.heads
         self.experts.eval().requires_grad_(False)
-        self.predictor=ConditionalReadout()
+        self.predictor=ConditionalReadout(h if spec.version==COORDINATE_READOUT else None)
         self.rotations=nn.ParameterList([nn.Parameter(torch.zeros(r,r)) for r in ranks])
         width=max(1,max(ranks))
         self.register_buffer("union",torch.zeros(len(ranks),h,width))
@@ -103,7 +118,7 @@ class ComponentPlugin(Plugin):
         return self.union
 
     @classmethod
-    def from_legacy(cls,p,cap,max_components=8):
+    def from_legacy(cls,p,cap,max_components=8,*,version=LEGACY_COMPONENTS):
         if not 1<=cap<=max_components: raise ValueError("invalid group cap")
         frames=[];columns=[]
         for q,m in zip(p.q,p.mask):
@@ -112,7 +127,7 @@ class ComponentPlugin(Plugin):
             frames.append(torch.stack([q[k,:,t] for k,t in keys],1) if keys else q.new_empty(p.h,0))
         meta={k:copy.deepcopy(p.meta[k]) for k in ("columns","targets","target_indices","scale","checkpoint_hash","L","H","splits","scaler_mean","scaler_scale") if k in p.meta}
         meta.update(source_columns=columns,source_dependency=p.dependency_id(),source_selection=p.selection["id"])
-        spec=ComponentSpec(max_components,p.cfg.rank_cap,p.h if p.h<=p.cfg.full_horizon else min(p.cfg.dct_dim,p.h))
+        spec=ComponentSpec(max_components,p.cfg.rank_cap,p.h if p.h<=p.cfg.full_horizon else min(p.cfg.dct_dim,p.h),version=version)
         obj=cls(p.h,p.indices,meta,p.cfg,spec,[v.shape[1] for v in frames]).to(p.q.device)
         st=p.experts.state_dict()
         obj.experts.load_state_dict({k:st[k] for k in obj.experts.state_dict()},strict=True)
@@ -128,6 +143,12 @@ class ComponentPlugin(Plugin):
         return obj.eval()
 
     def validate(self):
+        coords=getattr(self.predictor,"time_coordinates",None)
+        if self.spec.version==COORDINATE_READOUT:
+            if coords is None or not torch.equal(coords,torch.eye(self.h,device=self.union.device,dtype=self.union.dtype)):
+                raise ValueError("invalid coordinate readout basis")
+        elif coords is not None:
+            raise ValueError("unexpected coordinate basis on legacy readout")
         if self.frame_policy not in ("global","routed"): raise ValueError("frame policy")
         for j,r in enumerate(self.ranks):
             u=self.union[j,:,:r]
@@ -244,7 +265,7 @@ class ComponentPlugin(Plugin):
 
     @classmethod
     def restore(cls,data):
-        if data["version"]!="component-v06.1": raise ValueError("unknown component schema")
+        if data["version"]!=data["spec"]["version"]: raise ValueError("inconsistent component schema")
         obj=cls(data["h"],data["indices"],data["meta"],Config(**data["config"]),ComponentSpec(**data["spec"]),data["ranks"])
         obj.load_state_dict(data["state"],strict=True)
         obj.stage,obj.discovery,obj.selection,obj.frame_policy=(data[k] for k in ("stage","discovery","selection","frame_policy"))
