@@ -3,6 +3,20 @@
 在冻结的官方预测后叠加三个可带符号的修正。候选网络只读合法历史与基模预测。对每个状态，三个时间子空间互相正交，在所有输出通道间共享。总时间秩上限为 8，允许零秩，也允许一个候选占用全部方向。平方误差贡献在完整预测窗口的标准化坐标上核算。
 
 
+
+## 固定联合空间的系数读出
+
+可选的 `component-coordinate-v1` 在相同的八维联合空间上给读出提供完整时间坐标。固定与可学习旋转均有从头匹配训练的 CAP6 制品；既有制品保持各自版本。下例加载 2027 的可旋转制品，返回实际执行的分量与预测。
+
+~~~python
+from plugin import Plugin
+
+model = Plugin.load("reports_coefficient_fix/runs/2027/rotated/selected.pt").eval()
+out = model.prepare_inference()(X, B, return_aux=True)
+~~~
+
+[修正报告](reports_coefficient_fix/validation_report.md) · [配对协议](reports_coefficient_fix/protocol.md) · [复现及坐标公式](reports_coefficient_fix/reproduce.md)
+
 ## v0.6 共享组件预测
 
 v0.6 在已有联合时间空间内学习 Cayley 旋转，以共享网络按组件投影预测修正。组件槽位独立于三个输入视图。三个合成开发 seed 的 CAP1 / CAP6 平均 MSE 为 0.183393 / 0.046523；旧 v0.5 DCT SPACE 回放为 0.029201。

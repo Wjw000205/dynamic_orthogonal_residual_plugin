@@ -1,5 +1,4 @@
 """Paired fixed-union adaptation. No final evaluation data enter this module."""
-import copy
 import subprocess
 from pathlib import Path
 import torch
