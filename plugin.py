@@ -42,6 +42,12 @@ def query(x,b,idx):
     return torch.stack([b,b-x[:,-1:,idx],b.diff(dim=1,prepend=b[:,:1]),pos],-1)
 
 
+def project_candidates(q, candidates):
+    coefficients = torch.einsum("bkhr,bkhc->bkrc", q, candidates)
+    components = torch.einsum("bkhr,bkrc->bkhc", q, coefficients)
+    return coefficients, components
+
+
 def pooled(y,bins=16):
     n,c,l = y.shape
     pool = lambda z: F.adaptive_avg_pool1d(z.reshape(n*c,1,l),bins).reshape(n,c,bins)
@@ -306,8 +312,7 @@ class Plugin(nn.Module):
                 pred[take]+=(u@(u.transpose(-1,-2)@candidates)).sum(1)
             return pred
         m=self.experts(x,b,self.indices)
-        coef = torch.einsum("bkhr,bkhc->bkrc",q,m)
-        raw = torch.einsum("bkhr,bkrc->bkhc",q,coef)
+        coef,raw = project_candidates(q,m)
         active = raw*gate
         pred = b+active.sum(1)
         if not return_aux:
