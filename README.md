@@ -17,6 +17,8 @@ out = model.prepare_inference()(X, B, return_aux=True)
 
 [修正报告](reports_coefficient_fix/validation_report.md) · [配对协议](reports_coefficient_fix/protocol.md) · [复现及坐标公式](reports_coefficient_fix/reproduce.md)
 
+[组件学习独立性实验](reports_independence/validation_report.md) · [八维空间覆盖与系数符号、幅值诊断](reports_residual_sign/README.md)
+
 ## v0.6 共享组件预测
 
 v0.6 在已有联合时间空间内学习 Cayley 旋转，以共享网络按组件投影预测修正。组件槽位独立于三个输入视图。三个合成开发 seed 的 CAP1 / CAP6 平均 MSE 为 0.183393 / 0.046523；旧 v0.5 DCT SPACE 回放为 0.029201。
