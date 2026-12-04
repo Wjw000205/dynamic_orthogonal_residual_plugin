@@ -1,0 +1,14 @@
+{
+  "status": "Retrospective on the previously scored July–December 2021 panel. No independent confirmation.",
+  "fixed": "Original base, role features, routed joint projectors, unordered ranks, observations, seeds, batches, loss scaling, optimizer settings and 0–6 selection horizon. Gates off. Two disjoint optimizers, one per slot. Replay original private trajectory.",
+  "arms": {
+    "original": "owner, nominal 16k MLP total",
+    "wide": "original, per-head width matched to shared, ~32k total",
+    "rebind": "exchange labels only in state 2, keeping the physical partition",
+    "rotate": "45 degree cross-group rotation of the first column of each group",
+    "level_rank": "constant projection direction in the rank-one slot, complement in the other. State 0 uses slot 1 for level; preserve ordered slot ranks",
+    "level": "same physical split but always assign level to slot 1, shape to slot 0. Also train affine and TCN to match experts as in original."
+  },
+  "selection": "Lowest select MSE for the full pair, epoch zero allowed. Also independent slot epochs for MLP. For level same/matched use the same whole-bank epoch rule as owner_same/owner_match then choose by state. No evaluation-driven choices. Reuse shared, union and original matched scores.",
+  "intervals": "Positive = reference minus candidate MSE. Same paired conditional moving block method as the main panel. Exploratory, no multiplicity adjustment."
+}

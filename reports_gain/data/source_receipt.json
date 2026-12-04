@@ -1,0 +1,329 @@
+{
+  "attribution": "Max Planck Institute for Biogeochemistry, WS Beutenberg roof station, Jena. Original half-year station records.",
+  "index_url": "https://www.bgc-jena.mpg.de/wetter/weather_data.html",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "archive_sources": {
+    "2021a": {
+      "url": "https://www.bgc-jena.mpg.de/wetter/data/mpi_roof_2021a.zip",
+      "sha256": "3785931544fef3e66166e0b3cb1ec4496ee5e92042e7de0d1a094fac64311668"
+    },
+    "2021b": {
+      "url": "https://www.bgc-jena.mpg.de/wetter/data/mpi_roof_2021b.zip",
+      "sha256": "772869a7204f2bdf95154334f6314c3cd8a32c3c4df44d95ffa4ab904a5b058c"
+    },
+    "2022a": {
+      "url": "https://www.bgc-jena.mpg.de/wetter/data/mpi_roof_2022a.zip",
+      "sha256": "bc329f337ff696ababae0c5ebc279039b2b5f9cea07f5b60e96659ff7dd81656",
+      "rows": 26070
+    },
+    "2022b": {
+      "url": "https://www.bgc-jena.mpg.de/wetter/data/mpi_roof_2022b.zip",
+      "sha256": "980c6ef21c7b4bb8c9d49d50c8dc81a7c4c6b86036bab169b392791a1870fd1a",
+      "rows": 26415
+    }
+  },
+  "prior_receipt_sha256": "9638f7fff3a7d38624b25c27ca4583b90634e34cc9522d82092dd1b05286473a",
+  "prior_files": {
+    "series.npy": "fe75eb82c9c9b5d0d4d0173c5a8501f4063e7d8ccff72a45a44bbd4f2f00fb42",
+    "timestamps.npy": "ceb4fa2f7284ed53ae52f3bff7d2831751893cac6508aa9560d1fd514d9e29d6",
+    "valid.npy": "3014c5c5b8f0d0133a9ef6a402806125e587d6a7a7677464e1ccd0a1481b5306"
+  },
+  "prior_arrays_unchanged": true,
+  "original_file_sha256": "34ee981d07313e51da2a50bb600072c8ae4a69cb4b0651f4cb93a069d7a2ba63",
+  "original_manifest_sha256": "d3a0927dec247475cdd037c98adeef3b9c40698d4e01106104355a26c6320f74",
+  "official_to_native_columns": {
+    "p (mbar)": "p (mbar)",
+    "T (degC)": "T (degC)",
+    "Tpot (K)": "Tpot (K)",
+    "Tdew (degC)": "Tdew (degC)",
+    "rh (%)": "rh (%)",
+    "VPmax (mbar)": "VPmax (mbar)",
+    "VPact (mbar)": "VPact (mbar)",
+    "VPdef (mbar)": "VPdef (mbar)",
+    "sh (g/kg)": "sh (g/kg)",
+    "H2OC (mmol/mol)": "H2OC (mmol/mol)",
+    "rho (g/m**3)": "rho (g/m**3)",
+    "wv (m/s)": "wv (m/s)",
+    "max. wv (m/s)": "max. wv (m/s)",
+    "wd (deg)": "wd (deg)",
+    "rain (mm)": "rain (mm)",
+    "raining (s)": "raining (s)",
+    "SWDR (W/m\u00b2)": "SWDR (W/m\ufffd)",
+    "PAR (\u00b5mol/m\u00b2/s)": "PAR (\ufffdmol/m\ufffd/s)",
+    "max. PAR (\u00b5mol/m\u00b2/s)": "max. PAR (\ufffdmol/m\ufffd/s)",
+    "Tlog (degC)": "Tlog (degC)",
+    "CO2 (ppm)": "OT"
+  },
+  "scaler_mean": [
+    990.6424618429255,
+    11.978743188657251,
+    285.9094998237861,
+    5.474408599235503,
+    67.52999105375878,
+    15.683926315504108,
+    9.844447095182584,
+    5.839411445766801,
+    6.215718545829153,
+    9.94795076856345,
+    1206.7523290047984,
+    1.9474169761704665,
+    3.7608498929162035,
+    175.98528397538428,
+    0.011481009569767126,
+    23.287065903977012,
+    160.64175752975302,
+    318.0403689646759,
+    378.4815870089733,
+    22.81172038929704,
+    411.0543416379755
+  ],
+  "scaler_scale": [
+    8.630709833546048,
+    7.718422186776981,
+    7.916676308767531,
+    6.464405778018869,
+    18.755159326241408,
+    8.109081505918006,
+    4.396184747169019,
+    5.902716958360042,
+    2.7998813345512694,
+    4.461935641871606,
+    38.068159995158084,
+    52.09941335817868,
+    2.5959868098469028,
+    86.96403231681457,
+    0.1227842954291551,
+    105.34730507960829,
+    238.7777925095574,
+    468.055552246746,
+    643.3526922078195,
+    7.9779941945883825,
+    383.95709796587886
+  ],
+  "processing": "Keep one copy of exactly repeated observations. Reindex the station clock every ten minutes. Set every channel to NaN and valid=false at absent times or if any raw channel is nonfinite or -9999. Use archived native training mean and population scale, then cast to float32.",
+  "extension": {
+    "original_rows": 52485,
+    "unique_observed_rows": 52478,
+    "duplicate_rows_removed": 7,
+    "duplicate_timestamps": [
+      "2022-03-03 13:50:00",
+      "2022-04-02 07:10:00",
+      "2022-06-12 05:50:00",
+      "2022-06-12 06:00:00",
+      "2022-06-12 06:10:00",
+      "2022-06-12 06:20:00",
+      "2022-07-22 08:00:00"
+    ],
+    "conflicting_duplicates": 0,
+    "raw_clock_discontinuities": [
+      {
+        "previous": "2022-03-03 13:50:00",
+        "current": "2022-03-03 13:50:00"
+      },
+      {
+        "previous": "2022-04-02 07:10:00",
+        "current": "2022-04-02 07:10:00"
+      },
+      {
+        "previous": "2022-06-12 06:20:00",
+        "current": "2022-06-12 05:50:00"
+      },
+      {
+        "previous": "2022-07-22 08:00:00",
+        "current": "2022-07-22 08:00:00"
+      },
+      {
+        "previous": "2022-08-10 20:30:00",
+        "current": "2022-08-11 10:00:00"
+      },
+      {
+        "previous": "2022-08-11 10:00:00",
+        "current": "2022-08-11 10:30:00"
+      }
+    ],
+    "absent_ticks": 82,
+    "absent_runs": [
+      {
+        "start": "2022-08-10 20:40:00",
+        "end": "2022-08-11 09:50:00",
+        "rows": 80
+      },
+      {
+        "start": "2022-08-11 10:10:00",
+        "end": "2022-08-11 10:20:00",
+        "rows": 2
+      }
+    ],
+    "invalid_observed_rows": 512,
+    "invalid_by_native_column": {
+      "p (mbar)": 0,
+      "T (degC)": 0,
+      "Tpot (K)": 0,
+      "Tdew (degC)": 0,
+      "rh (%)": 0,
+      "VPmax (mbar)": 0,
+      "VPact (mbar)": 0,
+      "VPdef (mbar)": 0,
+      "sh (g/kg)": 0,
+      "H2OC (mmol/mol)": 0,
+      "rho (g/m**3)": 0,
+      "wv (m/s)": 0,
+      "max. wv (m/s)": 0,
+      "wd (deg)": 0,
+      "rain (mm)": 0,
+      "raining (s)": 0,
+      "SWDR (W/m\ufffd)": 1,
+      "PAR (\ufffdmol/m\ufffd/s)": 0,
+      "max. PAR (\ufffdmol/m\ufffd/s)": 17,
+      "Tlog (degC)": 0,
+      "OT": 494
+    },
+    "nonfinite_observed_cells": 0,
+    "sentinel_cells": 512,
+    "start": "2022-01-01 00:10:00",
+    "end": "2023-01-01 00:00:00",
+    "rows": 52560,
+    "valid_rows": 51966,
+    "invalid_runs": [
+      {
+        "start": "2022-01-03 10:30:00",
+        "end": "2022-01-03 14:50:00",
+        "rows": 27
+      },
+      {
+        "start": "2022-01-06 10:50:00",
+        "end": "2022-01-06 10:50:00",
+        "rows": 1
+      },
+      {
+        "start": "2022-03-03 14:00:00",
+        "end": "2022-03-03 15:40:00",
+        "rows": 11
+      },
+      {
+        "start": "2022-04-02 07:20:00",
+        "end": "2022-04-03 19:50:00",
+        "rows": 220
+      },
+      {
+        "start": "2022-05-26 12:10:00",
+        "end": "2022-05-26 12:10:00",
+        "rows": 1
+      },
+      {
+        "start": "2022-05-26 13:10:00",
+        "end": "2022-05-26 13:10:00",
+        "rows": 1
+      },
+      {
+        "start": "2022-05-29 12:00:00",
+        "end": "2022-05-29 12:00:00",
+        "rows": 1
+      },
+      {
+        "start": "2022-05-29 12:40:00",
+        "end": "2022-05-29 12:40:00",
+        "rows": 1
+      },
+      {
+        "start": "2022-05-30 10:50:00",
+        "end": "2022-05-30 11:10:00",
+        "rows": 3
+      },
+      {
+        "start": "2022-05-30 12:10:00",
+        "end": "2022-05-30 12:30:00",
+        "rows": 3
+      },
+      {
+        "start": "2022-06-19 12:40:00",
+        "end": "2022-06-20 06:20:00",
+        "rows": 107
+      },
+      {
+        "start": "2022-06-20 06:40:00",
+        "end": "2022-06-20 07:10:00",
+        "rows": 4
+      },
+      {
+        "start": "2022-06-20 07:30:00",
+        "end": "2022-06-20 07:30:00",
+        "rows": 1
+      },
+      {
+        "start": "2022-06-20 07:50:00",
+        "end": "2022-06-20 07:50:00",
+        "rows": 1
+      },
+      {
+        "start": "2022-06-20 08:10:00",
+        "end": "2022-06-21 00:00:00",
+        "rows": 96
+      },
+      {
+        "start": "2022-06-24 12:30:00",
+        "end": "2022-06-24 12:30:00",
+        "rows": 1
+      },
+      {
+        "start": "2022-07-07 13:00:00",
+        "end": "2022-07-07 13:00:00",
+        "rows": 1
+      },
+      {
+        "start": "2022-07-10 13:00:00",
+        "end": "2022-07-10 13:00:00",
+        "rows": 1
+      },
+      {
+        "start": "2022-07-13 11:50:00",
+        "end": "2022-07-13 11:50:00",
+        "rows": 1
+      },
+      {
+        "start": "2022-07-16 12:50:00",
+        "end": "2022-07-16 12:50:00",
+        "rows": 1
+      },
+      {
+        "start": "2022-07-22 08:20:00",
+        "end": "2022-07-22 12:40:00",
+        "rows": 27
+      },
+      {
+        "start": "2022-07-26 12:50:00",
+        "end": "2022-07-26 12:50:00",
+        "rows": 1
+      },
+      {
+        "start": "2022-07-26 13:50:00",
+        "end": "2022-07-26 13:50:00",
+        "rows": 1
+      },
+      {
+        "start": "2022-08-10 20:40:00",
+        "end": "2022-08-11 09:50:00",
+        "rows": 80
+      },
+      {
+        "start": "2022-08-11 10:10:00",
+        "end": "2022-08-11 10:20:00",
+        "rows": 2
+      }
+    ]
+  },
+  "combined": {
+    "rows": 105120,
+    "valid_rows": 104514,
+    "start": "2021-01-01T00:10:00.000000000",
+    "end": "2023-01-01T00:00:00.000000000",
+    "interval_minutes": 10,
+    "timestamps_unique": true
+  },
+  "preparation_code": "29e496acd34ec4e550d71ac4f175d3c117a9d4a1d769c34348fab09a99d5e193",
+  "files": {
+    "series.npy": "eb92be0f041a885faf3e67df3945dbecfd310312f3954933555f472fc105c095",
+    "valid.npy": "a886586f9c088964cac0241221a6b1ce4f679c1a60143b8cae833c84348247e0",
+    "timestamps.npy": "07798966600afe8937afc916f7a28be76300a27379cf6ec983afd7cfc51f6a2f"
+  }
+}

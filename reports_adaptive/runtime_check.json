@@ -1,0 +1,372 @@
+{
+  "status": "passed",
+  "sample": "select[::16] in locked monthly windows, labels unused",
+  "lock_sha": "3b1a751a5882b2d470555c391a1f5b27630f1a786dc8e85a5b98eedd049e883d",
+  "code": {
+    "check_adaptive_runtime.py": "7cda71acbd21a2d5efc0dc04746cec8589605a2ea5724b2a4b12f7d9d8f42f71",
+    "adaptive_runtime.py": "f38dda53cd3dd1e5cddaab1a0465f39566a9488a1d3761ef212d25a3d545a630",
+    "adaptive_policy.py": "ba390b3dc3ef4bdaa7d46f86423ba76808bc4af999ed6401369eea1e83859cc3"
+  },
+  "torch": "2.5.1+cu121",
+  "device": "cuda:0",
+  "dtype": "torch.float32",
+  "atol": 2e-06,
+  "rtol": 2e-06,
+  "policy_origin_counts": {
+    "all_off": 3271,
+    "all_on": 4795,
+    "partial": 574
+  },
+  "max_abs": {
+    "coefficients": 0.0,
+    "prediction": 0.0,
+    "reconstruction": 4.76837158203125e-07,
+    "reordered_prediction": 0.0,
+    "reordered_component_predictions": 0.0,
+    "reordered_final_coefficients": 0.0
+  },
+  "rows": [
+    {
+      "fold": "2021-07",
+      "seed": 2027,
+      "n_policies": 30,
+      "n_select": 16,
+      "policy_origin_counts": {
+        "all_off": 256,
+        "all_on": 224,
+        "partial": 0
+      },
+      "max_abs": {
+        "coefficients": 0.0,
+        "prediction": 0.0,
+        "reconstruction": 4.76837158203125e-07,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0
+      }
+    },
+    {
+      "fold": "2021-07",
+      "seed": 2028,
+      "n_policies": 30,
+      "n_select": 16,
+      "policy_origin_counts": {
+        "all_off": 256,
+        "all_on": 224,
+        "partial": 0
+      },
+      "max_abs": {
+        "coefficients": 0.0,
+        "prediction": 0.0,
+        "reconstruction": 2.384185791015625e-07,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0
+      }
+    },
+    {
+      "fold": "2021-07",
+      "seed": 2029,
+      "n_policies": 30,
+      "n_select": 16,
+      "policy_origin_counts": {
+        "all_off": 256,
+        "all_on": 224,
+        "partial": 0
+      },
+      "max_abs": {
+        "coefficients": 0.0,
+        "prediction": 0.0,
+        "reconstruction": 2.384185791015625e-07,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0
+      }
+    },
+    {
+      "fold": "2021-08",
+      "seed": 2027,
+      "n_policies": 30,
+      "n_select": 16,
+      "policy_origin_counts": {
+        "all_off": 173,
+        "all_on": 266,
+        "partial": 41
+      },
+      "max_abs": {
+        "coefficients": 0.0,
+        "prediction": 0.0,
+        "reconstruction": 2.384185791015625e-07,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0
+      }
+    },
+    {
+      "fold": "2021-08",
+      "seed": 2028,
+      "n_policies": 30,
+      "n_select": 16,
+      "policy_origin_counts": {
+        "all_off": 108,
+        "all_on": 338,
+        "partial": 34
+      },
+      "max_abs": {
+        "coefficients": 0.0,
+        "prediction": 0.0,
+        "reconstruction": 2.384185791015625e-07,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0
+      }
+    },
+    {
+      "fold": "2021-08",
+      "seed": 2029,
+      "n_policies": 30,
+      "n_select": 16,
+      "policy_origin_counts": {
+        "all_off": 196,
+        "all_on": 259,
+        "partial": 25
+      },
+      "max_abs": {
+        "coefficients": 0.0,
+        "prediction": 0.0,
+        "reconstruction": 2.384185791015625e-07,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0
+      }
+    },
+    {
+      "fold": "2021-09",
+      "seed": 2027,
+      "n_policies": 30,
+      "n_select": 16,
+      "policy_origin_counts": {
+        "all_off": 240,
+        "all_on": 224,
+        "partial": 16
+      },
+      "max_abs": {
+        "coefficients": 0.0,
+        "prediction": 0.0,
+        "reconstruction": 4.76837158203125e-07,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0
+      }
+    },
+    {
+      "fold": "2021-09",
+      "seed": 2028,
+      "n_policies": 30,
+      "n_select": 16,
+      "policy_origin_counts": {
+        "all_off": 120,
+        "all_on": 360,
+        "partial": 0
+      },
+      "max_abs": {
+        "coefficients": 0.0,
+        "prediction": 0.0,
+        "reconstruction": 4.76837158203125e-07,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0
+      }
+    },
+    {
+      "fold": "2021-09",
+      "seed": 2029,
+      "n_policies": 30,
+      "n_select": 16,
+      "policy_origin_counts": {
+        "all_off": 240,
+        "all_on": 224,
+        "partial": 16
+      },
+      "max_abs": {
+        "coefficients": 0.0,
+        "prediction": 0.0,
+        "reconstruction": 4.76837158203125e-07,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0
+      }
+    },
+    {
+      "fold": "2021-10",
+      "seed": 2027,
+      "n_policies": 30,
+      "n_select": 16,
+      "policy_origin_counts": {
+        "all_off": 256,
+        "all_on": 224,
+        "partial": 0
+      },
+      "max_abs": {
+        "coefficients": 0.0,
+        "prediction": 0.0,
+        "reconstruction": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0
+      }
+    },
+    {
+      "fold": "2021-10",
+      "seed": 2028,
+      "n_policies": 30,
+      "n_select": 16,
+      "policy_origin_counts": {
+        "all_off": 256,
+        "all_on": 224,
+        "partial": 0
+      },
+      "max_abs": {
+        "coefficients": 0.0,
+        "prediction": 0.0,
+        "reconstruction": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0
+      }
+    },
+    {
+      "fold": "2021-10",
+      "seed": 2029,
+      "n_policies": 30,
+      "n_select": 16,
+      "policy_origin_counts": {
+        "all_off": 256,
+        "all_on": 224,
+        "partial": 0
+      },
+      "max_abs": {
+        "coefficients": 0.0,
+        "prediction": 0.0,
+        "reconstruction": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0
+      }
+    },
+    {
+      "fold": "2021-11",
+      "seed": 2027,
+      "n_policies": 30,
+      "n_select": 16,
+      "policy_origin_counts": {
+        "all_off": 140,
+        "all_on": 259,
+        "partial": 81
+      },
+      "max_abs": {
+        "coefficients": 0.0,
+        "prediction": 0.0,
+        "reconstruction": 2.384185791015625e-07,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0
+      }
+    },
+    {
+      "fold": "2021-11",
+      "seed": 2028,
+      "n_policies": 30,
+      "n_select": 16,
+      "policy_origin_counts": {
+        "all_off": 154,
+        "all_on": 285,
+        "partial": 41
+      },
+      "max_abs": {
+        "coefficients": 0.0,
+        "prediction": 0.0,
+        "reconstruction": 2.384185791015625e-07,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0
+      }
+    },
+    {
+      "fold": "2021-11",
+      "seed": 2029,
+      "n_policies": 30,
+      "n_select": 16,
+      "policy_origin_counts": {
+        "all_off": 214,
+        "all_on": 231,
+        "partial": 35
+      },
+      "max_abs": {
+        "coefficients": 0.0,
+        "prediction": 0.0,
+        "reconstruction": 2.384185791015625e-07,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0
+      }
+    },
+    {
+      "fold": "2021-12",
+      "seed": 2027,
+      "n_policies": 30,
+      "n_select": 16,
+      "policy_origin_counts": {
+        "all_off": 75,
+        "all_on": 315,
+        "partial": 90
+      },
+      "max_abs": {
+        "coefficients": 0.0,
+        "prediction": 0.0,
+        "reconstruction": 1.1920928955078125e-07,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0
+      }
+    },
+    {
+      "fold": "2021-12",
+      "seed": 2028,
+      "n_policies": 30,
+      "n_select": 16,
+      "policy_origin_counts": {
+        "all_off": 15,
+        "all_on": 360,
+        "partial": 105
+      },
+      "max_abs": {
+        "coefficients": 0.0,
+        "prediction": 0.0,
+        "reconstruction": 1.1920928955078125e-07,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0
+      }
+    },
+    {
+      "fold": "2021-12",
+      "seed": 2029,
+      "n_policies": 30,
+      "n_select": 16,
+      "policy_origin_counts": {
+        "all_off": 60,
+        "all_on": 330,
+        "partial": 90
+      },
+      "max_abs": {
+        "coefficients": 0.0,
+        "prediction": 0.0,
+        "reconstruction": 1.1920928955078125e-07,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "name": "flat_mlp",
+  "inputs": {
+    "fold": "2021-10",
+    "seed": 2029,
+    "anchor": "e907102354689da98b34336705d1868bc873ebe66ec8742b201f94c7cc146ca8",
+    "bank": "5662248dc4c3811c182b74f56a4dcc59fac45aeb7e8c076b1070b0d7e72bb3ee",
+    "timeline": "e1a00ce9e0739d721ae6951375c59aa027ef155c7d78c6870681ae5814001ba3",
+    "windows": "307c169a1b968b07c92c5e4515621762dc2276d1e0fd4adbff8a352480fd801b",
+    "code": {
+      "train_adaptive.py": "34d4af87bac8008af61c764e58ee0e80ee64352726fd9e80c8ec6801466775c6",
+      "adaptive_data.py": "5b3e8f17c5cbe4188995daad5e800f90dd74d593c7613d7dc161ae11638cc1f9",
+      "adaptive_experts.py": "e9bfdf68c144cb4c4a2e4c78f39ace8c2464fe9b001b6c26bb6073290ebeff64",
+      "adaptive_policy.py": "ba390b3dc3ef4bdaa7d46f86423ba76808bc4af999ed6401369eea1e83859cc3",
+      "oci_runtime.py": "360bec9b972212a4d3bca30b51d879a5d3de80525b1c238b2365d9fc2dc60dca",
+      "weather_roll_data.py": "6648ec04bc35e0395017e0e86951f031de5d326836add28055f95e80fc28688b"
+    }
+  },
+  "sha": "40404f060eec01c4e0b05e664bacfb4b6df1cfc0d482ba965874a18d8c9468c9",
+  "epoch": 0,
+  "select": 0.18172369586881082,
+  "steps": 144,
+  "curve": [
+    {
+      "epoch": 0,
+      "fit": null,
+      "select": 0.18172369586881082
+    },
+    {
+      "epoch": 1,
+      "fit": 0.1311229020357132,
+      "select": 0.1936150751674534
+    },
+    {
+      "epoch": 2,
+      "fit": 0.12412481009960175,
+      "select": 0.1932394557393045
+    },
+    {
+      "epoch": 3,
+      "fit": 0.12280890345573425,
+      "select": 0.19609094114274217
+    },
+    {
+      "epoch": 4,
+      "fit": 0.12172494828701019,
+      "select": 0.2019920964289626
+    },
+    {
+      "epoch": 5,
+      "fit": 0.12098216265439987,
+      "select": 0.19815271588486788
+    },
+    {
+      "epoch": 6,
+      "fit": 0.1206456646323204,
+      "select": 0.20027593170745805
+    }
+  ],
+  "trainable": 15996,
+  "seconds": 0.5527194999158382
+}

@@ -1,0 +1,106 @@
+{
+  "fold": "2022-01",
+  "seed": 2027,
+  "warmup": 10,
+  "repeats": 100,
+  "threads": 1,
+  "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "rows": [
+    {
+      "device": "cpu",
+      "batch": 1,
+      "name": "base",
+      "median_ms": 0.10899989865720272,
+      "p95_ms": 0.17271502874791622,
+      "extra_cuda_bytes": null
+    },
+    {
+      "device": "cpu",
+      "batch": 1,
+      "name": "compact_legacy_fixed4",
+      "median_ms": 0.11389993596822023,
+      "p95_ms": 0.14151013456285,
+      "extra_cuda_bytes": null
+    },
+    {
+      "device": "cpu",
+      "batch": 1,
+      "name": "dynamic",
+      "median_ms": 3.985299961641431,
+      "p95_ms": 8.906055102124807,
+      "extra_cuda_bytes": null
+    },
+    {
+      "device": "cpu",
+      "batch": 32,
+      "name": "base",
+      "median_ms": 2.0272500114515424,
+      "p95_ms": 3.3770650043152246,
+      "extra_cuda_bytes": null
+    },
+    {
+      "device": "cpu",
+      "batch": 32,
+      "name": "compact_legacy_fixed4",
+      "median_ms": 1.27880007494241,
+      "p95_ms": 2.4471148732118304,
+      "extra_cuda_bytes": null
+    },
+    {
+      "device": "cpu",
+      "batch": 32,
+      "name": "dynamic",
+      "median_ms": 69.00759995914996,
+      "p95_ms": 87.63047006214038,
+      "extra_cuda_bytes": null
+    },
+    {
+      "device": "cuda",
+      "batch": 1,
+      "name": "base",
+      "median_ms": 0.4953499883413315,
+      "p95_ms": 0.7908300613053142,
+      "extra_cuda_bytes": 81920
+    },
+    {
+      "device": "cuda",
+      "batch": 1,
+      "name": "compact_legacy_fixed4",
+      "median_ms": 0.14429993461817503,
+      "p95_ms": 0.6060200626961887,
+      "extra_cuda_bytes": 146944
+    },
+    {
+      "device": "cuda",
+      "batch": 1,
+      "name": "dynamic",
+      "median_ms": 3.013750072568655,
+      "p95_ms": 5.748514924198388,
+      "extra_cuda_bytes": 1279488
+    },
+    {
+      "device": "cuda",
+      "batch": 32,
+      "name": "base",
+      "median_ms": 0.2549999626353383,
+      "p95_ms": 0.8398049743846058,
+      "extra_cuda_bytes": 2580480
+    },
+    {
+      "device": "cuda",
+      "batch": 32,
+      "name": "compact_legacy_fixed4",
+      "median_ms": 0.26919995434582233,
+      "p95_ms": 0.8174499147571621,
+      "extra_cuda_bytes": 4687872
+    },
+    {
+      "device": "cuda",
+      "batch": 32,
+      "name": "dynamic",
+      "median_ms": 3.6480999551713467,
+      "p95_ms": 5.976660153828561,
+      "extra_cuda_bytes": 22908928
+    }
+  ]
+}

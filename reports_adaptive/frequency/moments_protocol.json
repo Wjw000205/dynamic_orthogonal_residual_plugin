@@ -1,0 +1,13 @@
+{
+  "status": "Post hoc Weather 2021 July-December. Same observed panel, no independent confirmation.",
+  "geometry": "QR original valid span, then two-pass Gram-Schmidt on projected orthonormal discrete moments, constant, centered linear, centered quadratic. Stop at state rank. Reject a degenerate pivot.",
+  "training": "Three private TCN heads, same input and batch order, separate AdamW, 6 epochs, common lowest select MSE over 0..6, ties earliest. No gates.",
+  "args": {
+    "kind": "tcn_pair",
+    "slots": 3,
+    "width": 32,
+    "states": 5,
+    "budget": 16000
+  },
+  "primary": "level_tcn MSE minus moments_tcn MSE, paired by origin and averaged across seeds."
+}

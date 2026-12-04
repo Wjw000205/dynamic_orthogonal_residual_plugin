@@ -1,0 +1,36 @@
+{
+  "version": "adaptive-fixed-bank-1",
+  "station": "MPI Beutenberg roof Weather. First future target >= 2021-07-01 00:10. Six calendar folds July through December 2021, half open, complete 10min L=336 and H=96, no invalid inputs/labels, no interpolation.",
+  "seeds": [
+    2027,
+    2028,
+    2029
+  ],
+  "geometry": "Same DLinear checkpoint, scaler, bank, route, per-state U and R as 2020; same archived per-seed role encoder. K=1, original owner K=2, or individual columns K=R. R=2 or 3. State-specific K fixed at fold start; active K may fall to zero.",
+  "splits": "For each month M fit on [M-35 days,M-14 days), epoch and model/group selection on [M-14,M-7), gate only on [M-7,M). All label spans strictly inside each split. Up to 384/256 evenly sampled complete fit/select origins; all eligible gate and evaluation origins. Earlier months may provide past labels in later folds.",
+  "training": "Each candidate trained anew on observed projected Y-B only, sum squared / NHC. Freeze role encoder and geometry, direct full correction in each group. 6 epochs AdamW .001 wd .0001 batch 16 seed+9191; epoch 0 included, minimum select MSE. Fixed-budget MLP/TCN near 16k trained params, affine smaller. Also fit prior matched flat role MLP (frozen initial + update) as strong benchmark. Count complete pools and effective policies separately.",
+  "candidates": [
+    "union",
+    "shared",
+    "private",
+    "linear_pair",
+    "tcn_pair",
+    "atomic",
+    "union_linear",
+    "union_tcn",
+    "atomic_linear",
+    "atomic_tcn"
+  ],
+  "matching": "Select on mean per-group observed gain per state, all targets pooled. Same-type vs heterogeneous with identical trained candidate pool. Unknown state fallback as documented. Adaptive scans allowed partitions; tie favors simpler. Optional independent gates need pooled positive gain and >=3/4 positive periods including latest. Exclude cross-period labels. Compare also a single global gate using same four periods. Keep ungated systems.",
+  "primary": [
+    "union vs private (joint change in split and sharing); shared vs private (specialization)",
+    "owner_same vs owner_match (matching)",
+    "owner_match vs adaptive_match (group choice)",
+    "adaptive_same vs adaptive_match (matching)",
+    "adaptive_match vs adaptive_match_gate (independent gate)",
+    "adaptive_match_global vs adaptive_match_gate (gate granularity)",
+    "frozen DLinear vs adaptive_match_gate"
+  ],
+  "statistics": "MSE primary, MAE secondary. Reference minus model. Report each seed and month; persistent gain requires positive in every month for every seed. Paired moving block H=96 within month and contiguous runs, 2000 draws, average matched seeds first. No tuning using evaluation. Equal origin weight.",
+  "deployment": "hard assignments by month and frozen state, no future labels or hidden backbone inputs, only enabled groups contribute."
+}

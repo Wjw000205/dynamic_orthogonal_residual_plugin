@@ -1,0 +1,65 @@
+{
+  "name": "linear_pair",
+  "inputs": {
+    "fold": "2021-11",
+    "seed": 2029,
+    "anchor": "e907102354689da98b34336705d1868bc873ebe66ec8742b201f94c7cc146ca8",
+    "bank": "60e2b84986e674744c6246310c41569680f4080b32112a1621052bc5560c87a2",
+    "timeline": "e1a00ce9e0739d721ae6951375c59aa027ef155c7d78c6870681ae5814001ba3",
+    "windows": "04d6aa25fb65674f6c514559f0e3d88de127ac99facc608fcdf8c9f4226b2258",
+    "code": {
+      "train_adaptive.py": "34d4af87bac8008af61c764e58ee0e80ee64352726fd9e80c8ec6801466775c6",
+      "adaptive_data.py": "5b3e8f17c5cbe4188995daad5e800f90dd74d593c7613d7dc161ae11638cc1f9",
+      "adaptive_experts.py": "e9bfdf68c144cb4c4a2e4c78f39ace8c2464fe9b001b6c26bb6073290ebeff64",
+      "adaptive_policy.py": "ba390b3dc3ef4bdaa7d46f86423ba76808bc4af999ed6401369eea1e83859cc3",
+      "oci_runtime.py": "360bec9b972212a4d3bca30b51d879a5d3de80525b1c238b2365d9fc2dc60dca",
+      "weather_roll_data.py": "6648ec04bc35e0395017e0e86951f031de5d326836add28055f95e80fc28688b"
+    },
+    "original_bank": "5662248dc4c3811c182b74f56a4dcc59fac45aeb7e8c076b1070b0d7e72bb3ee",
+    "rotation": "572a96475dce5d2732c90830c3e555bb7f4677a53c66cab4c14097d475b9229c",
+    "experiment": "posthoc-fit-pca-v1"
+  },
+  "sha": "354cfd6acc7bcad88afda8994f9281aad9d08c77087701efc70517fb51965ff3",
+  "epoch": 6,
+  "select": 0.31061485192506283,
+  "steps": 144,
+  "curve": [
+    {
+      "epoch": 0,
+      "fit": null,
+      "select": 0.32421149892994194
+    },
+    {
+      "epoch": 1,
+      "fit": 0.23076558113098145,
+      "select": 0.3172054092845499
+    },
+    {
+      "epoch": 2,
+      "fit": 0.2257557362318039,
+      "select": 0.3141555289483926
+    },
+    {
+      "epoch": 3,
+      "fit": 0.22474190592765808,
+      "select": 0.3124569656152436
+    },
+    {
+      "epoch": 4,
+      "fit": 0.22423335909843445,
+      "select": 0.3119045893718041
+    },
+    {
+      "epoch": 5,
+      "fit": 0.22376501560211182,
+      "select": 0.3109862680696407
+    },
+    {
+      "epoch": 6,
+      "fit": 0.22337642312049866,
+      "select": 0.31061485192506283
+    }
+  ],
+  "trainable": 146,
+  "seconds": 0.8689629998989403
+}

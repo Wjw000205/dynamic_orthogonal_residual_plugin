@@ -1,0 +1,33 @@
+{
+  "version": "gain-bank-v1",
+  "parent": "5c73e93cf3daab7dd29260aae0279d6edabcf53b plus local archived OCI Weather and ceiling studies",
+  "task": "Weather DLinear original scaler and checkpoint, L336 H96 C21, complete 10-minute histories and labels; exclude missing/discontinuous windows, never interpolate.",
+  "months": [
+    "2022-01",
+    "2022-02",
+    "2022-03",
+    "2022-04",
+    "2022-05",
+    "2022-06",
+    "2022-07",
+    "2022-08",
+    "2022-09",
+    "2022-10",
+    "2022-11",
+    "2022-12"
+  ],
+  "seeds": [
+    2027,
+    2028,
+    2029
+  ],
+  "split": "M is month start. Fit [M-35d,M-14d) 384 evenly spaced eligible origins. Original comparators select 256 in [M-14d,M-7d). New calibration splits [M-14d,M) into four consecutive 84h periods, only whole labels in each, all eligible. First three score geometry, final period gates. No within-month label updates. Earlier months become past in later folds. Empty calibration period counts as zero evidence. Evaluate complete calendar-month labels after all plans locked.",
+  "candidates": "off; per-target ridge lambdas 100,10,1,0.1 on own X,B with fit-only scaling; shared-across-target MLP and TCN on own X,B trained 6 epochs. Frozen base. DCT-II H=96. All outputs on same scale. Shared expert fits reused by arms.",
+  "geometry": "One plan per month and target. For low 0:8 maximize summed direction gain by pairwise eigenspace reassignment, merge equal-action directions. For higher 8:16,16:32,32:96 use the diagonal gains, merge same-action modes inside each parent. Keep off groups in K, active ranks only count executed updates. No high/low overlap.",
+  "risk": "D_t=(A'P+P'A-P'P)/(n_t H) per target/action. Equal period mean over first three. Subtract 0.35 times PSD sqrt(mean((D_t-mean)^2)), then shrink off-diagonal halfway to zero. High uses scalar analog per mode. Independently enable assigned nonzero group only if actual mean gain positive, >=2/3 calibration periods positive and last held-out fourth period positive. No-gate arms execute all assigned nonzero groups.",
+  "primary": "dynamic vs base, legacy_fixed4 (previous best DCT four-group low ridge), fixed (same pool, fixed low 0/1/2/3:8 plus three high groups, same risk/gate), diagonal, single, no_gate and low_only. MSE primary, MAE secondary. No arm or seed chosen from evaluation.",
+  "ablations": "single uses third period only for geometry with no risk penalty, same 4-period gate. single_no_gate also omits stability gate. no_penalty uses mean without penalty/shrink. ridge_only restricts to ridge/off; ridge_low excludes high. legacy variants follow original select protocol. Additional fixed low, no-gate, one-group and high controls. Earlier level/shape dual TCN separately repeated if available.",
+  "stats": "Equal origin weight, average paired seeds first. Conditional 95% moving blocks length 96 stratified by month and continuous runs, 2000 draws. Report short-run coverage, negative cases, leave-rain-out and each seed. Previous observed months excluded.",
+  "ceiling": "Recompute per month, target, seed; frozen expert pool, no origin-specific oracle. Low feasible multi-start and verified PSD upper bound, high exact independent coordinate max. Capture = actual gain over base / corresponding hindsight optimal gain; also report incremental over matched fixed (fraction of remaining gap) and rotation increment vs oracle diagonal. No test-dependent adjustment.",
+  "missing": "Use all available origins when fewer than requested. If fit is empty extend fit start backwards by days until >=384, keeping end fixed for all arms. Empty legacy select returns base. Missing calibration evidence contributes zero; absent last period closes new gates. Never impute; report support. If an evaluation month has no valid windows report it separately."
+}

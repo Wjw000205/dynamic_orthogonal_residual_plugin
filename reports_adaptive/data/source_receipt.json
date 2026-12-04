@@ -1,0 +1,152 @@
+{
+  "attribution": "Max Planck Institute for Biogeochemistry, WS Beutenberg roof station, Jena. Original half-year station records.",
+  "index_url": "https://www.bgc-jena.mpg.de/wetter/weather_data.html",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "archive_sources": {
+    "2021a": {
+      "url": "https://www.bgc-jena.mpg.de/wetter/data/mpi_roof_2021a.zip",
+      "sha256": "3785931544fef3e66166e0b3cb1ec4496ee5e92042e7de0d1a094fac64311668"
+    },
+    "2021b": {
+      "url": "https://www.bgc-jena.mpg.de/wetter/data/mpi_roof_2021b.zip",
+      "sha256": "772869a7204f2bdf95154334f6314c3cd8a32c3c4df44d95ffa4ab904a5b058c"
+    }
+  },
+  "prior_receipt_sha256": "2fa5022d1e3524a41069465a588605b5774dc225668650bfa30b0ab050214b2f",
+  "original_file_sha256": "34ee981d07313e51da2a50bb600072c8ae4a69cb4b0651f4cb93a069d7a2ba63",
+  "original_manifest_sha256": "d3a0927dec247475cdd037c98adeef3b9c40698d4e01106104355a26c6320f74",
+  "official_to_native_columns": {
+    "p (mbar)": "p (mbar)",
+    "T (degC)": "T (degC)",
+    "Tpot (K)": "Tpot (K)",
+    "Tdew (degC)": "Tdew (degC)",
+    "rh (%)": "rh (%)",
+    "VPmax (mbar)": "VPmax (mbar)",
+    "VPact (mbar)": "VPact (mbar)",
+    "VPdef (mbar)": "VPdef (mbar)",
+    "sh (g/kg)": "sh (g/kg)",
+    "H2OC (mmol/mol)": "H2OC (mmol/mol)",
+    "rho (g/m**3)": "rho (g/m**3)",
+    "wv (m/s)": "wv (m/s)",
+    "max. wv (m/s)": "max. wv (m/s)",
+    "wd (deg)": "wd (deg)",
+    "rain (mm)": "rain (mm)",
+    "raining (s)": "raining (s)",
+    "SWDR (W/m\u00b2)": "SWDR (W/m\ufffd)",
+    "PAR (\u00b5mol/m\u00b2/s)": "PAR (\ufffdmol/m\ufffd/s)",
+    "max. PAR (\u00b5mol/m\u00b2/s)": "max. PAR (\ufffdmol/m\ufffd/s)",
+    "Tlog (degC)": "Tlog (degC)",
+    "CO2 (ppm)": "OT"
+  },
+  "scaler_mean": [
+    990.6424618429255,
+    11.978743188657251,
+    285.9094998237861,
+    5.474408599235503,
+    67.52999105375878,
+    15.683926315504108,
+    9.844447095182584,
+    5.839411445766801,
+    6.215718545829153,
+    9.94795076856345,
+    1206.7523290047984,
+    1.9474169761704665,
+    3.7608498929162035,
+    175.98528397538428,
+    0.011481009569767126,
+    23.287065903977012,
+    160.64175752975302,
+    318.0403689646759,
+    378.4815870089733,
+    22.81172038929704,
+    411.0543416379755
+  ],
+  "scaler_scale": [
+    8.630709833546048,
+    7.718422186776981,
+    7.916676308767531,
+    6.464405778018869,
+    18.755159326241408,
+    8.109081505918006,
+    4.396184747169019,
+    5.902716958360042,
+    2.7998813345512694,
+    4.461935641871606,
+    38.068159995158084,
+    52.09941335817868,
+    2.5959868098469028,
+    86.96403231681457,
+    0.1227842954291551,
+    105.34730507960829,
+    238.7777925095574,
+    468.055552246746,
+    643.3526922078195,
+    7.9779941945883825,
+    383.95709796587886
+  ],
+  "overlap": {
+    "rows": 26064,
+    "start": "2021-01-01 00:10:00",
+    "end": "2021-07-01 00:00:00",
+    "timestamps_series_valid_identical": true,
+    "upstream_benchmark_check": {
+      "rows": 26496,
+      "start": "2020-07-01 00:10:00",
+      "end": "2021-01-01 00:00:00",
+      "all_timestamps_equal": true,
+      "all_raw_values_equal": true,
+      "all_transformed_values_equal": true
+    }
+  },
+  "extension": {
+    "rows": 26496,
+    "valid_rows": 26492,
+    "start": "2021-07-01 00:10:00",
+    "end": "2022-01-01 00:00:00",
+    "interval_minutes": 10,
+    "timestamps_unique": true,
+    "invalid_by_native_column": {
+      "p (mbar)": 0,
+      "T (degC)": 0,
+      "Tpot (K)": 0,
+      "Tdew (degC)": 0,
+      "rh (%)": 0,
+      "VPmax (mbar)": 0,
+      "VPact (mbar)": 0,
+      "VPdef (mbar)": 0,
+      "sh (g/kg)": 0,
+      "H2OC (mmol/mol)": 0,
+      "rho (g/m**3)": 0,
+      "wv (m/s)": 0,
+      "max. wv (m/s)": 0,
+      "wd (deg)": 0,
+      "rain (mm)": 0,
+      "raining (s)": 0,
+      "SWDR (W/m\ufffd)": 0,
+      "PAR (\ufffdmol/m\ufffd/s)": 0,
+      "max. PAR (\ufffdmol/m\ufffd/s)": 4,
+      "Tlog (degC)": 0,
+      "OT": 0
+    },
+    "invalid_timestamps": [
+      "2021-07-05 11:40:00",
+      "2021-07-05 13:40:00",
+      "2021-07-07 13:00:00",
+      "2021-07-07 13:10:00"
+    ]
+  },
+  "combined": {
+    "rows": 52560,
+    "valid_rows": 52548,
+    "interval_minutes": 10,
+    "start": "2021-01-01 00:10:00",
+    "end": "2022-01-01 00:00:00"
+  },
+  "processing": "Canonical native column order and original train mean/scale. Missing row (any nonfinite or -9999) marked False and set to NaN. Retained original regular station timestamps; no interpolation. Use only origins with all rows valid in history and forecast.",
+  "preparation_code": "58394b9ea1b8e6955c17fc09520ac3809e1afaedcf62960e71f3d0386cc0e4f6",
+  "files": {
+    "series.npy": "fe75eb82c9c9b5d0d4d0173c5a8501f4063e7d8ccff72a45a44bbd4f2f00fb42",
+    "timestamps.npy": "ceb4fa2f7284ed53ae52f3bff7d2831751893cac6508aa9560d1fd514d9e29d6",
+    "valid.npy": "3014c5c5b8f0d0133a9ef6a402806125e587d6a7a7677464e1ccd0a1481b5306"
+  }
+}

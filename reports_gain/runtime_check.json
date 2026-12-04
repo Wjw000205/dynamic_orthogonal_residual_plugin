@@ -1,0 +1,742 @@
+{
+  "status": "passed",
+  "policy_lock": "f1fb6dd2cf4ad774f6ed83e5a87b2e739c9e0fe71208409ca0e2cb25d561243e",
+  "code": {
+    "check_gain.py": "2b1fd2e2d775931a0c3c595a6f09df2e16d7c5acf74717824d4912570bb4affc",
+    "gain_runtime.py": "21d556dce99a82445d6538578d614e4afc9d46d44925d8d900839d41419ed237",
+    "gain_heads.py": "450d73dc748eb490db90aa6c36e30a263d201c58dbd02a4a5c03f7bfab7523ed",
+    "gain_policy.py": "35f9b536a32326cf1bebfeb0cdf2747f561669faa026ee3e91c075b57648261f",
+    "fit_weather_moment_ridge.py": "b92446f66cceaad579e9b45e535769b99dacf454df76b5e51b9ec9a61261cb45",
+    "weather_moment_ridge.py": "588c0051fac36619cabcf5f2ad1772208cae8818fbcabb3225ca78847d93cc9f"
+  },
+  "torch": "2.5.1+cu121",
+  "runtime": "cpu",
+  "legacy_refit_device": "cuda:0",
+  "sample": "12 evenly spaced historical legacy inputs per month, all seeds",
+  "atol": 1e-09,
+  "rtol": 0.0,
+  "exact": [
+    "all_off",
+    "padding",
+    "plain",
+    "reordered fields",
+    "disabled groups",
+    "DCT4 choices"
+  ],
+  "target_gate_counts": {
+    "partial": 626,
+    "open": 1,
+    "closed": 129
+  },
+  "max_abs": {
+    "reconstruction": 2.6645352591003757e-15,
+    "plain": 0.0,
+    "orthogonality": 5.46229728115577e-14,
+    "projected_parts": 2.701094556356587e-14,
+    "padding": 0.0,
+    "reordered_prediction": 0.0,
+    "reordered_component_predictions": 0.0,
+    "reordered_final_coefficients": 0.0,
+    "legacy_fixed4": 3.9968028886505635e-15,
+    "all_off": 0.0
+  },
+  "rows": [
+    {
+      "month": "2022-01",
+      "seed": 2027,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 21
+      },
+      "max_abs": {
+        "reconstruction": 8.881784197001252e-16,
+        "plain": 0.0,
+        "orthogonality": 2.864375403532904e-14,
+        "projected_parts": 1.3020183889378423e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 3.3306690738754696e-15
+      }
+    },
+    {
+      "month": "2022-01",
+      "seed": 2028,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 21
+      },
+      "max_abs": {
+        "reconstruction": 1.1102230246251565e-15,
+        "plain": 0.0,
+        "orthogonality": 2.4646951146678475e-14,
+        "projected_parts": 1.3160045969629053e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 3.3306690738754696e-15
+      }
+    },
+    {
+      "month": "2022-01",
+      "seed": 2029,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 21
+      },
+      "max_abs": {
+        "reconstruction": 8.881784197001252e-16,
+        "plain": 0.0,
+        "orthogonality": 2.4646951146678475e-14,
+        "projected_parts": 1.3020183889378423e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 3.3306690738754696e-15
+      }
+    },
+    {
+      "month": "2022-02",
+      "seed": 2027,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 21
+      },
+      "max_abs": {
+        "reconstruction": 2.220446049250313e-15,
+        "plain": 0.0,
+        "orthogonality": 3.6193270602780103e-14,
+        "projected_parts": 2.4322557856670812e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 1.7763568394002505e-15
+      }
+    },
+    {
+      "month": "2022-02",
+      "seed": 2028,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 21
+      },
+      "max_abs": {
+        "reconstruction": 2.6645352591003757e-15,
+        "plain": 0.0,
+        "orthogonality": 2.6645352591003757e-14,
+        "projected_parts": 2.1633302788037767e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 1.7763568394002505e-15
+      }
+    },
+    {
+      "month": "2022-02",
+      "seed": 2029,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 21
+      },
+      "max_abs": {
+        "reconstruction": 2.6645352591003757e-15,
+        "plain": 0.0,
+        "orthogonality": 3.4861002973229915e-14,
+        "projected_parts": 2.06583881945388e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 1.7763568394002505e-15
+      }
+    },
+    {
+      "month": "2022-03",
+      "seed": 2027,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 21
+      },
+      "max_abs": {
+        "reconstruction": 1.5543122344752192e-15,
+        "plain": 0.0,
+        "orthogonality": 2.5757174171303632e-14,
+        "projected_parts": 2.701094556356587e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 2.886579864025407e-15
+      }
+    },
+    {
+      "month": "2022-03",
+      "seed": 2028,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 21
+      },
+      "max_abs": {
+        "reconstruction": 1.5543122344752192e-15,
+        "plain": 0.0,
+        "orthogonality": 2.1760371282653068e-14,
+        "projected_parts": 2.701094556356587e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 2.886579864025407e-15
+      }
+    },
+    {
+      "month": "2022-03",
+      "seed": 2029,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 21
+      },
+      "max_abs": {
+        "reconstruction": 1.3322676295501878e-15,
+        "plain": 0.0,
+        "orthogonality": 2.842170943040401e-14,
+        "projected_parts": 2.701094556356587e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 2.886579864025407e-15
+      }
+    },
+    {
+      "month": "2022-04",
+      "seed": 2027,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 21
+      },
+      "max_abs": {
+        "reconstruction": 1.3322676295501878e-15,
+        "plain": 0.0,
+        "orthogonality": 3.597122599785507e-14,
+        "projected_parts": 1.4474207422898733e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 3.1086244689504383e-15
+      }
+    },
+    {
+      "month": "2022-04",
+      "seed": 2028,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 21
+      },
+      "max_abs": {
+        "reconstruction": 1.3322676295501878e-15,
+        "plain": 0.0,
+        "orthogonality": 2.708944180085382e-14,
+        "projected_parts": 1.4474207422898733e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 3.1086244689504383e-15
+      }
+    },
+    {
+      "month": "2022-04",
+      "seed": 2029,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 21
+      },
+      "max_abs": {
+        "reconstruction": 8.881784197001252e-16,
+        "plain": 0.0,
+        "orthogonality": 2.2426505097428162e-14,
+        "projected_parts": 1.4474207422898733e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 3.1086244689504383e-15
+      }
+    },
+    {
+      "month": "2022-05",
+      "seed": 2027,
+      "inputs": 12,
+      "target_gate_counts": {
+        "open": 1,
+        "partial": 20
+      },
+      "max_abs": {
+        "reconstruction": 1.3322676295501878e-15,
+        "plain": 0.0,
+        "orthogonality": 4.3298697960381105e-14,
+        "projected_parts": 2.3062281251373662e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 1.6653345369377348e-15
+      }
+    },
+    {
+      "month": "2022-05",
+      "seed": 2028,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 21
+      },
+      "max_abs": {
+        "reconstruction": 1.5543122344752192e-15,
+        "plain": 0.0,
+        "orthogonality": 2.2426505097428162e-14,
+        "projected_parts": 2.3062281251373662e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 1.6653345369377348e-15
+      }
+    },
+    {
+      "month": "2022-05",
+      "seed": 2029,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 21
+      },
+      "max_abs": {
+        "reconstruction": 1.3322676295501878e-15,
+        "plain": 0.0,
+        "orthogonality": 4.463096558993129e-14,
+        "projected_parts": 2.3062281251373662e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 1.6653345369377348e-15
+      }
+    },
+    {
+      "month": "2022-06",
+      "seed": 2027,
+      "inputs": 12,
+      "target_gate_counts": {
+        "closed": 21
+      },
+      "max_abs": {
+        "reconstruction": 0.0,
+        "plain": 0.0,
+        "orthogonality": 1.9317880628477724e-14,
+        "projected_parts": 0.0,
+        "padding": 0.0,
+        "all_off": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 1.887379141862766e-15
+      }
+    },
+    {
+      "month": "2022-06",
+      "seed": 2028,
+      "inputs": 12,
+      "target_gate_counts": {
+        "closed": 21
+      },
+      "max_abs": {
+        "reconstruction": 0.0,
+        "plain": 0.0,
+        "orthogonality": 2.220446049250313e-14,
+        "projected_parts": 0.0,
+        "padding": 0.0,
+        "all_off": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 1.887379141862766e-15
+      }
+    },
+    {
+      "month": "2022-06",
+      "seed": 2029,
+      "inputs": 12,
+      "target_gate_counts": {
+        "closed": 21
+      },
+      "max_abs": {
+        "reconstruction": 0.0,
+        "plain": 0.0,
+        "orthogonality": 4.5075054799781356e-14,
+        "projected_parts": 0.0,
+        "padding": 0.0,
+        "all_off": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 1.887379141862766e-15
+      }
+    },
+    {
+      "month": "2022-07",
+      "seed": 2027,
+      "inputs": 12,
+      "target_gate_counts": {
+        "closed": 21
+      },
+      "max_abs": {
+        "reconstruction": 0.0,
+        "plain": 0.0,
+        "orthogonality": 3.219646771412954e-14,
+        "projected_parts": 0.0,
+        "padding": 0.0,
+        "all_off": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 1.3322676295501878e-15
+      }
+    },
+    {
+      "month": "2022-07",
+      "seed": 2028,
+      "inputs": 12,
+      "target_gate_counts": {
+        "closed": 21
+      },
+      "max_abs": {
+        "reconstruction": 0.0,
+        "plain": 0.0,
+        "orthogonality": 2.4202861936828413e-14,
+        "projected_parts": 0.0,
+        "padding": 0.0,
+        "all_off": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 1.3322676295501878e-15
+      }
+    },
+    {
+      "month": "2022-07",
+      "seed": 2029,
+      "inputs": 12,
+      "target_gate_counts": {
+        "closed": 21
+      },
+      "max_abs": {
+        "reconstruction": 0.0,
+        "plain": 0.0,
+        "orthogonality": 3.708144902248023e-14,
+        "projected_parts": 0.0,
+        "padding": 0.0,
+        "all_off": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 1.3322676295501878e-15
+      }
+    },
+    {
+      "month": "2022-08",
+      "seed": 2027,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 21
+      },
+      "max_abs": {
+        "reconstruction": 9.992007221626409e-16,
+        "plain": 0.0,
+        "orthogonality": 3.774758283725532e-14,
+        "projected_parts": 2.335631688055173e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 1.3322676295501878e-15
+      }
+    },
+    {
+      "month": "2022-08",
+      "seed": 2028,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 21
+      },
+      "max_abs": {
+        "reconstruction": 8.881784197001252e-16,
+        "plain": 0.0,
+        "orthogonality": 3.1308289294429414e-14,
+        "projected_parts": 2.335631688055173e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 1.3322676295501878e-15
+      }
+    },
+    {
+      "month": "2022-08",
+      "seed": 2029,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 21
+      },
+      "max_abs": {
+        "reconstruction": 8.881784197001252e-16,
+        "plain": 0.0,
+        "orthogonality": 5.46229728115577e-14,
+        "projected_parts": 2.335631688055173e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 1.3322676295501878e-15
+      }
+    },
+    {
+      "month": "2022-09",
+      "seed": 2027,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 21
+      },
+      "max_abs": {
+        "reconstruction": 8.881784197001252e-16,
+        "plain": 0.0,
+        "orthogonality": 2.1094237467877974e-14,
+        "projected_parts": 1.530611574984686e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 8.881784197001252e-16
+      }
+    },
+    {
+      "month": "2022-09",
+      "seed": 2028,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 21
+      },
+      "max_abs": {
+        "reconstruction": 8.881784197001252e-16,
+        "plain": 0.0,
+        "orthogonality": 2.6423307986078726e-14,
+        "projected_parts": 1.530611574984686e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 8.881784197001252e-16
+      }
+    },
+    {
+      "month": "2022-09",
+      "seed": 2029,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 21
+      },
+      "max_abs": {
+        "reconstruction": 8.881784197001252e-16,
+        "plain": 0.0,
+        "orthogonality": 1.6431300764452317e-14,
+        "projected_parts": 1.530611574984686e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 8.881784197001252e-16
+      }
+    },
+    {
+      "month": "2022-10",
+      "seed": 2027,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 21
+      },
+      "max_abs": {
+        "reconstruction": 8.881784197001252e-16,
+        "plain": 0.0,
+        "orthogonality": 1.4654943925052066e-14,
+        "projected_parts": 1.0119509397110704e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 2.1094237467877974e-15
+      }
+    },
+    {
+      "month": "2022-10",
+      "seed": 2028,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 21
+      },
+      "max_abs": {
+        "reconstruction": 8.881784197001252e-16,
+        "plain": 0.0,
+        "orthogonality": 1.3988810110276972e-14,
+        "projected_parts": 1.4699179373689475e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 2.1094237467877974e-15
+      }
+    },
+    {
+      "month": "2022-10",
+      "seed": 2029,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 21
+      },
+      "max_abs": {
+        "reconstruction": 8.881784197001252e-16,
+        "plain": 0.0,
+        "orthogonality": 1.9095836023552692e-14,
+        "projected_parts": 1.1008555178548818e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 2.1094237467877974e-15
+      }
+    },
+    {
+      "month": "2022-11",
+      "seed": 2027,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 20,
+        "closed": 1
+      },
+      "max_abs": {
+        "reconstruction": 4.440892098500626e-16,
+        "plain": 0.0,
+        "orthogonality": 2.842170943040401e-14,
+        "projected_parts": 1.2569481046276199e-14,
+        "padding": 0.0,
+        "all_off": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 9.992007221626409e-16
+      }
+    },
+    {
+      "month": "2022-11",
+      "seed": 2028,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 20,
+        "closed": 1
+      },
+      "max_abs": {
+        "reconstruction": 4.996003610813204e-16,
+        "plain": 0.0,
+        "orthogonality": 5.440092820663267e-14,
+        "projected_parts": 1.2569481046276199e-14,
+        "padding": 0.0,
+        "all_off": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 9.992007221626409e-16
+      }
+    },
+    {
+      "month": "2022-11",
+      "seed": 2029,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 20,
+        "closed": 1
+      },
+      "max_abs": {
+        "reconstruction": 4.996003610813204e-16,
+        "plain": 0.0,
+        "orthogonality": 2.886579864025407e-14,
+        "projected_parts": 1.2569481046276199e-14,
+        "padding": 0.0,
+        "all_off": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 9.992007221626409e-16
+      }
+    },
+    {
+      "month": "2022-12",
+      "seed": 2027,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 21
+      },
+      "max_abs": {
+        "reconstruction": 1.3322676295501878e-15,
+        "plain": 0.0,
+        "orthogonality": 2.4202861936828413e-14,
+        "projected_parts": 1.849085121130578e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 3.9968028886505635e-15
+      }
+    },
+    {
+      "month": "2022-12",
+      "seed": 2028,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 21
+      },
+      "max_abs": {
+        "reconstruction": 1.5543122344752192e-15,
+        "plain": 0.0,
+        "orthogonality": 2.4202861936828413e-14,
+        "projected_parts": 1.849085121130578e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 3.9968028886505635e-15
+      }
+    },
+    {
+      "month": "2022-12",
+      "seed": 2029,
+      "inputs": 12,
+      "target_gate_counts": {
+        "partial": 21
+      },
+      "max_abs": {
+        "reconstruction": 1.7763568394002505e-15,
+        "plain": 0.0,
+        "orthogonality": 2.9753977059954195e-14,
+        "projected_parts": 1.849085121130578e-14,
+        "padding": 0.0,
+        "reordered_prediction": 0.0,
+        "reordered_component_predictions": 0.0,
+        "reordered_final_coefficients": 0.0,
+        "legacy_fixed4": 3.9968028886505635e-15
+      }
+    }
+  ]
+}

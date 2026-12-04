@@ -1,0 +1,112 @@
+{
+  "owner_same": {
+    "name": "owner_same",
+    "fallback": "private",
+    "gated": false,
+    "states": {
+      "0": {
+        "grouping": "owner",
+        "groups": {
+          "0": {
+            "expert": "tcn_pair",
+            "select_gain": 0.04245813416202058,
+            "enabled": true
+          },
+          "1": {
+            "expert": "tcn_pair",
+            "select_gain": -0.0026970271129731446,
+            "enabled": true
+          }
+        },
+        "select_n": 114
+      },
+      "1": {
+        "grouping": "owner",
+        "groups": {
+          "0": {
+            "expert": "tcn_pair",
+            "select_gain": 0.011386536863042262,
+            "enabled": true
+          },
+          "1": {
+            "expert": "tcn_pair",
+            "select_gain": 0.0015291946999208747,
+            "enabled": true
+          }
+        },
+        "select_n": 121
+      },
+      "2": {
+        "grouping": "owner",
+        "groups": {
+          "0": {
+            "expert": "tcn_pair",
+            "select_gain": 0.016001691833074472,
+            "enabled": true
+          },
+          "1": {
+            "expert": "tcn_pair",
+            "select_gain": -0.0012199483259873979,
+            "enabled": true
+          }
+        },
+        "select_n": 21
+      }
+    }
+  },
+  "owner_match": {
+    "name": "owner_match",
+    "fallback": "private",
+    "gated": false,
+    "states": {
+      "0": {
+        "grouping": "owner",
+        "groups": {
+          "0": {
+            "expert": "tcn_pair",
+            "select_gain": 0.04245813416202058,
+            "enabled": true
+          },
+          "1": {
+            "expert": "linear_pair",
+            "select_gain": -0.002330735053344072,
+            "enabled": true
+          }
+        },
+        "select_n": 114
+      },
+      "1": {
+        "grouping": "owner",
+        "groups": {
+          "0": {
+            "expert": "tcn_pair",
+            "select_gain": 0.011386536863042262,
+            "enabled": true
+          },
+          "1": {
+            "expert": "tcn_pair",
+            "select_gain": 0.0015291946999208747,
+            "enabled": true
+          }
+        },
+        "select_n": 121
+      },
+      "2": {
+        "grouping": "owner",
+        "groups": {
+          "0": {
+            "expert": "tcn_pair",
+            "select_gain": 0.016001691833074472,
+            "enabled": true
+          },
+          "1": {
+            "expert": "linear_pair",
+            "select_gain": -0.0003546342988198886,
+            "enabled": true
+          }
+        },
+        "select_n": 21
+      }
+    }
+  }
+}

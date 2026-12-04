@@ -1,0 +1,80 @@
+{
+  "owner_same": {
+    "name": "owner_same",
+    "fallback": "private",
+    "gated": false,
+    "states": {
+      "0": {
+        "grouping": "owner",
+        "groups": {
+          "0": {
+            "expert": "linear_pair",
+            "select_gain": 0.0014560557744395233,
+            "enabled": true
+          },
+          "1": {
+            "expert": "linear_pair",
+            "select_gain": -0.0004043558965151853,
+            "enabled": true
+          }
+        },
+        "select_n": 252
+      },
+      "1": {
+        "grouping": "owner",
+        "groups": {
+          "0": {
+            "expert": "tcn_pair",
+            "select_gain": 0.0678769285756667,
+            "enabled": true
+          },
+          "1": {
+            "expert": "tcn_pair",
+            "select_gain": 0.018415080652595815,
+            "enabled": true
+          }
+        },
+        "select_n": 4
+      }
+    }
+  },
+  "owner_match": {
+    "name": "owner_match",
+    "fallback": "private",
+    "gated": false,
+    "states": {
+      "0": {
+        "grouping": "owner",
+        "groups": {
+          "0": {
+            "expert": "linear_pair",
+            "select_gain": 0.0014560557744395233,
+            "enabled": true
+          },
+          "1": {
+            "expert": "linear_pair",
+            "select_gain": -0.0004043558965151853,
+            "enabled": true
+          }
+        },
+        "select_n": 252
+      },
+      "1": {
+        "grouping": "owner",
+        "groups": {
+          "0": {
+            "expert": "tcn_pair",
+            "select_gain": 0.0678769285756667,
+            "enabled": true
+          },
+          "1": {
+            "expert": "tcn_pair",
+            "select_gain": 0.018415080652595815,
+            "enabled": true
+          }
+        },
+        "select_n": 4
+      }
+    }
+  }
+}

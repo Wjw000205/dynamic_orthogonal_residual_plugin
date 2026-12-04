@@ -1,0 +1,51 @@
+{
+  "errors": {
+    "gram": 1.5543122344752192e-15,
+    "dct_enumeration": 5.551115123125783e-17,
+    "whole": 2.220446049250313e-16,
+    "positive_sum": 1.3322676295501878e-15,
+    "symmetry": 0.0,
+    "idempotence": 2.9976021664879227e-15,
+    "rank_objective": 1.5543122344752192e-15,
+    "lambda_gain": 2.498001805406602e-16,
+    "archived_select_gain": 1.3877787807814457e-16,
+    "select_time_gain": 8.604228440844963e-16,
+    "evaluation_time_gain": 6.800116025829084e-15,
+    "evaluation_origin_gain": 9.094947017729282e-13,
+    "ceiling_violation": 0.0,
+    "archived_origin_mse": 1.4210854715202004e-14
+  },
+  "dtype": "float64 after native FP32 forecast",
+  "prior": {
+    "ridge_choices.csv": "a5e096abf6658ae719677aa084aa2175819c9c15dbfbee5b872eac90e9ca7629",
+    "ridge_origins.csv.gz": "c8add9d0ff1b10a12de462c5d4da9426d74bf181ed8a10c1c8d694b9906d5842"
+  },
+  "code": {
+    "audit_projector_ceiling.py": "0f192670c082a98c91f69ad6e693e5b2c2598a3656a65968fd83ebb01db71804",
+    "fit_weather_moment_ridge.py": "b92446f66cceaad579e9b45e535769b99dacf454df76b5e51b9ec9a61261cb45",
+    "probe_weather_bands.py": "dab9f09ee622d241c020add183e6f4bf3edae231f52385af0b1020608bc78b0c",
+    "orthogonal_bands.py": "364da6d01dc7ce6c989ead80abd6b3641bca7dac3fea7cbc29369fd684a41379",
+    "weather_moment_ridge.py": "588c0051fac36619cabcf5f2ad1772208cae8818fbcabb3225ca78847d93cc9f"
+  },
+  "files": {
+    "projector_2021-07_hindsight_ONLY.pt": "3e169bf16d97c5ed039c314799195a2e547b7792dc28f80728183adf2588be45",
+    "projector_2021-07_historical.pt": "eea48cccc23e424d7715e918683fa15a5dfb471a1c6771fa2b3635d9fb48709f",
+    "projector_2021-08_hindsight_ONLY.pt": "c685bd3927eb74672462c9d4743438a12203a904a130c8dbe1b55fb000967244",
+    "projector_2021-08_historical.pt": "f16b5adf29c7a3393e467290805cad4745c8b19507c941dc3589551c665fcc58",
+    "projector_2021-09_hindsight_ONLY.pt": "7e659afc95a7f0c294484a4d8fda077d749295679c66c036df378b090aaaff3a",
+    "projector_2021-09_historical.pt": "f6aa83686739ca291c3a2328273e8cb32de20950965e83162f532db1c1dba9e4",
+    "projector_2021-10_hindsight_ONLY.pt": "f196f4fd41afea5056bf340a6c2f574b39dfc8b08cdcf3bcc040e946b479d30f",
+    "projector_2021-10_historical.pt": "fe457ce7c72ffae505e64c5b3d62b28b89fa1b5b25c8f583c5dd04be468b6ddc",
+    "projector_2021-11_hindsight_ONLY.pt": "659a046065b5d81620045b4ce1ddbdcac6a3b2e553c81810b86f8fdd066fa608",
+    "projector_2021-11_historical.pt": "d1a14e1fd7839631c9691795c05f34a9e863507a5c466474fac59f473cb05a76",
+    "projector_2021-12_hindsight_ONLY.pt": "fd2a981eb8f1fd652baa5890d72290e654bcc6190e43af13272bf901e1c092f2",
+    "projector_2021-12_historical.pt": "5e4deefec262a228070837cc700f939e8458c427e9bd23e4c2cb7ad3350e7183",
+    "projector_channels.csv": "75aa1a48c46773d67891a50d4d536042ce33a47bcf62b7a25bdfaf43ae08a842",
+    "projector_history_lock.json": "fc9a4e70938929c3949d2a5b5392455a94b5c81d0cf2512331c7cae5d47cdcb4",
+    "projector_origins.csv.gz": "01b7243ae995f569f37849150692b0db6ccabffe22ccfd5bd798ebfc500df715",
+    "projector_paired.csv": "8bbc05871a7fff217f74ea498994b4b51eb4857b62085a1928374c7d533c847a",
+    "projector_ranks.csv": "9478f828bc26de55eb523d3d5f41a5b7d08133af770ff569756145445110153d",
+    "projector_spectrum.csv": "0f64e2fcd9b7f4c98a3f24c7d2813ddfb28564507dd87be177ae44f831c3d760",
+    "projector_summary.csv": "9515b1f726b4f63cb47f67c5df0656b0d34b448592df87e0ffed7fe7b025fb64"
+  }
+}
