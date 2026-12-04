@@ -169,6 +169,8 @@ def train(source,origin,cache,ds,method,dest):
     p=copy.deepcopy(source)
     p.mark_ready(source.discovery)
     p.calibration=None
+    # Operator gains describe the discovery candidate; the source checkpoint retains them.
+    p.meta.pop("geometry_diagnostics",None)
     p.requires_grad_(False).eval()
     heads=p.experts.heads
     allowed=allowed_heads(p)
