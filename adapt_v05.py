@@ -233,11 +233,15 @@ def train(source,origin,cache,ds,method,dest):
     p.meta=dict(p.meta,adaptation=lineage)
     p.mark_ready(fingerprint(lineage))
     assert not p.gate() and p.selection is None
-    sel=evaluate(p,ds)["loss"]
+    # Persist the selected, un-gated weights before calling the independent scorer.
+    p.save(dest/(method+".pending.pt"))
+    with torch.no_grad():
+        sel=evaluate(p,ds)["loss"]
     assert abs(sel[:,2].mean()-best)<5e-6
     p.select(sel[:,0],sel[:,2],ds.tensors[3].numpy())
     assert p.selection["id"]!=source.selection["id"]
     p.save(dest/(method+".pt"))
+    (dest/(method+".pending.pt")).unlink()
     return dict(status="OK",trainable=trainable,allowed=allowed,seconds=seconds,steps=steps,skipped=skips,
                 per_head_updates=used.tolist(),per_epoch_supervised=fit["active"].sum(0).tolist(),epochs=100,
                 best_epoch=best_epoch,best_select_mse=best,trace=history,gradient_checks=check,
@@ -246,7 +250,7 @@ def train(source,origin,cache,ds,method,dest):
 
 
 def main():
-    for seed in SEEDS:
+    for seed in (2028,2029,2027):
         data,_=generate(4,seed,"core")
         for kind in ("scalar","dct"):
             dest=run_dir(seed,kind)
