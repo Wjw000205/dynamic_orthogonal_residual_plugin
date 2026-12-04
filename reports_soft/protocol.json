@@ -1,0 +1,37 @@
+{
+  "version": "gain-soft-v2",
+  "parent": "5c73e93cf3daab7dd29260aae0279d6edabcf53b plus local gain-bank-v1 archive",
+  "months": [
+    "2023-01",
+    "2023-02",
+    "2023-03",
+    "2023-04",
+    "2023-05",
+    "2023-06",
+    "2023-07",
+    "2023-08",
+    "2023-09",
+    "2023-10",
+    "2023-11",
+    "2023-12"
+  ],
+  "seeds": [
+    2027,
+    2028,
+    2029
+  ],
+  "warm": [
+    "2022-10",
+    "2022-11",
+    "2022-12"
+  ],
+  "data": "Fresh 2023 Weather DLinear calendar folds, first target >= Jan 1 00:10, complete L336/H96, all 21 channels, previous base/scaler. No interpolation. Use all valid forecast origins with labels inside month.",
+  "training": "Retrain exact gain-v1 candidate pool per month and seed. Original fit 384 uniformly spaced valid origins in [M-35d,M-14d), all if fewer; if empty extend only the left boundary until 384. Same seeds, 6 epochs and original optimizer. Calibration last 14 days divided into four contiguous 84h windows; only labels fully inside each. No evaluation before all plans locked. Earlier observations become eligible histories for later folds.",
+  "baseline": "base; dynamic and fixed (v1 hard gate); no_gate and fixed_no_gate (previous best MSE); ridge_only and legacy_fixed4. Same experts. Freeze original dynamic or fixed geometry and original frequency coverage including off groups. Changes only to expert choice and scaling.",
+  "support": "Per period weight b = maximum count of pairwise nonoverlapping 96-step label windows by earliest finish (0..5); all valid origins estimate within-period moments. Zero evidence gets zero weight. Prior uses earlier folds' own out-of-fit calibration moments, projected into current directions. Three preceding months, age multipliers 1,0.7,0.49. Scale prior total down to at most 5 block equivalents. Old 2022 Oct-Dec use archived heads and only pre-month calibration labels. No current in-fit or future labels used to score candidates.",
+  "policy": "For each existing component, score all candidates on pooled current first 3 periods plus prior. For action j choose alpha in [0,1] maximizing 2 alpha c - alpha^2 v, c=mean inner(target,pred)/H, v=mean squared pred/H. Match by maximum such gain, ties first (off). Reestimate alpha for chosen j pooling all four periods plus same prior. Missing current periods borrow older evidence. Without any evidence or energy return zero. No recent veto. One action and one scale per group, can rematch previously off groups. Geometry itself unchanged for all paired comparisons.",
+  "primary": "soft vs dynamic, fixed, fixed_no_gate, base, soft_fixed. MSE primary, MAE secondary. No picking arms or seeds based on evaluation. Report per-month and seed and no-rain sensitivity.",
+  "ablations": "scale_only retains old assignments and estimates alpha without prior. scale_prior retains assignments with prior. soft_local rematches without prior. binary_match reselects full-strength expert and binary switch using same historical pool. soft_ridge restricts actions on same groups. soft_low removes high. Stress drop last calibration period; separately retain only p0; separately drop all. Recompute geometry and decisions in each stress case for both versions before scoring. Stress masks affect current calibration only, not past priors.",
+  "ceiling": "Recompute old hard-action and expanded continuous-action oracle on new months. Same expert pool, arbitrary low orthogonal allocation, high individual DCT coordinates. Every month/target uses fixed assignment and per-direction scale. Actual gains divided by identical soft ceiling for change in capture; report hard denominator separately. Ratios use aggregated gains. Decompose remaining gap by oracle shrink, rematch, regroup. Oracle labels never feed policy.",
+  "statistics": "Equal origin weight. Average paired seeds first. 2000 within-month moving block bootstrap (96, contiguous runs >=192) conditional intervals and coverage. No multiplicity adjustment."
+}

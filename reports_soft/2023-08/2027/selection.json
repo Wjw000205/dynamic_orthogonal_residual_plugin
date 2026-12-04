@@ -1,0 +1,38 @@
+{
+  "inputs": {
+    "training": "335d6bcceeb81eb8deaedbd7d7d9bea7fef55f82e01e4b5a92b0750bf48eff4f",
+    "code": {
+      "select_soft.py": "67fdc7e17c9279458e9e838aa12beaa37c796d737070848fe9852f39cfff70c8",
+      "soft_runtime.py": "02a493046dfb4b14d8490556f08257df68aac5f5dbccaa57470da0457a591419",
+      "soft_policy.py": "ab514771d61725e74796840ece497008d43673c06cecc927a90c6f6d220c1da3",
+      "gain_runtime.py": "21d556dce99a82445d6538578d614e4afc9d46d44925d8d900839d41419ed237",
+      "gain_policy.py": "35f9b536a32326cf1bebfeb0cdf2747f561669faa026ee3e91c075b57648261f",
+      "audit_rotation_bound.py": "69ed1ff21f5aed06089b98589b5dbed88cf2ae2e0181d2bf924e1a72e231ec53"
+    },
+    "prior": {
+      "reports_soft/2023-07/2027/calibration.npz": "9efb6d19be7beafe364b598fe1281ab1cf74a3911253797774ebbd10d2aaf648",
+      "reports_soft/2023-06/2027/calibration.npz": "a0c0ea7ed924a1f0fb85255a01f39b9451e28e8ce32d8cc85f1bf9ad971a6646",
+      "reports_soft/2023-05/2027/calibration.npz": "50d63212650e89a155ef82f0951669bb2a4d5d88474532a28794894270c90ff3"
+    }
+  },
+  "matrix": "95e1b4462943d78ff6de6919f3ba4bc794b83e5b86a9819d4992a975cb06c1a2",
+  "plans": "3c667ca088473d34185276bc13687e04904ab168632bfdcb752ec0d51451b0dd",
+  "support": [
+    5,
+    5,
+    5,
+    5,
+    10
+  ],
+  "prior_weight": 5.0,
+  "windows": {
+    "fit": 384,
+    "legacy": 256,
+    "evaluation": 4369,
+    "p0": 409,
+    "p1": 409,
+    "p2": 409,
+    "p3": 409
+  },
+  "seconds": 4.2218601000495255
+}
