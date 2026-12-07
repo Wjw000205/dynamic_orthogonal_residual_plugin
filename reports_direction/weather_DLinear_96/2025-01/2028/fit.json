@@ -1,0 +1,166 @@
+{
+  "identity": {
+    "inputs": "7b45c2f27e0b7a87a30d8147d996aefdede6b4c9d6ce5a97bbf47dfed9904fa0",
+    "task": "weather_DLinear_96",
+    "fold": "2025-01",
+    "seed": 2028,
+    "archive": {
+      "reports_blend/weather_DLinear_96/2025-01/windows.json": "da8e7214c87eaa7d1c90fb00bccbbd4299297fc9ca027adc3adc4c5ba2fd51a8",
+      "reports_blend/weather_DLinear_96/2025-01/ridge.pt": "43bb63b0b1486197ccaf4da9b768612a0f7806fb4bcd798351939b0802c0b483",
+      "reports_blend/weather_DLinear_96/2025-01/2028/heads.pt": "2ddfb047c39e114259e8cc99cc4d903eca48443b9e862b42775acf3c4dcafc2b"
+    }
+  },
+  "task": "weather_DLinear_96",
+  "fold": "2025-01",
+  "seed": 2028,
+  "base": "48d2c2b7fb021531f0472823fd451f6c30ec2554e1d65d0a70e408d2e1dd0956",
+  "stats": {
+    "version": "cross-heads-1",
+    "history": 336,
+    "horizon": 96,
+    "channels": 21,
+    "seed": 2028,
+    "n_fit": 384,
+    "device": "cuda:0",
+    "torch": "2.5.1+cu121",
+    "lambdas": [
+      100.0,
+      10.0,
+      1.0,
+      0.1
+    ],
+    "params": {
+      "off": 0,
+      "ridge100": 872928,
+      "ridge10": 872928,
+      "ridge1": 872928,
+      "ridge0.1": 872928,
+      "mlp": 17024,
+      "tcn": 14722,
+      "mid_phase": 11481
+    },
+    "ridge_seconds": 0.03853400000662077,
+    "mlp": {
+      "init_seed": 2028,
+      "order_seed": 11219,
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "clip_norm": 1.0,
+      "batch": 16,
+      "selected_epoch": 6,
+      "steps": 144,
+      "curve": [
+        {
+          "epoch": 1,
+          "fit_mse": 0.24545180797576904
+        },
+        {
+          "epoch": 2,
+          "fit_mse": 0.2394650044540564
+        },
+        {
+          "epoch": 3,
+          "fit_mse": 0.23631764948368073
+        },
+        {
+          "epoch": 4,
+          "fit_mse": 0.23415225682159263
+        },
+        {
+          "epoch": 5,
+          "fit_mse": 0.23250212582449117
+        },
+        {
+          "epoch": 6,
+          "fit_mse": 0.23105885150531927
+        }
+      ],
+      "seconds": 0.18052320000424515
+    },
+    "tcn": {
+      "init_seed": 2029,
+      "order_seed": 11219,
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "clip_norm": 1.0,
+      "batch": 16,
+      "selected_epoch": 6,
+      "steps": 144,
+      "curve": [
+        {
+          "epoch": 1,
+          "fit_mse": 0.24922824030121166
+        },
+        {
+          "epoch": 2,
+          "fit_mse": 0.24728300360341865
+        },
+        {
+          "epoch": 3,
+          "fit_mse": 0.24520226940512657
+        },
+        {
+          "epoch": 4,
+          "fit_mse": 0.24165631706515947
+        },
+        {
+          "epoch": 5,
+          "fit_mse": 0.23907418362796307
+        },
+        {
+          "epoch": 6,
+          "fit_mse": 0.23719464739163715
+        }
+      ],
+      "seconds": 0.5174683000077493
+    },
+    "seconds": 1.0005082999996375,
+    "mid_phase": {
+      "init_seed": 2030,
+      "order_seed": 11219,
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "clip_norm": 1.0,
+      "batch": 16,
+      "selected_epoch": 6,
+      "objective": "mean squared standardized DCT coefficient residual, columns [8,32)",
+      "steps": 144,
+      "curve": [
+        {
+          "epoch": 1,
+          "fit_mse": 0.9950059503316879
+        },
+        {
+          "epoch": 2,
+          "fit_mse": 0.9810532877842585
+        },
+        {
+          "epoch": 3,
+          "fit_mse": 0.9750813096761703
+        },
+        {
+          "epoch": 4,
+          "fit_mse": 0.9703132559855778
+        },
+        {
+          "epoch": 5,
+          "fit_mse": 0.9657868122061093
+        },
+        {
+          "epoch": 6,
+          "fit_mse": 0.9614806075890858
+        }
+      ],
+      "params": 11481,
+      "seconds": 0.2636474000028102
+    }
+  },
+  "parity": {
+    "ridge_max_abs": 0.0,
+    "neural_max_abs": 3.2410025596618652e-06
+  },
+  "experts_sha": "29063561bd96df7aa3ee93019bd282807d7cb02f61781533670c35221377bf58"
+}

@@ -1,0 +1,31 @@
+{
+  "version": "direction-v1",
+  "parent": "main b3d8419555abe661ae7b66ebc70e7a29bc45a620 plus local reports_blend and locked inputs",
+  "tasks": [
+    "ETTh1_DLinear_96",
+    "ETTh1_OLinear_96",
+    "ETTh1_PatchTST_96",
+    "weather_DLinear_96",
+    "weather_OLinear_96"
+  ],
+  "seeds": [
+    2027,
+    2028,
+    2029
+  ],
+  "arms": [
+    "base",
+    "blend",
+    "blend_only",
+    "guard",
+    "rematch",
+    "full",
+    "full_hf"
+  ],
+  "scope": "Exploratory replay of already inspected rolling panels. Use all evaluated folds and native data bindings of blend_data.Data with unchanged frozen base, target order, scale and original 96-column orthonormal DCT groups per task, fold, seed and channel. No evaluation-based tuning. Freeze each task before scoring. No independence claim.",
+  "train": "384 fit origins, fresh original ridge and neural library with original settings. New mid_phase shared head reads last 96 history and 96 base via sine/cosine projections at DCT indices 8..31, channel mixing and identity, predicts standardized observed residual DCT coefficients 8..31. Fit-only scaling. AdamW lr .001 wd .0001 clip 1 batch 16 six epochs fixed, seed+2 initialization and seed+9191 shuffle. Additional 144 updates. New head unavailable in controls.",
+  "controls": "Replay frozen historic blend and blend_only action/scale policies with the fresh common experts and check against archived per-origin metrics. Guard uses blend_only matches with new direction-aware scaling. Rematch enables paired challenge from original pool. Full is primary, additionally challenges with mid_phase replacing only mid columns (fallback is rematch elsewhere). Exact old groups including any straddling 32. Full_hf is separate sensitivity with independent matching and control on each side of 32 for straddling groups, same total span but more effective decisions. No dropped frequencies.",
+  "calibration": "p0..p3. Per-group mean signed cross and energy, weight min(1,n/96)*.8^age. Direction prior subtracts .35 downside RMS, energy pooled. Static scale clipped ratio. Compare challengers by p2,p3 gains using prefix scales. Require both periods, positive own and paired mean minus .5 downside RMS, and nonnegative latest paired margin. Retain incumbent without sufficient evidence. Comparisons within calibration are selection, not unbiased tests. All neural and ridge candidates use same rule.",
+  "online": "Independent group ratio of signed cross to energy, clipped [0,1] with 1.5 prior weight. Discount past fully settled predictions (origin+96 <= current) by half-life 288 ticks, divide by 96. No evaluation label for matching, training, or boundaries. Reset each block. Zero scale exits; unselected off remains off.",
+  "primary": "Observed MSE of full vs blend, blend_only and base per task. Report MAE, component gains, adverse periods, individual seeds, ablations. Positive gain means reference minus candidate. Descriptive stability requires positive all seed means, majority positive folds and all leave-one-fold-out gains positive. Average shared-origin seeds before paired 96-step moving block intervals. No model selection by evaluation."
+}
