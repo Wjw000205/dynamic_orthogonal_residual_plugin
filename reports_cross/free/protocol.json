@@ -1,0 +1,4 @@
+{
+  "status": "Exploratory after observing primary and partially free results. No tuning.",
+  "design": "Use the identical DCT frame, candidate weights, restricted ridge matching, calibration history and attenuation. Optimize all six interior cuts over columns 0..95 jointly by exact seven-interval DP on the same pre-block pooled gains. No internal frequency cutoff fixed. Ordered groups 1..4 receive low prior and delayed online feedback, 5..7 high prior and static scale. Thus the transition between online and static updates can move. Compare against unchanged base, matched fixed seven, partially free cuts with required split at 8, and original dynamic ridge. Report fixed transition replay parity and stability across all tasks. Neither arbitrary K nor free rotations tested here."
+}

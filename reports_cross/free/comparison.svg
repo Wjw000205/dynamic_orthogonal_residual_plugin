@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="540" viewBox="0 0 1120 540">
+<title>Learned DCT transition and gain over fixed boundaries</title>
+<rect width="1120" height="540" fill="white"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#163348">
+<text x="24" y="38" font-size="25" text-anchor="start" font-weight="700">The learned transition moves, but gains over fixed cuts are uncertain</text>
+<text x="24" y="69" font-size="16" text-anchor="start" font-weight="400">Seven contiguous groups, all six interior boundaries selected on past calibration periods.</text>
+<text x="232" y="114" font-size="18" text-anchor="start" font-weight="700">First static DCT column</text>
+<text x="633" y="114" font-size="18" text-anchor="start" font-weight="700">MSE saved vs fixed seven groups × 1,000</text>
+<line x1="232" y1="137" x2="232" y2="420" stroke="#e6ebed" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="232" y="445" font-size="14" text-anchor="middle" font-weight="400">0</text>
+<line x1="296" y1="137" x2="296" y2="420" stroke="#e6ebed" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="296" y="445" font-size="14" text-anchor="middle" font-weight="400">4</text>
+<line x1="360" y1="137" x2="360" y2="420" stroke="#c35323" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="360" y="445" font-size="14" text-anchor="middle" font-weight="400">8</text>
+<line x1="424" y1="137" x2="424" y2="420" stroke="#e6ebed" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="424" y="445" font-size="14" text-anchor="middle" font-weight="400">12</text>
+<line x1="488" y1="137" x2="488" y2="420" stroke="#e6ebed" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="488" y="445" font-size="14" text-anchor="middle" font-weight="400">16</text>
+<line x1="552" y1="137" x2="552" y2="420" stroke="#e6ebed" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="552" y="445" font-size="14" text-anchor="middle" font-weight="400">20</text>
+<line x1="687" y1="137" x2="687" y2="420" stroke="#e6ebed" stroke-width="1" stroke-dasharray="none"/>
+<text x="687" y="445" font-size="14" text-anchor="middle" font-weight="400">-2</text>
+<line x1="776" y1="137" x2="776" y2="420" stroke="#e6ebed" stroke-width="1" stroke-dasharray="none"/>
+<text x="776" y="445" font-size="14" text-anchor="middle" font-weight="400">-1</text>
+<line x1="865" y1="137" x2="865" y2="420" stroke="#536672" stroke-width="1" stroke-dasharray="none"/>
+<text x="865" y="445" font-size="14" text-anchor="middle" font-weight="400">0</text>
+<line x1="954" y1="137" x2="954" y2="420" stroke="#e6ebed" stroke-width="1" stroke-dasharray="none"/>
+<text x="954" y="445" font-size="14" text-anchor="middle" font-weight="400">1</text>
+<line x1="1043" y1="137" x2="1043" y2="420" stroke="#e6ebed" stroke-width="1" stroke-dasharray="none"/>
+<text x="1043" y="445" font-size="14" text-anchor="middle" font-weight="400">2</text>
+<text x="24" y="169" font-size="16" text-anchor="start" font-weight="400">Weather / DLinear</text>
+<line x1="296.0" y1="164" x2="344.0" y2="164" stroke="#72bdb1" stroke-width="9" stroke-dasharray="none"/>
+<circle cx="312.0" cy="164" r="5.5" fill="#005d57" stroke="white"/>
+<text x="312.0" y="152" font-size="14" text-anchor="middle" font-weight="700">5</text>
+<line x1="863.4713904709431" y1="164" x2="876.0724509636833" y2="164" stroke="#6d98bd" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="869.7601620218636" cy="164" r="5.5" fill="#144970" stroke="white"/>
+<text x="869.7601620218636" y="152" font-size="14" text-anchor="middle" font-weight="400">+0.053</text>
+<text x="24" y="225" font-size="16" text-anchor="start" font-weight="400">ETTh1 / DLinear</text>
+<line x1="376.0" y1="220" x2="428.0" y2="220" stroke="#72bdb1" stroke-width="9" stroke-dasharray="none"/>
+<circle cx="392.0" cy="220" r="5.5" fill="#005d57" stroke="white"/>
+<text x="392.0" y="208" font-size="14" text-anchor="middle" font-weight="700">10</text>
+<line x1="760.536526660318" y1="220" x2="1023.5370094958396" y2="220" stroke="#6d98bd" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="888.6977641619395" cy="220" r="5.5" fill="#144970" stroke="white"/>
+<text x="888.6977641619395" y="208" font-size="14" text-anchor="middle" font-weight="400">+0.266</text>
+<text x="24" y="281" font-size="16" text-anchor="start" font-weight="400">ETTh1 / OLinear</text>
+<line x1="344.0" y1="276" x2="428.0" y2="276" stroke="#72bdb1" stroke-width="9" stroke-dasharray="none"/>
+<circle cx="376.0" cy="276" r="5.5" fill="#005d57" stroke="white"/>
+<text x="376.0" y="264" font-size="14" text-anchor="middle" font-weight="700">9</text>
+<line x1="779.1743833771196" y1="276" x2="977.879110821419" y2="276" stroke="#6d98bd" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="878.4882613243763" cy="276" r="5.5" fill="#144970" stroke="white"/>
+<text x="878.4882613243763" y="264" font-size="14" text-anchor="middle" font-weight="400">+0.152</text>
+<text x="24" y="337" font-size="16" text-anchor="start" font-weight="400">ETTh1 / PatchTST</text>
+<line x1="372.0" y1="332" x2="516.0" y2="332" stroke="#72bdb1" stroke-width="9" stroke-dasharray="none"/>
+<circle cx="424.0" cy="332" r="5.5" fill="#005d57" stroke="white"/>
+<text x="424.0" y="320" font-size="14" text-anchor="middle" font-weight="700">12</text>
+<line x1="651.960068278178" y1="332" x2="961.067457629" y2="332" stroke="#6d98bd" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="797.9289718680286" cy="332" r="5.5" fill="#144970" stroke="white"/>
+<text x="797.9289718680286" y="320" font-size="14" text-anchor="middle" font-weight="400">-0.754</text>
+<text x="24" y="393" font-size="16" text-anchor="start" font-weight="400">Weather / OLinear</text>
+<line x1="296.0" y1="388" x2="344.0" y2="388" stroke="#72bdb1" stroke-width="9" stroke-dasharray="none"/>
+<circle cx="312.0" cy="388" r="5.5" fill="#005d57" stroke="white"/>
+<text x="312.0" y="376" font-size="14" text-anchor="middle" font-weight="700">5</text>
+<line x1="862.6190287278072" y1="388" x2="873.3703387171122" y2="388" stroke="#6d98bd" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="867.8831019224768" cy="388" r="5.5" fill="#144970" stroke="white"/>
+<text x="867.8831019224768" y="376" font-size="14" text-anchor="middle" font-weight="400">+0.032</text>
+<text x="232" y="474" font-size="14" text-anchor="start" font-weight="400">Median and middle 50%. Original split at 8.</text>
+<text x="633" y="474" font-size="14" text-anchor="start" font-weight="400">Covered mean and paired 95% interval. Positive favors free cuts.</text>
+<text x="24" y="515" font-size="14" text-anchor="start" font-weight="400">Intervals resample 96-step blocks within continuous runs. Weather covers 46,737 of 46,961 origins. ETTh1 covers all 2,640.</text>
+</g></svg>

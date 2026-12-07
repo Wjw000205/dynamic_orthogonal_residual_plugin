@@ -1,0 +1,21 @@
+{
+  "version": "cross-online-v1",
+  "parent": "2013f0bdea15d26dfd62e51c38d180766e06c6d8 with existing local reports_online and reports_cal",
+  "tasks": [
+    "ETTh1_DLinear_96",
+    "ETTh1_OLinear_96",
+    "ETTh1_PatchTST_96",
+    "weather_OLinear_96"
+  ],
+  "reference": "Reuse verified reports_online Weather DLinear results for paired comparison. No retraining of native backbones. Plugin always reads 336 history steps and 96 forecast steps, including OLinear whose own input uses the last 96.",
+  "seeds": [
+    2027,
+    2028,
+    2029
+  ],
+  "weather": "Replay exact reports_cal Oct-Dec 2024 warm windows and reports_online 2025 monthly windows. Fit anew with OLinear.",
+  "ett": "Only use residual labels after end of native validation. Two warm blocks starting 1440 and 720 hours before official test end. Split all 3020 post-test hours into four equal 755-hour blocks. Forecast labels wholly inside each block. For each block use 480 hours fit (384 evenly spaced eligible origins) then four 192-hour calibration periods immediately before block. Borrow at most 3 previous calibration records. Keep horizon-relative feedback delay 96 ticks and half life 288 ticks. No tuning.",
+  "policy": "Original v3 attenuation and ridge constant transferred from Weather 2023 unchanged. New local geometry, matching, all experts fitted per task/block/seed. Shared online v4 policy including high band, priors 4/1. Lock each task before scoring. Same 13 arms.",
+  "primary": "online_ridge vs base, cal_ridge, ridge_constant, online and cal. MSE primary, MAE secondary. Stability requires all seed aggregate gains, strict majority of folds, and positive leave-any-one-fold-out gains. Conditional paired block bootstrap length 96 within contiguous runs, seeds averaged. No pooling across tasks or treating seeds as independent observations. Treat as cross-task development evidence.",
+  "bounds": "Monthly hindsight reference and tighter union bound as reports_online, same denominator within task for all arms. Fit no parameters to evaluation scores."
+}

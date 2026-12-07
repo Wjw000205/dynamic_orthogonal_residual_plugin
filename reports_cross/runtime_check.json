@@ -1,0 +1,526 @@
+{
+  "status": "passed",
+  "torch": "2.5.1+cu121",
+  "plugin_device": "cpu",
+  "restore_before_index": 96,
+  "tolerance_atol_rtol": {
+    "alpha": [
+      2e-05,
+      0.0
+    ],
+    "mass": [
+      1e-12,
+      0.0
+    ],
+    "risk": [
+      1e-07,
+      2e-05
+    ],
+    "reconstruction": [
+      1e-10,
+      0.0
+    ]
+  },
+  "files": {
+    "reports_cross/ETTh1_DLinear_96/policy_lock.json": "c870a9fff12fa0b3756a053a229bb6d0e920885ae2be17ba01b658fbcf613851",
+    "reports_cross/ETTh1_DLinear_96/block01/origins.csv.gz": "283ce0425fad2698610db4f7a100660f497069d8d7c597b186fbe3241f800b06",
+    "reports_cross/ETTh1_DLinear_96/block01/2027/trace.npz": "dcd88298c9666ae4fdeaca364526804ae46518286868238c27df7d4d4e775d8d",
+    "reports_cross/ETTh1_DLinear_96/block01/2028/trace.npz": "4ed2bd3a4977f27a499c909def4dac701737d2f18bb7201a643a0b16376933a5",
+    "reports_cross/ETTh1_DLinear_96/block01/2029/trace.npz": "f2e26b41e40159cd498f9c86160e2af6f5c3c7b1313cef81c58397ee32b9b147",
+    "reports_cross/ETTh1_OLinear_96/policy_lock.json": "a407054138266649dce15bae420acad4afafb55892e0e7b323d1d466ab599dbc",
+    "reports_cross/ETTh1_OLinear_96/block01/origins.csv.gz": "53007a29d3880861f83b4e1438d8938e861c9c84e7bcf52ab576a0365e042bc3",
+    "reports_cross/ETTh1_OLinear_96/block01/2027/trace.npz": "b7871c8c6ed3352b9c8f625532511961e7978263b50cdfdd4c2974a7644ff6fe",
+    "reports_cross/ETTh1_OLinear_96/block01/2028/trace.npz": "68bf0d5ae3ead356f28fcc8d18039c19e61795aba18c5cda5f73ea439a84a532",
+    "reports_cross/ETTh1_OLinear_96/block01/2029/trace.npz": "d4cb56154bb5b4df5ceb038d73237253fcfaa631c47a6984cfd1f741dcf57ea5",
+    "reports_cross/ETTh1_PatchTST_96/policy_lock.json": "531bb80cd2ea67d30cd81e1ea8425633d5f781617a87cb7a0fc01540275c04f3",
+    "reports_cross/ETTh1_PatchTST_96/block01/origins.csv.gz": "2f1f9d7193b1ed0dd38c5e361c4e22515aa125392830aaedbc26aabc8b07378b",
+    "reports_cross/ETTh1_PatchTST_96/block01/2027/trace.npz": "6bae37a88e994909d2f1984e7a80617efa7708db3f14fe62628c47ef7c9b71a0",
+    "reports_cross/ETTh1_PatchTST_96/block01/2028/trace.npz": "4e11dbaee7de7132532a165a56bfc037d81f53448a4f7fb38a17fff45a431f18",
+    "reports_cross/ETTh1_PatchTST_96/block01/2029/trace.npz": "4e221523bff5ed67d8ebfd8e0e3475cebe45388557d8143d56f819a1499c8cda",
+    "reports_cross/weather_OLinear_96/policy_lock.json": "b188136b081aeebe0882ed1e700b886667cba296b361eae66ee69282ea9cb702",
+    "reports_cross/weather_OLinear_96/2025-01/origins.csv.gz": "e975d1aa1ad40145d2b6e9d2ba69cb217754abc2070006e5d403414179b0e413",
+    "reports_cross/weather_OLinear_96/2025-01/2027/trace.npz": "dcebb2086335d432188fd983b851b5e3e37f7b4dfc7d9a90581bf7c3067357fd",
+    "reports_cross/weather_OLinear_96/2025-01/2028/trace.npz": "cd99bac0e04caf0de3207281309f4b4cee284ea35b08b02642e8220a4d0480a5",
+    "reports_cross/weather_OLinear_96/2025-01/2029/trace.npz": "7753f9168f1f0ea4fce5b2a61ed03273a7a3cf4a145207e530738fb75dd36f05"
+  },
+  "sources": {
+    "check_cross_runtime.py": "8e4fd78be52c800ab8a662191e3fea16f45579eeaf8a0f18f7a41f490dbc95ba",
+    "cross_runtime.py": "40878ca4f4f758a79394925e2a22ad6538252937747e740732d985da70b495e6",
+    "cross_study.py": "ce42ff7d278550ad0026c53df715cf6244486d8bdaf1aecbd8e228eadfd4bcc9",
+    "cross_heads.py": "9de819393945e129bc548e40acc085fe3dc837e00fb2a56a0a24e814cb39911b",
+    "score_cross.py": "0b4afc186d78077e8265ec6e885e08ff69a0fe6943c660ff653861c0b324d471",
+    "online_runtime.py": "0295418e8200ce80bef8244713af3ec7659d2f574b1150d1dc677377d50191b9",
+    "online_policy.py": "ba066f94e9ac99f89aa6c517b594f4357432363f93a1dd3390f311d43be0a796",
+    "gain_heads.py": "450d73dc748eb490db90aa6c36e30a263d201c58dbd02a4a5c03f7bfab7523ed",
+    "gain_runtime.py": "21d556dce99a82445d6538578d614e4afc9d46d44925d8d900839d41419ed237",
+    "cal_runtime.py": "c6fbd5ccadf8832c2b5ce20be468698e70b82e53abc7f17274d9ea46cd628541",
+    "soft_runtime.py": "02a493046dfb4b14d8490556f08257df68aac5f5dbccaa57470da0457a591419",
+    "orthogonal_bands.py": "364da6d01dc7ce6c989ead80abd6b3641bca7dac3fea7cbc29369fd684a41379"
+  },
+  "rows": [
+    {
+      "task": "ETTh1_DLinear_96",
+      "fold": "block01",
+      "seed": 2027,
+      "arm": "online_ridge",
+      "origins": 193,
+      "first": 421992,
+      "last": 422184,
+      "settled": 97,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 4.440892098500626e-16,
+        "reconstruction": 1.2212453270876722e-15,
+        "mse": 2.7755575615628914e-16,
+        "mae": 1.6653345369377348e-16
+      }
+    },
+    {
+      "task": "ETTh1_DLinear_96",
+      "fold": "block01",
+      "seed": 2027,
+      "arm": "online",
+      "origins": 193,
+      "first": 421992,
+      "last": 422184,
+      "settled": 97,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 1.3291765965650626e-08,
+        "reconstruction": 1.2212453270876722e-15,
+        "mse": 3.0898566261150506e-08,
+        "mae": 1.2902126145242221e-08
+      }
+    },
+    {
+      "task": "ETTh1_DLinear_96",
+      "fold": "block01",
+      "seed": 2028,
+      "arm": "online_ridge",
+      "origins": 193,
+      "first": 421992,
+      "last": 422184,
+      "settled": 97,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 2.220446049250313e-16,
+        "reconstruction": 1.4432899320127035e-15,
+        "mse": 2.220446049250313e-16,
+        "mae": 2.7755575615628914e-16
+      }
+    },
+    {
+      "task": "ETTh1_DLinear_96",
+      "fold": "block01",
+      "seed": 2028,
+      "arm": "online",
+      "origins": 193,
+      "first": 421992,
+      "last": 422184,
+      "settled": 97,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 3.9717083955004284e-08,
+        "reconstruction": 1.4432899320127035e-15,
+        "mse": 1.7685627740071652e-08,
+        "mae": 8.853572541767107e-09
+      }
+    },
+    {
+      "task": "ETTh1_DLinear_96",
+      "fold": "block01",
+      "seed": 2029,
+      "arm": "online_ridge",
+      "origins": 193,
+      "first": 421992,
+      "last": 422184,
+      "settled": 97,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 2.220446049250313e-16,
+        "reconstruction": 1.3322676295501878e-15,
+        "mse": 2.220446049250313e-16,
+        "mae": 2.220446049250313e-16
+      }
+    },
+    {
+      "task": "ETTh1_DLinear_96",
+      "fold": "block01",
+      "seed": 2029,
+      "arm": "online",
+      "origins": 193,
+      "first": 421992,
+      "last": 422184,
+      "settled": 97,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 4.064527758806946e-08,
+        "reconstruction": 1.3322676295501878e-15,
+        "mse": 2.1074707756696398e-08,
+        "mae": 9.08333075422263e-09
+      }
+    },
+    {
+      "task": "ETTh1_OLinear_96",
+      "fold": "block01",
+      "seed": 2027,
+      "arm": "online_ridge",
+      "origins": 193,
+      "first": 421992,
+      "last": 422184,
+      "settled": 97,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 2.220446049250313e-16,
+        "reconstruction": 1.4432899320127035e-15,
+        "mse": 4.440892098500626e-16,
+        "mae": 1.6653345369377348e-16
+      }
+    },
+    {
+      "task": "ETTh1_OLinear_96",
+      "fold": "block01",
+      "seed": 2027,
+      "arm": "online",
+      "origins": 193,
+      "first": 421992,
+      "last": 422184,
+      "settled": 97,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 3.5012563071035174e-08,
+        "reconstruction": 1.1102230246251565e-15,
+        "mse": 3.976038243092006e-08,
+        "mae": 1.318612452561041e-08
+      }
+    },
+    {
+      "task": "ETTh1_OLinear_96",
+      "fold": "block01",
+      "seed": 2028,
+      "arm": "online_ridge",
+      "origins": 193,
+      "first": 421992,
+      "last": 422184,
+      "settled": 97,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 2.220446049250313e-16,
+        "reconstruction": 1.4432899320127035e-15,
+        "mse": 4.440892098500626e-16,
+        "mae": 2.220446049250313e-16
+      }
+    },
+    {
+      "task": "ETTh1_OLinear_96",
+      "fold": "block01",
+      "seed": 2028,
+      "arm": "online",
+      "origins": 193,
+      "first": 421992,
+      "last": 422184,
+      "settled": 97,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 3.699864520312346e-08,
+        "reconstruction": 1.3322676295501878e-15,
+        "mse": 4.145053411619415e-08,
+        "mae": 1.073280375685215e-08
+      }
+    },
+    {
+      "task": "ETTh1_OLinear_96",
+      "fold": "block01",
+      "seed": 2029,
+      "arm": "online_ridge",
+      "origins": 193,
+      "first": 421992,
+      "last": 422184,
+      "settled": 97,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 2.220446049250313e-16,
+        "reconstruction": 1.1102230246251565e-15,
+        "mse": 4.440892098500626e-16,
+        "mae": 2.220446049250313e-16
+      }
+    },
+    {
+      "task": "ETTh1_OLinear_96",
+      "fold": "block01",
+      "seed": 2029,
+      "arm": "online",
+      "origins": 193,
+      "first": 421992,
+      "last": 422184,
+      "settled": 97,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 5.212386294806137e-07,
+        "reconstruction": 1.3322676295501878e-15,
+        "mse": 2.0527591404473355e-08,
+        "mae": 9.936754086226074e-09
+      }
+    },
+    {
+      "task": "ETTh1_PatchTST_96",
+      "fold": "block01",
+      "seed": 2027,
+      "arm": "online_ridge",
+      "origins": 193,
+      "first": 421992,
+      "last": 422184,
+      "settled": 97,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 2.220446049250313e-16,
+        "reconstruction": 1.1102230246251565e-15,
+        "mse": 2.220446049250313e-16,
+        "mae": 1.6653345369377348e-16
+      }
+    },
+    {
+      "task": "ETTh1_PatchTST_96",
+      "fold": "block01",
+      "seed": 2027,
+      "arm": "online",
+      "origins": 193,
+      "first": 421992,
+      "last": 422184,
+      "settled": 97,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 7.848458508097345e-08,
+        "reconstruction": 1.1102230246251565e-15,
+        "mse": 1.5716842272084364e-08,
+        "mae": 7.176021776800212e-09
+      }
+    },
+    {
+      "task": "ETTh1_PatchTST_96",
+      "fold": "block01",
+      "seed": 2028,
+      "arm": "online_ridge",
+      "origins": 193,
+      "first": 421992,
+      "last": 422184,
+      "settled": 97,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 2.220446049250313e-16,
+        "reconstruction": 1.3322676295501878e-15,
+        "mse": 2.7755575615628914e-16,
+        "mae": 2.7755575615628914e-16
+      }
+    },
+    {
+      "task": "ETTh1_PatchTST_96",
+      "fold": "block01",
+      "seed": 2028,
+      "arm": "online",
+      "origins": 193,
+      "first": 421992,
+      "last": 422184,
+      "settled": 97,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 7.579889155229225e-08,
+        "reconstruction": 1.3322676295501878e-15,
+        "mse": 2.1344914169496576e-08,
+        "mae": 9.46208145169436e-09
+      }
+    },
+    {
+      "task": "ETTh1_PatchTST_96",
+      "fold": "block01",
+      "seed": 2029,
+      "arm": "online_ridge",
+      "origins": 193,
+      "first": 421992,
+      "last": 422184,
+      "settled": 97,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 2.220446049250313e-16,
+        "reconstruction": 1.3322676295501878e-15,
+        "mse": 2.220446049250313e-16,
+        "mae": 1.6653345369377348e-16
+      }
+    },
+    {
+      "task": "ETTh1_PatchTST_96",
+      "fold": "block01",
+      "seed": 2029,
+      "arm": "online",
+      "origins": 193,
+      "first": 421992,
+      "last": 422184,
+      "settled": 97,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 3.844361795568574e-08,
+        "reconstruction": 1.1102230246251565e-15,
+        "mse": 2.13940758442277e-08,
+        "mae": 8.782345073399256e-09
+      }
+    },
+    {
+      "task": "weather_OLinear_96",
+      "fold": "2025-01",
+      "seed": 2027,
+      "arm": "online_ridge",
+      "origins": 193,
+      "first": 2892817,
+      "last": 2893009,
+      "settled": 97,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 1.2212453270876722e-15,
+        "reconstruction": 1.3322676295501878e-15,
+        "mse": 3.3306690738754696e-16,
+        "mae": 2.220446049250313e-16
+      }
+    },
+    {
+      "task": "weather_OLinear_96",
+      "fold": "2025-01",
+      "seed": 2027,
+      "arm": "online",
+      "origins": 193,
+      "first": 2892817,
+      "last": 2893009,
+      "settled": 97,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 3.366594025777658e-08,
+        "reconstruction": 2.6645352591003757e-15,
+        "mse": 4.814153742316307e-09,
+        "mae": 2.3568038076682285e-09
+      }
+    },
+    {
+      "task": "weather_OLinear_96",
+      "fold": "2025-01",
+      "seed": 2028,
+      "arm": "online_ridge",
+      "origins": 193,
+      "first": 2892817,
+      "last": 2893009,
+      "settled": 97,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 1.1102230246251565e-15,
+        "reconstruction": 1.3322676295501878e-15,
+        "mse": 3.3306690738754696e-16,
+        "mae": 1.6653345369377348e-16
+      }
+    },
+    {
+      "task": "weather_OLinear_96",
+      "fold": "2025-01",
+      "seed": 2028,
+      "arm": "online",
+      "origins": 193,
+      "first": 2892817,
+      "last": 2893009,
+      "settled": 97,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 1.0300392716544593e-07,
+        "reconstruction": 1.7763568394002505e-15,
+        "mse": 1.9696647091116404e-09,
+        "mae": 2.409370536415878e-09
+      }
+    },
+    {
+      "task": "weather_OLinear_96",
+      "fold": "2025-01",
+      "seed": 2029,
+      "arm": "online_ridge",
+      "origins": 193,
+      "first": 2892817,
+      "last": 2893009,
+      "settled": 97,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 1.1102230246251565e-15,
+        "reconstruction": 1.7763568394002505e-15,
+        "mse": 3.3306690738754696e-16,
+        "mae": 1.6653345369377348e-16
+      }
+    },
+    {
+      "task": "weather_OLinear_96",
+      "fold": "2025-01",
+      "seed": 2029,
+      "arm": "online",
+      "origins": 193,
+      "first": 2892817,
+      "last": 2893009,
+      "settled": 97,
+      "trace_points": 6,
+      "max_abs": {
+        "mass": 1.3322676295501878e-15,
+        "trace_mass": 1.2212453270876722e-15,
+        "alpha": 2.833036847338377e-07,
+        "reconstruction": 1.5543122344752192e-15,
+        "mse": 3.2389031456858675e-09,
+        "mae": 1.8372566246149802e-09
+      }
+    }
+  ],
+  "max_abs": {
+    "mass": 1.3322676295501878e-15,
+    "trace_mass": 1.2212453270876722e-15,
+    "alpha": 5.212386294806137e-07,
+    "reconstruction": 2.6645352591003757e-15,
+    "mse": 4.145053411619415e-08,
+    "mae": 1.318612452561041e-08
+  }
+}

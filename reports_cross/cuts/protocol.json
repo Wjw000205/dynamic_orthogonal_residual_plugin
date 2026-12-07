@@ -1,0 +1,4 @@
+{
+  "status": "Exploratory follow-up after observing ETTh1 primary outcomes. No re-tuning on these folds.",
+  "design": "Preserve DCT frame, total rank 96, four contiguous groups within 0..7 and three within 8..95. Use same restricted-ridge experts, matching, scaling, independent high and delayed low feedback as online_fixed_ridge. Select interior cuts separately per channel, seed and block by maximizing sum of best pre-block pooled bounded gains, using first three periods plus same prior. Dynamic programming, first maximum in ties. Refit scales with period four included as usual. Compare with fixed boundaries 1,2,3 and 16,32. No evaluation data for selection. Record final boundaries, paired MSE/MAE, low/high decomposition, seed and block stability. No inference about moving the 7/8 split."
+}
