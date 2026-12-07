@@ -1,0 +1,37 @@
+{
+  "version": "blend-k-v1",
+  "parent": "b3d8419555abe661ae7b66ebc70e7a29bc45a620 plus local cross and variable-K studies",
+  "tasks": [
+    "ETTh1_DLinear_96",
+    "ETTh1_OLinear_96",
+    "ETTh1_PatchTST_96",
+    "weather_DLinear_96",
+    "weather_OLinear_96"
+  ],
+  "seeds": [
+    2027,
+    2028,
+    2029
+  ],
+  "arms": [
+    "base",
+    "adaptive",
+    "blend_only",
+    "match_only",
+    "blend",
+    "fixed",
+    "fixed_blend",
+    "always",
+    "static",
+    "constant",
+    "ridge_blend",
+    "band_blend",
+    "unscreened"
+  ],
+  "scope": "Development replay of previously inspected rolling panels. Same frozen native checkpoints and scales. Refit all experts per block and seed. Lock each task before evaluation. No hyperparameter selection on these scores.",
+  "partition": "Recompute stable-k primary partitions using the new fits, then hold them identical across arm comparisons. Retain every DCT column. All groups have their own expert, strength and feedback blend. Fixed controls use seven original groups. Extra band_blend splits any straddling group at column 32 to explicitly isolate the top 64 directions; primary has no forced cut.",
+  "forward": "For each source block (current plus up to three preceding), use that block's own fitted experts. In the current candidate intervals, estimate strength using p0,p1 within the source, predict held-out gain on p2. Then use p0..p2 and predict p3 gain. Pool by nonoverlap support within block. Combine valid block means with weights support capped at 5 per block and decay 0.7^age. Score mean minus half RMS downside. Zero action is eligible. Ridge winner competes against neural candidates. Neural must have evidence in at least two blocks including current, strictly outperform the best ridge/off in current, win a strict majority of valid blocks, and have positive paired downside-adjusted margin. Among eligible candidates maximize forward score. No evidence falls back to original early ridge-only robust score. Refit deployed static scale using all four calibration periods and the usual historical pooling. No evaluation label used for expert qualification.",
+  "blend": "On current p2+p3 complete origins replay static and live scales from the early prior. Keep settled-only times. Fit bounded quadratic optimum for mixture of static and live, shrink optimal fraction to .75 with four pseudo horizons. Effective support is number of disjoint feedback-eligible label windows. With no effective difference or no feedback use .75. At deployment use static + fraction*(live-static); live uses original 96-tick delay, 288 half life and family update. Only off is forced to zero. Never mix after reconstruction.",
+  "controls": "adaptive and fixed replay original k matching/hard update. blend_only changes only update, match_only only rematches with hard gate refitted. blend changes both. fixed_blend uses same recipe with fixed geometry. always/static/constant use same new matches with blend 1/0/.75. ridge_blend excludes neural from rematching only. unscreened allows all with same forward scores. Recompute historical dynamic, fixed and ridge controls using fresh weights.",
+  "primary": "Compare blend vs adaptive, online, online_ridge, fixed_blend, online_fixed_matched and base. Primary observed MSE, secondary MAE. Stable if all three seed aggregate improvements, strict majority of folds positive and all leave-one-fold-out means positive. Paired by origin, average seeds before resampling contiguous 96-step blocks. Report all tasks separately. No cross-task pooling."
+}
