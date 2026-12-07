@@ -1,0 +1,4 @@
+{
+  "status": "Exploratory after ETTh1 primary scores. No new tuning or seed selection. Reuse locked fits, partitions, history and evaluation origins.",
+  "rule": "Keep every existing ridge and off decision. Only review incumbent MLP or TCN. Compare its forward gains to the best early ridge/off by the previous K scoring rule on the same interval. Require current win, strict majority of valid blocks, at least two blocks and positive downside-adjusted advantage. Otherwise use that early fallback. Fit the same continuous fraction per chosen group. Repeat with fixed seven. Include always-on and constant .75 under old actions, and continuous-only fixed. All are deployable through blend_runtime."
+}
