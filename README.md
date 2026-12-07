@@ -1,6 +1,12 @@
 # 动态正交残差预测插件
 
-**首次检出后**，在仓库根目录运行 `python cross_archive.py`，从分片恢复 Weather OLinear 的预测缓存。脚本按原实验元数据核对 SHA-256，并保留已有文件。早期收益实验的分片还原命令见 [复现说明](reports_gain/reproduce.md)。
+**首次复核实验**，请在仓库根目录依次运行以下命令。Windows 上如检出路径较长，可在克隆时使用 `git clone -c core.longpaths=true --recurse-submodules`。两个恢复脚本分别重建 Weather OLinear 预测缓存和早期配对结果，按原实验记录核验 SHA-256，并保留已有文件。
+
+```sh
+git submodule update --init
+python cross_archive.py
+python gain_archive.py
+```
 
 **固定正交分组的最新滚动实验** · [方向校准、独立退出与中频专家](reports_direction/README.md) · [逐 seed 对照](reports_direction/tables.md) · [训练与在线推理](reports_direction/methods.md)。本轮采用完整 96 维 DCT 及上一轮分组，以下早期模型的秩限制只适用于对应版本。
 
