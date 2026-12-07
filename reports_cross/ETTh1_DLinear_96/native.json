@@ -1,0 +1,55 @@
+{
+  "channels": [
+    "HUFL",
+    "HULL",
+    "MUFL",
+    "MULL",
+    "LUFL",
+    "LULL",
+    "OT"
+  ],
+  "identity": {
+    "dataset": "ETTh1",
+    "backbone": "DLinear",
+    "L": 336,
+    "H": 96,
+    "data_sha256": "f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066",
+    "backbone_commit": "0c113668a3b88c4c4ee586b8c5ec3e539c4de5a6",
+    "native_config_id": "786118dba2ae194876be654daa2c3b078bd3e6f7d6dbe9ec9cfd7e0f2b71c6fc",
+    "checkpoint_hash": "56b5dc8785c9ebf612da6b412621ac8027f86d9fc6d02fd01aadf1de2ba72c43",
+    "scaler_mean": [
+      7.937742245659508,
+      2.0210386567335163,
+      5.079770601157927,
+      0.7461858799957015,
+      2.781762386375555,
+      0.7884531235540096,
+      17.1282616982271
+    ],
+    "scaler_scale": [
+      5.812749409143771,
+      2.0901046504076,
+      5.518793579036245,
+      1.9263792741329822,
+      1.0235226594952194,
+      0.6302366362251923,
+      9.176491024944335
+    ],
+    "scale": "native standardized",
+    "task": "ETTh1_DLinear_96",
+    "matrix_hashes": {},
+    "manifest_sha": "00f26bfb5a9fb8721251bd5f63b1bdb2c7563abb9ce1883857c44548afecdd03",
+    "code_sha": "6b34cc1ae81a6031105632dc608a2d080b3ec5042af5863597f428fd7d86a46b",
+    "source_series_sha": "7c35b32cb1cfed841b1dfac6f84a080a994018518cb0976ca977d3e567206417",
+    "device": "cuda:0",
+    "torch": "2.5.1+cu121",
+    "batch": 32,
+    "prediction_count": 5805,
+    "parity_origins": 2785,
+    "parity_max_abs": 1.6689300537109375e-06
+  },
+  "L": 336,
+  "first_allowed": 419112,
+  "test_start": 419112,
+  "test_end": 421992
+}
