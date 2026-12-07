@@ -1,0 +1,175 @@
+{
+  "identity": {
+    "common": {
+      "task": "weather_OLinear_96",
+      "base": "588950e1efa46e788a70306f4b9c95f47043682b2b2f047b5404397e8b2f15c2",
+      "files": {
+        "reports_cross/cache/weather_OLinear_96/series.npy": "e539b7d2d4d0d0a26447d3212470c3475018bbc7a39dca28205a1a2154a2d3c3",
+        "reports_cross/cache/weather_OLinear_96/base.npy": "99aeec499c44de8871d287f5c5c29d6ac40a1ad5ea48028e26d0b4a577379abb",
+        "reports_cross/cache/weather_OLinear_96/ticks.npy": "96f3a4a8892c4bf60d91b2e384645527b7fb0ec3ca086c67fc80a69fe76c1351",
+        "reports_cross/cache/weather_OLinear_96/meta.json": "588950e1efa46e788a70306f4b9c95f47043682b2b2f047b5404397e8b2f15c2",
+        "reports_cal/2024-10/windows.json": "6c218462bd9626c337338db7c8ed7591d0dad4756cfed33abe0f2b4430313246",
+        "reports_cal/2024-11/windows.json": "8f43ff54a229d567701122c61396a0459c9247a614665d627d758d4470af66f9",
+        "reports_cal/2024-12/windows.json": "d23035e2f9fc966703b4eb7c11b09db54f50d1c3a622a7921e7bfc1a566bdd6f",
+        "reports_online/2025-01/windows.json": "37ca0244f3af19ba9371aa2eb8efc1c0398aa5604f0a452754124b5d77876e02",
+        "reports_online/2025-02/windows.json": "73eef311023cd864a84efc1bd226205974e3e984ef49b2e4f3333b43b7eda454",
+        "reports_online/2025-03/windows.json": "c0f639e0bb30610f1d43e51b3aeebe7a3fc9e940819c220c964fe0361be45efa",
+        "reports_online/2025-04/windows.json": "c89363540ac97d3a2b4b2b6ddeaca994033174473f9a244b47cdee920c82bd2c",
+        "reports_online/2025-05/windows.json": "15bf23997c8303da81678bea991b654a0a9282300a0abaee4ce900e3bc8b539c",
+        "reports_online/2025-06/windows.json": "4c6c1324a5044fc44d620c00c9169e9fb96ce2bc70e4016e0ebc1063efa1d7bd",
+        "reports_online/2025-07/windows.json": "9e948689d2d121472a0aa65822c9fca39e3385598d7510147c29f09ca366de3d",
+        "reports_online/2025-08/windows.json": "d94173ada3ae972f0bd8f53a5f8f9e6d9311f7838475ebd87c977871d59e4efe",
+        "reports_online/2025-09/windows.json": "9dc481453a2663194dd2061206106b4064e96a8786eb5b22ee671bf864258568",
+        "reports_online/2025-10/windows.json": "7d588926e1906c747744c346cd22fd21f9cb93e9763f127e494519b420b38070",
+        "reports_online/2025-11/windows.json": "1fbe1b77cf2bbcb2a1ace7027a257b07c86982cd0aca62d5fa1c0f101939b078",
+        "reports_online/2025-12/windows.json": "7930c1c09bf2e67f333e8fb3fa6af20e07aea848b4c71f9e4df2408219f91079",
+        "blend_data.py": "7c22b2988bcb2e921ac2ce01d7d5f91ab6726bb185cd8a8044cbf81a5539f574",
+        "train_blend.py": "d560c4a2297bfaa866a791fd00c50803a1e3d125b685026f93869bdd43a8ef3d",
+        "k_data.py": "004c88bf21d8e5493e127d9b8915f83b5998267172926e5dffe90b1bb2a63a6c",
+        "train_k.py": "05482242a2bde6d9167c66156d64c20d7cd785d5451882a019eec37fc5e36f94",
+        "cross_study.py": "ce42ff7d278550ad0026c53df715cf6244486d8bdaf1aecbd8e228eadfd4bcc9",
+        "cross_geometry.py": "453a335c78286dbb20388e3a7ebda1ba7e903ff60e7ba2db3cb3c52a93fd4103",
+        "cross_heads.py": "9de819393945e129bc548e40acc085fe3dc837e00fb2a56a0a24e814cb39911b",
+        "gain_heads.py": "450d73dc748eb490db90aa6c36e30a263d201c58dbd02a4a5c03f7bfab7523ed",
+        "orthogonal_bands.py": "364da6d01dc7ce6c989ead80abd6b3641bca7dac3fea7cbc29369fd684a41379",
+        "gain_policy.py": "35f9b536a32326cf1bebfeb0cdf2747f561669faa026ee3e91c075b57648261f",
+        "soft_policy.py": "ab514771d61725e74796840ece497008d43673c06cecc927a90c6f6d220c1da3",
+        "online_data.py": "47f6d6dfbaecd2fde78d988ca7d4891fae74973154105dcdb6a24a3ad7665060",
+        "gain_data.py": "a9d360f3350d97b386a72fad07b2d2b4c881f32810db59dde28c5f3512683892",
+        "replay_adaptive.py": "0badccd1f3984607ee21bdff80bb4872982997dbc091e37a7a5b00b504b3c947",
+        "reports_blend/weather_OLinear_96/native.json": "588950e1efa46e788a70306f4b9c95f47043682b2b2f047b5404397e8b2f15c2"
+      }
+    },
+    "fold": "2024-12",
+    "seed": 2029,
+    "window": "4de8a38355e2a4a56e53ced27a0b877473b730dd338d48efd0619c81e888ccb3",
+    "archive": {
+      "reports_k/weather_OLinear_96/2024-12/windows.json": "4de8a38355e2a4a56e53ced27a0b877473b730dd338d48efd0619c81e888ccb3",
+      "reports_k/weather_OLinear_96/2024-12/ridge.pt": "c76dda06237be24a7086dc09080d23ce5f007db4e85b54bc282035bb86b8c916",
+      "reports_k/weather_OLinear_96/2024-12/2029/heads.pt": "b52499b0a62d0b58f8a7a51c9aef53f92c41bdcd2c60f92973dc00237981d2dd",
+      "reports_k/weather_OLinear_96/2024-12/2029/calibration.npz": "52bed1d384ea10a78017f3c206025bf8a59d89cf3d7991200d830c1e49a74d8e"
+    }
+  },
+  "task": "weather_OLinear_96",
+  "fold": "2024-12",
+  "seed": 2029,
+  "base": "588950e1efa46e788a70306f4b9c95f47043682b2b2f047b5404397e8b2f15c2",
+  "stats": {
+    "version": "cross-heads-1",
+    "history": 336,
+    "horizon": 96,
+    "channels": 21,
+    "seed": 2029,
+    "n_fit": 384,
+    "device": "cuda:0",
+    "torch": "2.5.1+cu121",
+    "lambdas": [
+      100.0,
+      10.0,
+      1.0,
+      0.1
+    ],
+    "params": {
+      "off": 0,
+      "ridge100": 872928,
+      "ridge10": 872928,
+      "ridge1": 872928,
+      "ridge0.1": 872928,
+      "mlp": 17024,
+      "tcn": 14722
+    },
+    "ridge_seconds": 0.05560490000061691,
+    "mlp": {
+      "init_seed": 2029,
+      "order_seed": 11220,
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "clip_norm": 1.0,
+      "batch": 16,
+      "selected_epoch": 6,
+      "steps": 144,
+      "curve": [
+        {
+          "epoch": 1,
+          "fit_mse": 0.15692502042899528
+        },
+        {
+          "epoch": 2,
+          "fit_mse": 0.15006529229382673
+        },
+        {
+          "epoch": 3,
+          "fit_mse": 0.14763339702039957
+        },
+        {
+          "epoch": 4,
+          "fit_mse": 0.1458360996718208
+        },
+        {
+          "epoch": 5,
+          "fit_mse": 0.14471508283168077
+        },
+        {
+          "epoch": 6,
+          "fit_mse": 0.14443594434609014
+        }
+      ],
+      "seconds": 0.46368919988162816
+    },
+    "tcn": {
+      "init_seed": 2030,
+      "order_seed": 11220,
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "clip_norm": 1.0,
+      "batch": 16,
+      "selected_epoch": 6,
+      "steps": 144,
+      "curve": [
+        {
+          "epoch": 1,
+          "fit_mse": 0.1565793538466096
+        },
+        {
+          "epoch": 2,
+          "fit_mse": 0.1550156014660994
+        },
+        {
+          "epoch": 3,
+          "fit_mse": 0.1548028066754341
+        },
+        {
+          "epoch": 4,
+          "fit_mse": 0.1542179485162099
+        },
+        {
+          "epoch": 5,
+          "fit_mse": 0.15372783007721105
+        },
+        {
+          "epoch": 6,
+          "fit_mse": 0.15237660985440016
+        }
+      ],
+      "seconds": 1.128353700041771
+    },
+    "seconds": 1.6483637001365423
+  },
+  "heads_sha": "91001793ecf3579d2bef5793b6c6e71ba59185f265c1690d8c9ad1caf77efbfe",
+  "ridge_sha": "3a1d89540f8da3675d84616e7374efbde4b6df2f7a503acb3b790a832a1955ea",
+  "matrix_sha": "057a6fedd35121ef654c6a0a6303e40c696d1b1ea0badbd79c8a5c0a2744df01",
+  "parity": {
+    "ridge_max_abs": 0.0,
+    "neural_max_abs": 2.387911081314087e-06,
+    "calibration_max_abs": 5.333652006722645e-07
+  },
+  "support": [
+    5,
+    5,
+    5,
+    5
+  ],
+  "calibration_seconds": 0.2676518999505788
+}
