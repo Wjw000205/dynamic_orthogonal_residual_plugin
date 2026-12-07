@@ -1,0 +1,166 @@
+{
+  "identity": {
+    "inputs": "7b45c2f27e0b7a87a30d8147d996aefdede6b4c9d6ce5a97bbf47dfed9904fa0",
+    "task": "weather_DLinear_96",
+    "fold": "2025-08",
+    "seed": 2028,
+    "archive": {
+      "reports_blend/weather_DLinear_96/2025-08/windows.json": "72860d2441cbb895372f23f7edca6327420bf3478173906338308f8e63252ede",
+      "reports_blend/weather_DLinear_96/2025-08/ridge.pt": "a38fe59699a582cff5a91e01545806650bb26606c92945c17ee79296c23b0bcc",
+      "reports_blend/weather_DLinear_96/2025-08/2028/heads.pt": "9b8fdad3f21abafd9e52e848d3f3fa5e5ea8099588b06ef9c05e365e9b98a294"
+    }
+  },
+  "task": "weather_DLinear_96",
+  "fold": "2025-08",
+  "seed": 2028,
+  "base": "48d2c2b7fb021531f0472823fd451f6c30ec2554e1d65d0a70e408d2e1dd0956",
+  "stats": {
+    "version": "cross-heads-1",
+    "history": 336,
+    "horizon": 96,
+    "channels": 21,
+    "seed": 2028,
+    "n_fit": 384,
+    "device": "cuda:0",
+    "torch": "2.5.1+cu121",
+    "lambdas": [
+      100.0,
+      10.0,
+      1.0,
+      0.1
+    ],
+    "params": {
+      "off": 0,
+      "ridge100": 872928,
+      "ridge10": 872928,
+      "ridge1": 872928,
+      "ridge0.1": 872928,
+      "mlp": 17024,
+      "tcn": 14722,
+      "mid_phase": 11481
+    },
+    "ridge_seconds": 0.037077699991641566,
+    "mlp": {
+      "init_seed": 2028,
+      "order_seed": 11219,
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "clip_norm": 1.0,
+      "batch": 16,
+      "selected_epoch": 6,
+      "steps": 144,
+      "curve": [
+        {
+          "epoch": 1,
+          "fit_mse": 0.4004119746387005
+        },
+        {
+          "epoch": 2,
+          "fit_mse": 0.3823945807913939
+        },
+        {
+          "epoch": 3,
+          "fit_mse": 0.3772295440236727
+        },
+        {
+          "epoch": 4,
+          "fit_mse": 0.37388235082228977
+        },
+        {
+          "epoch": 5,
+          "fit_mse": 0.3722036319474379
+        },
+        {
+          "epoch": 6,
+          "fit_mse": 0.3695885067184766
+        }
+      ],
+      "seconds": 0.19713169999886304
+    },
+    "tcn": {
+      "init_seed": 2029,
+      "order_seed": 11219,
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "clip_norm": 1.0,
+      "batch": 16,
+      "selected_epoch": 6,
+      "steps": 144,
+      "curve": [
+        {
+          "epoch": 1,
+          "fit_mse": 0.4154243965943654
+        },
+        {
+          "epoch": 2,
+          "fit_mse": 0.4075387927393118
+        },
+        {
+          "epoch": 3,
+          "fit_mse": 0.39566633105278015
+        },
+        {
+          "epoch": 4,
+          "fit_mse": 0.3887145991126696
+        },
+        {
+          "epoch": 5,
+          "fit_mse": 0.38410360738635063
+        },
+        {
+          "epoch": 6,
+          "fit_mse": 0.3806007169187069
+        }
+      ],
+      "seconds": 0.49465030001010746
+    },
+    "seconds": 0.9863649999897461,
+    "mid_phase": {
+      "init_seed": 2030,
+      "order_seed": 11219,
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "clip_norm": 1.0,
+      "batch": 16,
+      "selected_epoch": 6,
+      "objective": "mean squared standardized DCT coefficient residual, columns [8,32)",
+      "steps": 144,
+      "curve": [
+        {
+          "epoch": 1,
+          "fit_mse": 0.9990934406717618
+        },
+        {
+          "epoch": 2,
+          "fit_mse": 0.9934973592559496
+        },
+        {
+          "epoch": 3,
+          "fit_mse": 0.9897737577557564
+        },
+        {
+          "epoch": 4,
+          "fit_mse": 0.9869151040911674
+        },
+        {
+          "epoch": 5,
+          "fit_mse": 0.9841079761584599
+        },
+        {
+          "epoch": 6,
+          "fit_mse": 0.9809354494015375
+        }
+      ],
+      "params": 11481,
+      "seconds": 0.2571324000018649
+    }
+  },
+  "parity": {
+    "ridge_max_abs": 0.0,
+    "neural_max_abs": 4.597008228302002e-06
+  },
+  "experts_sha": "027f8d6b9e8ba15d1997839fce4614e3d931916c330b97c06c602e5df9891a1e"
+}
