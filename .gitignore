@@ -1,6 +1,8 @@
 __pycache__/
 # Exact compressed panel is archived in smaller binary pieces under panel_parts.
 /reports_gain/origins.csv.gz
+# Rebuild this exact cache from base_parts with python cross_archive.py.
+/reports_cross/cache/weather_OLinear_96/base.npy
 .pytest_cache/
 *.log
 !reports/tests.log

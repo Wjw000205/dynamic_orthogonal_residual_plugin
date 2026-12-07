@@ -1,10 +1,20 @@
 # 动态正交残差预测插件
 
+**首次检出后**，在仓库根目录运行 `python cross_archive.py`，从分片恢复 Weather OLinear 的预测缓存。脚本按原实验元数据核对 SHA-256，并保留已有文件。早期收益实验的分片还原命令见 [复现说明](reports_gain/reproduce.md)。
+
+**固定正交分组的最新滚动实验** · [方向校准、独立退出与中频专家](reports_direction/README.md) · [逐 seed 对照](reports_direction/tables.md) · [训练与在线推理](reports_direction/methods.md)。本轮采用完整 96 维 DCT 及上一轮分组，以下早期模型的秩限制只适用于对应版本。
+
 在冻结的官方预测后叠加三个可带符号的修正。候选网络只读合法历史与基模预测。对每个状态，三个时间子空间互相正交，在所有输出通道间共享。总时间秩上限为 8，允许零秩，也允许一个候选占用全部方向。平方误差贡献在完整预测窗口的标准化坐标上核算。
 
 
 
 ## 固定联合空间的系数读出
+
+**连续融合与神经专家匹配** · [五项重训与漏开诊断](reports_blend/README.md)。保留原动作时，连续融合降低了五项任务的平均 MSE。全面重选专家在 ETTh1 上损失更大。追加的保守复核在四项任务上稳定优于上轮可变 K 硬判断，尚未超过此前动态方案。见[逐 seed 结果](reports_blend/targeted/tables.md)、[推理](reports_blend/runtime.md)与[复现](reports_blend/reproduce.md)。
+
+**可变 K、独立选型与逐组更新** · [五项重训和稳定性诊断](reports_k/README.md)。允许全部分界和组数变化后，实际 K 为 1–45。新版在两项任务上稳定优于同规则固定分组，但五项均落后于原动态混合方案。另见[逐 seed 表](reports_k/tables.md)、[边界复现约束](reports_k/persistence/stability.csv)和[推理说明](reports_k/runtime.md)。
+
+**更换基模与数据集** · [正交分解区间和稳定性对照](reports_cross/README.md)。覆盖 Weather 与 ETTh1 上五个组合。放开全部六个分界后，四项稳定优于基模，一项稳定优于固定七组。见[分界与配对区间](reports_cross/free/comparison.svg)、[逐 seed 结果](reports_cross/tables.md)和[复现说明](reports_cross/reproduce.md)。
 
 **2025 年低频在线校准** · [滚动实训与稳定性诊断](reports_online/README.md)。在 46,961 个新起点上，在线限岭相对原限岭在 9 个月改善，三个 seed 全年均改善。按旧月度参照多兑现约 2.89 个百分点。另列适用于在线方案的上界、[逐 seed 结果](reports_online/tables.md)和[带延迟结算的推理入口](reports_online/runtime.md)。
 
