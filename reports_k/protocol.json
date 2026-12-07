@@ -1,0 +1,32 @@
+{
+  "version": "stable-k-v1",
+  "parent": "b3d8419555abe661ae7b66ebc70e7a29bc45a620 plus local reports_cross and sources",
+  "tasks": [
+    "ETTh1_DLinear_96",
+    "ETTh1_OLinear_96",
+    "ETTh1_PatchTST_96",
+    "weather_DLinear_96",
+    "weather_OLinear_96"
+  ],
+  "seeds": [
+    2027,
+    2028,
+    2029
+  ],
+  "arms": [
+    "adaptive",
+    "fixed",
+    "fixed_ridge",
+    "seven",
+    "unpenalized",
+    "ridge",
+    "static",
+    "always"
+  ],
+  "scope": "Development replay of the exact five previously inspected tasks and origin panels. Fresh expert fits with frozen native checkpoints. No tuning on this replay. Compare within each task. Same native scales, calibration history, warm folds, 336 input steps and horizon 96.",
+  "geometry": "Full DCT frame. Per target and block all 4656 nonempty contiguous intervals are eligible. Unrestricted partition into 1..96 groups, no required interior cut, all columns covered including off. Each interval selects off, one of 4 ridge penalties, MLP or TCN. New controls restrict candidates or cuts only.",
+  "selection": "Use current p0,p1 and up to 3 older pre-block calibrations projected on the common DCT axes. Support from nonoverlap counts. Historical decay 1,.7,.49, total capped at 5. On each interval and expert refit clipped scale excluding each supported period. Score the held-out gains by weighted mean minus 0.5 times weighted RMS downside below that mean. Subtract per additional group fee 0.5 times median positive best pooled single-column gain divided by sqrt(Kish effective period count). Maximize additive score by exact DP. Off wins equal expert scores, ties prefer fewer groups. With only one period use its own clipped optimum; with none use off.",
+  "gate": "Reserve p2,p3 to compare online to static on the selected raw groups. Replay with initial scale estimated on selection periods. Only complete settled forecasts, eligibility after first settlement. Split post-settlement comparisons by clock into four equal bins, ignore empty bins. Enable if at least two bins with at least half positive and mean minus 0.5 population SD of bin gains positive. Otherwise static. Refit initial scale on all four periods and priors. Reset at evaluation start. Online follows v4 family rule with 96-step delay and 288-step half-life, for any group. Unavailable predictions do not settle. No future labels enter deployment.",
+  "controls": "fixed and fixed_ridge use [0,1,2,3,8,16,32,96] with identical matching, gate and initial scale. seven forces exactly 7 groups with all cuts free. unpenalized retains leave-period-out matching but omits downside and cut penalty. ridge restricts pool to off and ridge. static and always reuse adaptive partitions and experts but disable or enable every eligible update. Reuse paired archived controls only with replay checks.",
+  "primary": "MSE primary, MAE secondary. Compare adaptive vs matched fixed, original online mixed, online_ridge, fixed online ridge, free seven, and base; ridge vs fixed_ridge. Stable means positive full-period effects for every seed, strict majority of time blocks positive, and positive after omitting any one block. Pair origins, average seeds before 96-step block resampling. No across-task pooling."
+}
